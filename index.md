@@ -49,4 +49,18 @@ layout: default
       <div class="tags"><span class="tag">Travel</span><span class="tag">Interactive map</span></div>
     </div>
   </a>
+
+  <div class="project">
+    <a class="cover" href="https://www.instagram.com/no.filter.kaapi.klub" target="_blank" rel="noopener" aria-label="No Filter Kaapi Klub on Instagram"></a>
+    <div class="thumb"><img src="images/kaapi_klub.png" alt="No Filter Kaapi Klub" onerror="this.remove()"></div>
+    <div class="body">
+      <h3>No Filter Kaapi Klub</h3>
+      <p>My South Indian filter coffee (kaapi) club. Follow along on Instagram.</p>
+      <div class="press">
+        <span>As featured in</span>
+        <a href="https://www.foodandwine.com/south-indian-filter-coffee-12022180" target="_blank" rel="noopener">Food &amp; Wine ↗</a>
+        <a href="https://sf.eater.com/dining-out/209767/filter-coffeekaapi-indian-san-francisco-drinks" target="_blank" rel="noopener">Eater SF ↗</a>
+      </div>
+    </div>
+  </div>
 </div>

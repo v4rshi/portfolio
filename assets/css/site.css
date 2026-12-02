@@ -104,6 +104,12 @@ main.article { max-width: var(--measure); margin: 0 auto; padding-top: 48px; pad
 .project .thumb img { border-bottom: 0; height: 100%; }
 .project img { display: block; width: 100%; aspect-ratio: 851 / 315; object-fit: cover; border-bottom: 1px solid var(--line); }
 .project .body { padding: 18px 20px 20px; }
+div.project { position: relative; }
+.project .cover { position: absolute; inset: 0; z-index: 1; }
+.press { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11px; letter-spacing: .04em; }
+.press span { text-transform: uppercase; letter-spacing: .1em; color: var(--ink-soft); margin-right: 4px; }
+.press a { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); }
+.press a:hover { border-color: #FF1493; color: #FF1493; text-decoration: none; }
 .project h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.2; margin: 0 0 8px; }
 .project p { font-size: 14px; color: var(--ink-soft); margin: 0 0 14px; line-height: 1.55; }
 .tags { display: flex; gap: 6px; flex-wrap: wrap; }
