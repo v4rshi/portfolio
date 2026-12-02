@@ -37,3 +37,16 @@ layout: default
     </div>
   </a>
 </div>
+
+<p class="section-label">Other things I'm up to</p>
+
+<div class="projects">
+  <a class="project" href="https://v4rshi.github.io/travel_guide/">
+    <div class="thumb"><img src="images/travel_guide.png" alt="Travel guide" onerror="this.remove()"></div>
+    <div class="body">
+      <h3>Travel Guide</h3>
+      <p>My map of favourite eats, coffee, shops and things to do in the cities I've explored.</p>
+      <div class="tags"><span class="tag">Travel</span><span class="tag">Interactive map</span></div>
+    </div>
+  </a>
+</div>

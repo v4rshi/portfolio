@@ -97,6 +97,11 @@ main.article { max-width: var(--measure); margin: 0 auto; padding-top: 48px; pad
   transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
 }
 .project:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(30,32,39,.10); border-color: #D4CDBE; text-decoration: none; }
+.project .thumb {
+  aspect-ratio: 851 / 315; border-bottom: 1px solid var(--line);
+  background: linear-gradient(120deg, #EEF0FA, #C9CEEB 55%, #FFD6EA);
+}
+.project .thumb img { border-bottom: 0; height: 100%; }
 .project img { display: block; width: 100%; aspect-ratio: 851 / 315; object-fit: cover; border-bottom: 1px solid var(--line); }
 .project .body { padding: 18px 20px 20px; }
 .project h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.2; margin: 0 0 8px; }
