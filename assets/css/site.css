@@ -36,8 +36,9 @@ img { max-width: 100%; height: auto; }
 }
 .wordmark {
   font-family: 'Merriweather', serif; font-weight: 900; font-size: 22px;
-  letter-spacing: -.01em; text-transform: uppercase; color: var(--ink);
+  letter-spacing: -.01em; text-transform: uppercase; color: var(--pink);
 }
+.wordmark .accent { color: var(--pink); }
 .wordmark:hover { text-decoration: none; }
 .accent { color: var(--accent); }
 .nav { display: flex; gap: 6px; flex-wrap: wrap; }
