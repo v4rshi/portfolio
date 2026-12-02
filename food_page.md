@@ -62,7 +62,7 @@ Stay tuned - I love to cook and will post my recipes and other food content here
   }
 </style>
 
-<button class="floating-button" onclick="window.location.href='https://v4rshi.github.io/'">
+<button class="floating-button" onclick="window.location.href='./'">
     <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="hotpink">
         <path d="M12 3l10 9h-3v8h-4v-5h-6v5H5v-8H2l10-9z"/>
     </svg>

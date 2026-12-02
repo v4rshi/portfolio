@@ -4,9 +4,9 @@
 #### Author: Varshi S, 9 minute read. 
 
 #### Click below to see the Jupyter Notebooks for this project!
-- [Lyrics Extraction + Cleaning](https://github.com/v4rshi/v4rshi.github.io/blob/master/notebooks/lyrics_extraction.ipynb)
-- [Sentiment Analysis](https://github.com/v4rshi/v4rshi.github.io/blob/master/notebooks/sentiment_analysis.ipynb)
-- [Recommendation System](https://github.com/v4rshi/v4rshi.github.io/blob/master/notebooks/recommender.ipynb)
+- [Lyrics Extraction + Cleaning](https://github.com/v4rshi/portfolio/blob/master/notebooks/lyrics_extraction.ipynb)
+- [Sentiment Analysis](https://github.com/v4rshi/portfolio/blob/master/notebooks/sentiment_analysis.ipynb)
+- [Recommendation System](https://github.com/v4rshi/portfolio/blob/master/notebooks/recommender.ipynb)
 
 **Prototype Available**: Check out the mood-based recommendation system prototype by clicking below!
 
@@ -409,7 +409,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 </style>
 
-<button class="floating-button" onclick="window.location.href='https://v4rshi.github.io/'">
+<button class="floating-button" onclick="window.location.href='./'">
     <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="hotpink">
         <path d="M12 3l10 9h-3v8h-4v-5h-6v5H5v-8H2l10-9z"/>
     </svg>

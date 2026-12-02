@@ -54,7 +54,7 @@
 ## <span style="font-family: 'Bungee Shade', sans-serif; color: #04c3d1; font-size: 24px;">Data Analytics Projects</span>
 
 <div class="project-container">
-  <a href="https://v4rshi.github.io/seasons_eda.html">
+  <a href="seasons_eda.html">
     <img src="images/spotify_project/seasons_eda.gif?raw=true" alt="Seasons EDA" class="project-image">
     <div class="overlay">
       <h3 class="project-title">Analyzing 9 years of Spotify Data</h3>
@@ -63,7 +63,7 @@
 </div>
 
 <div class="project-container">
-  <a href="https://v4rshi.github.io/sentiment_analysis.html">
+  <a href="sentiment_analysis.html">
     <img src="images/spotify_project/sentiment_analysis.gif?raw=true" alt="Sentiment Analysis" class="project-image">
     <div class="overlay">
       <h3 class="project-title">Sentiment Analysis on Spotify Data</h3>
@@ -74,7 +74,7 @@
 ## <span style="font-family: 'Bungee Shade', sans-serif; color: #04c3d1; font-size: 24px;">Other Things I Am Upto</span>
 
 <div class="project-container">
-  <a href="https://v4rshi.github.io/food_page.html">
+  <a href="food_page.html">
     <img src="images/chubby_page.gif?raw=true" alt="Food Blog" class="project-image">
     <div class="overlay">
       <h3 class="project-title">Food Blog + Recipes</h3>
