@@ -1,7 +1,8 @@
-<link href='https://fonts.googleapis.com/css?family=Bungee' rel='stylesheet'>
-
-<h2 style="font-family: 'Bungee', sans-serif; color: #00d0e3; font-size: 24px;">Sentiment Analysis on Spotify Data and Recommendation System</h2>
-#### Author: Varshi S, 9 minute read. 
+<header class="post-header">
+  <p class="kicker">NLP · Recommender systems</p>
+  <h1>Sentiment Analysis on Spotify Data and Recommendation System</h1>
+  <p class="meta">Varshi Srinivas · 9 min read</p>
+</header>
 
 #### Click below to see the Jupyter Notebooks for this project!
 - [Lyrics Extraction + Cleaning](https://github.com/v4rshi/portfolio/blob/master/notebooks/lyrics_extraction.ipynb)
@@ -10,26 +11,9 @@
 
 **Prototype Available**: Check out the mood-based recommendation system prototype by clicking below!
 
-<nav style="text-align: center;">
-  <div style="display: inline-block; background-color: #ffe6f5; border-radius: 25px; padding: 10px 20px; box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);">
-    <a href="mood_ring.html" style="font-family: 'Bagel Fat One', sans-serif; font-size: 42px; background: linear-gradient(90deg, #ff6666, #ffb366, #66ff66, #33ccff, #6699ff, #cc99ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none;">
-      V's Musical Mood Ring
-    </a>
-  </div>
-</nav>
-<br> 
+<p class="cta"><a class="btn primary" href="mood_ring.html">Try V's Musical Mood Ring →</a></p>
 
 ---
-<style>
-.zoom {
-  transition: transform 0.5s ease;
-}
-.zoom.zoomed {
-  transform: scale(2.5);
-}
-</style>
-
-
 ## Project Overview
 This project aims to perform sentiment analysis on Spotify data to build a personalized recommendation system. By analyzing the emotional qualities of music, the project seeks to enhance personalized listening experiences and provide insights into user preferences.
 
@@ -136,15 +120,12 @@ def clean_lyrics(lyrics):
     return lyrics.strip()  # Return the cleaned lyrics, stripped of extra spaces
 ```
 
-
 ## Sentiment Analysis
 **Implementation**: Utilized a pre-trained transformer model from Hugging Face with PyTorch for sentiment analysis. In this post, I’ll explore how to analyze the emotions expressed in song lyrics using a machine-learning model. We’re working with a model called [roberta-base-go_emotions](https://huggingface.co/SamLowe/roberta-base-go_emotions?text=My+job+search+is+horrible+and+leading+nowhere) (click the link to see more detailed documentation on HuggingFace), which can identify 28 different emotions based on the lyrics (e.g. Love, Anger, Fear, etc.) provided, giving richer detail than a simple "Positive", "Negative" and "Neutral" assessment. However, this model has a limitation: it can only process up to 512 tokens (words or parts of words) at a time.
 
 To get around this limitation, I use a technique called the sliding window approach using PyTorch. This method involves breaking the lyrics into overlapping sections, allowing us to analyze the entire song, even if it exceeds 512 tokens. The result is a clear understanding of the emotions in the lyrics, which can be useful for artists, producers, and fans alike.
 
-
 ### Code Snippet of Sentiment Analysis Window Function: 
-
 
 ```python
 import torch
@@ -213,7 +194,6 @@ The "Sliding Window Process" subgraph at the bottom shows how the windows overla
 
 This process continues until the entire text is covered. By using overlapping windows, the algorithm ensures that no part of the text is analyzed in isolation, which helps to maintain context throughout the analysis.
 
-
 <div style="text-align: center;">
     <img src="images/spotify_project/sliding_window.png?raw=true" width="300" class="zoom" alt="Zoomable Image"/>
 </div>
@@ -231,7 +211,7 @@ This technique is particularly useful for long texts that exceed the maximum inp
 
 - **Results**: Classified song lyrics into one of 28 distinct sentiment categories (Love, Fear, Disappointment, Sadness, Nervousness, Annoyance, Disapproval, Disgust, Neutral, ... Relief, Gratitude, Pride), forming the basis for the mood-based recommendation system. The model assigned a sentiment based on the sentiment with the highest probability of being present among the 28 emotions the model was trained on. 
 
-<iframe src="images/spotify_project/sentiment_bar_chart" style="width: 100%; height: calc(100vw * 3 / 4);"></iframe>
+<iframe src="images/spotify_project/sentiment_bar_chart.html" loading="lazy"></iframe>
 
 From the visualization, I noticed that the "Neutral" sentiment dominates, which aligns with my observation that the Genius API did not always consistently scrape lyrics correctly. This prevalence of neutral sentiment suggests there may be some areas for improvement in my data extraction and cleaning process. After reflecting on the results, I've come up with a few possible reasons and ideas for refinement:
 
@@ -261,7 +241,6 @@ From the visualization, I noticed that the "Neutral" sentiment dominates, which 
 - Exploring a multi-label classification approach, where a song can have multiple sentiment labels, each with varying intensities.
 
 Sentiment analysis of song lyrics is a tricky task because of the creative and often ambiguous nature of the text. I know it’ll take some trial and error, but I’m confident that with a few more iterations, I’ll be able to improve the accuracy of my results. For now, I plan to continue with my project and refine as I go! 
-
 
 ## Recommendation System
 - **Concept**: Built a bespoke, popularity, release date and mood-based recommendation engine where users pick a mood, and the system recommends songs based on historical sentiment analysis of lyrics.
@@ -334,7 +313,6 @@ This calculation helps balance between recommending popular songs and suggesting
 
 - **Ethical Considerations** : As with any project involving user data, privacy concerns are a key issue to consider. I’ll be looking into ways to address these concerns responsibly, ensuring that user data is protected. It’s also important to evaluate the broader ethical implications of applying sentiment analysis in music recommendations, such as the potential for reinforcing certain moods or behaviors, and how to avoid biases in the recommendation system.
 
-
 ---
 
 ## **Conclusion and Key Takeaways**
@@ -348,72 +326,3 @@ Interestingly, since starting this project, I've learned that Spotify plans to i
 Perhaps the most significant takeaway from this experience is the power of hands-on learning. Immersing myself in this project has taught me more than any textbook could. It's reaffirmed that the best way to learn is by doing – by facing real challenges and finding creative solutions.
 
 I hope this blog post has been both informative and inspiring. Whether you're a fellow data enthusiast, a music lover, or simply curious about the intersection of technology and art, I encourage you to embark on your own learning journey. Who knows what exciting discoveries await!
-
-
-<link href='https://fonts.googleapis.com/css?family=Bagel Fat One' rel='stylesheet'>
-
-
-<style>
-  nav a:hover {
-    color: #00ff00; /* Brighter green */
-  }
-</style>
-
-<link href='https://fonts.googleapis.com/css?family=Bungee Shade' rel='stylesheet'>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  document.querySelectorAll('.zoom').forEach(function(element) {
-    element.addEventListener('click', function() {
-      this.classList.toggle('zoomed');
-    });
-  });
-});
-</script>
-
-
-<br>
-
-<style>
-  .floating-button {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background-color: transparent;
-    border: none;
-    cursor: pointer;
-    transition: background-color 0.3s;
-  }
-
-  .floating-button:hover {
-    background-color: rgba(255, 20, 147, 0.1); /* Light hover effect */
-  }
-
-  .tooltip {
-    visibility: hidden;
-    width: 120px;
-    background-color: black;
-    color: #fff;
-    text-align: center;
-    border-radius: 5px;
-    padding: 5px 0;
-    position: absolute;
-    z-index: 1;
-    bottom: 30px;
-    right: 50%;
-    margin-right: -60px;
-  }
-
-  .floating-button:hover .tooltip {
-    visibility: visible;
-  }
-</style>
-
-<button class="floating-button" onclick="window.location.href='./'">
-    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="hotpink">
-        <path d="M12 3l10 9h-3v8h-4v-5h-6v5H5v-8H2l10-9z"/>
-    </svg>
-    <span class="tooltip">Return To Homepage</span>
-</button>
-
-<p style="font-size:9px"> © Copyright of Varshini Srinivas </p>

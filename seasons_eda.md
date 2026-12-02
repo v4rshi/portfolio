@@ -1,9 +1,11 @@
-<link href='https://fonts.googleapis.com/css?family=Bungee' rel='stylesheet'>
-<h2 style="font-family: 'Bungee', sans-serif; color: #00d0e3; font-size: 24px;">Soundtrack of My Life: Unraveling My Spotify Saga Over The Last 9 Years</h2>
-
-#### Author: Varshi S, 9 minute read. 
+<header class="post-header">
+  <p class="kicker">Exploratory data analysis</p>
+  <h1>Soundtrack of My Life: Unraveling My Spotify Saga Over The Last 9 Years</h1>
+  <p class="meta">Varshi Srinivas · 9 min read</p>
+</header>
 
 #### Click here to see the Jupyter Notebook for [this EDA](https://github.com/v4rshi/portfolio/blob/master/notebooks/seasons_eda.ipynb)!
+
 --- 
 **Project Description**: Using [Exportify](https://exportify.net/), I gathered my Spotify playlist data and wondered: can this reveal my mood and well-being over the years based on when I listened to songs and the sentiment in their names and lyrics?
 
@@ -17,27 +19,14 @@ Key focus areas for this project include:
 2. Examine playlist patterns by seasons  (Am I as predictable as I think?).
 3. Use LLMs for sentiment analysis of lyrics (and maybe build a recommender system based on that?)
 
-
 By doing this analysis, I hope to reveal how my music choices reflect my life experiences and emotions. 
 
-##### **Note: Data shows song additions, not play frequency. Play data would enable more in-depth analysis of listening patterns.**
-
+<p class="note"><strong>Note:</strong> the data shows song additions, not play frequency. Play data would enable more in-depth analysis of listening patterns.</p>
 
 ---
 
-<style>
-.zoom {
-  transition: transform 0.5s ease;
-}
-.zoom.zoomed {
-  transform: scale(2.5);
-}
-</style>
-
-
-
 ## Findings and Visualizations: 
-### NOTE: Click on any graph to zoom in! 
+<p class="note">Tip: click any chart to enlarge it.</p>
 
 ### 1. Top Artist of All Time: 
 I was fully expecting my top artist to be Charli XCX but it is actually... Future??? I did not see this in my Future.
@@ -64,7 +53,6 @@ My curation became erratic post-2022 due to full-time work, with a notable spike
 I added the most songs during the pandemic in 2020 and my unemployment in 2024—two challenging times.
 
 <img src="images/spotify_project/monthly_song_adds_by_season_linechart.png?raw=true" width="1000" class="zoom" alt="Zoomable Image"/>
-
 
 ### 5. Song Additions Normalized by Season:
 I normalized the data by dividing the number of songs added each season by the number of days in that season and then by the 9 years in my dataset (almost a third of my life!). Winter sees the most activity, likely due to long college breaks and bad weather. 
@@ -111,11 +99,11 @@ These patterns suggest my music preferences mirror my emotional state, encouragi
 ### 9. Top Genres by Season:
 I was surprised to find 'Modern Rock' appearing in my winter playlists. It seems like an anomaly; it has nearly vanished in later years.
 
-<iframe src="images/spotify_project/top_10_genres_by_season.html"  style="width: 100%; height: calc(100vw * 3 / 4);"></iframe>
+<iframe src="images/spotify_project/top_10_genres_by_season.html" loading="lazy"></iframe>
 
 I was then curious to see which years' wintertime this rock music phase happened in
 
-<iframe src="images/spotify_project/rock_winter.html" style="width: 100%; height: calc(100vw * 3 / 4);"></iframe>
+<iframe src="images/spotify_project/rock_winter.html" loading="lazy"></iframe>
 
 It is pretty apparent that as time passed, this genre no longer appeared in my playlists, appearing as little as 1 time in 2023 (talk about ROCK bottom :P)
 
@@ -130,7 +118,7 @@ This chart displays the popularity of various music genres across seasons:
 - All genres, including less popular ones like UK dance and R&B, shift seasonally.
 
 I also did this by top 5 Genres over the years separated by season: 
-<iframe src="images/spotify_project/top5genre_chart.html" style="width: 100%; height: calc(100vw * 3 / 4);"></iframe>
+<iframe src="images/spotify_project/top5genre_chart.html" loading="lazy"></iframe>
 Key points:
 
 - Genres shift widely across seasons and years.
@@ -169,7 +157,7 @@ The Pareto principle (80/20 rule) suggests that 80% of effects come from 20% of 
 ### 12. t-SNE & K-Means Clustering:
 t-SNE simplifies complex data into a 2D map to reveal patterns, while KMeans groups similar items into clusters. In this analysis, t-SNE visualizes the data, and KMeans clusters songs based on audio features. Using the elbow method, I determined four optimal clusters. Click on any of the following links to learn more about these methods: [t-SNE](https://towardsdatascience.com/t-sne-clearly-explained-d84c537f53a), [K-means clustering](https://medium.com/@amit25173/k-means-clustering-for-dummies-a-beginners-guide-399fb8c427fd), [Elbow method](https://www.analyticsvidhya.com/blog/2021/01/in-depth-intuition-of-k-means-clustering-algorithm-in-machine-learning/). Here’s the result: 
 
-<iframe src="images/spotify_project/tsne_clustering.html" style="width: 100%; height: calc(100vw * 3 / 4);"></iframe>
+<iframe src="images/spotify_project/tsne_clustering.html" loading="lazy"></iframe>
 
 This graph shows a t-SNE (t-Distributed Stochastic Neighbor Embedding) visualization of song clustering based on audio features. Key takeaways are:
 
@@ -199,7 +187,7 @@ In summary, the t-SNE plot effectively visualizes clusters based on audio featur
 
 **I also looked at the seasonal distribution of clusters for a kick**
 
-<iframe src="images/spotify_project/cluster_distribution_by_season.html" style="width: 100%; height: calc(100vw * 3 / 4);"></iframe>
+<iframe src="images/spotify_project/cluster_distribution_by_season.html" loading="lazy"></iframe>
 
 **Key Takeaways**:
 
@@ -226,7 +214,6 @@ Winter playlists are the looongest, especially in 2020.
 <img src="images/spotify_project/total_duration_season.png?raw=true" width="1000" class="zoom" alt="Zoomable Image"/>
 
 <img src="images/spotify_project/duration_over_years.png?raw=true" width="1000" class="zoom" alt="Zoomable Image"/>
-
 
 ### 14. Word Clouds by Season:
 
@@ -261,57 +248,4 @@ I’m diving into sentiment analysis on song lyrics using LLMs to uncover emotio
 
 ### Thanks for reading! Feel free to share your thoughts or feedback at battler_haft_0h@icloud.com!
 
-<p style="font-size:9px"> © Copyright of Varshini Srinivas </p>
-
---- 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  document.querySelectorAll('.zoom').forEach(function(element) {
-    element.addEventListener('click', function() {
-      this.classList.toggle('zoomed');
-    });
-  });
-});
-</script>
-
-<style>
-  .floating-button {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background-color: transparent;
-    border: none;
-    cursor: pointer;
-    transition: background-color 0.3s;
-  }
-
-  .floating-button:hover {
-    background-color: rgba(255, 20, 147, 0.1); /* Light hover effect */
-  }
-
-  .tooltip {
-    visibility: hidden;
-    width: 120px;
-    background-color: black;
-    color: #fff;
-    text-align: center;
-    border-radius: 5px;
-    padding: 5px 0;
-    position: absolute;
-    z-index: 1;
-    bottom: 30px;
-    right: 50%;
-    margin-right: -60px;
-  }
-
-  .floating-button:hover .tooltip {
-    visibility: visible;
-  }
-</style>
-
-<button class="floating-button" onclick="window.location.href='./'">
-    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="hotpink">
-        <path d="M12 3l10 9h-3v8h-4v-5h-6v5H5v-8H2l10-9z"/>
-    </svg>
-    <span class="tooltip">Return To Homepage</span>
-</button>
+---
