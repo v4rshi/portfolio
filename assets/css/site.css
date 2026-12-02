@@ -35,7 +35,7 @@ img { max-width: 100%; height: auto; }
   border-bottom: 1px solid var(--line);
 }
 .wordmark {
-  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 22px;
+  font-family: 'Merriweather', serif; font-weight: 900; font-size: 22px;
   letter-spacing: -.01em; text-transform: uppercase; color: var(--ink);
 }
 .wordmark:hover { text-decoration: none; }
@@ -110,7 +110,7 @@ div.project { position: relative; }
 .press span { text-transform: uppercase; letter-spacing: .1em; color: var(--ink-soft); margin-right: 4px; }
 .press a { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); }
 .press a:hover { border-color: #FF1493; color: #FF1493; text-decoration: none; }
-.project h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.2; margin: 0 0 8px; }
+.project h3 { font-family: 'Merriweather', serif; font-weight: 700; font-size: 20px; line-height: 1.2; margin: 0 0 8px; }
 .project p { font-size: 14px; color: var(--ink-soft); margin: 0 0 14px; line-height: 1.55; }
 .tags { display: flex; gap: 6px; flex-wrap: wrap; }
 .tag {
@@ -122,13 +122,13 @@ div.project { position: relative; }
 .post-header { margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
 .post-header .kicker { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin: 0 0 10px; }
 .post-header h1 {
-  font-family: 'Syne', sans-serif; font-weight: 800; text-transform: uppercase;
-  font-size: clamp(28px, 5vw, 42px); line-height: 1.02; letter-spacing: -.015em; margin: 0 0 14px;
+  font-family: 'Merriweather', serif; font-weight: 900;
+  font-size: clamp(26px, 4.4vw, 38px); line-height: 1.2; letter-spacing: -.01em; margin: 0 0 14px;
 }
 .post-header .meta { font-size: 13px; color: var(--ink-soft); margin: 0; }
 
-.article h2 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.2; margin: 48px 0 12px; }
-.article h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 19px; line-height: 1.3; margin: 40px 0 10px; }
+.article h2 { font-family: 'Merriweather', serif; font-weight: 700; font-size: 26px; line-height: 1.2; margin: 48px 0 12px; }
+.article h3 { font-family: 'Merriweather', serif; font-weight: 700; font-size: 19px; line-height: 1.3; margin: 40px 0 10px; }
 .article h4 { font-size: 15px; font-weight: 600; margin: 24px 0 8px; }
 .article h5 { font-size: 14px; font-weight: 500; color: var(--ink-soft); margin: 16px 0 8px; }
 .article strong { font-weight: 600; }
