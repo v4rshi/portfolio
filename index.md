@@ -7,7 +7,7 @@ layout: default
   <div>
     <p class="hello">hi, I'm</p>
     <h1>Varshi Srinivas</h1>
-    <p>Data scientist with a background in consulting, industrial engineering and operations research. I love storytelling with data in Python, SQL and Tableau. Off the clock I <a href="https://www.instagram.com/cafemonkii/" target="_blank" rel="noopener">cook</a> and make <a href="https://www.etsy.com/shop/StudioVarshi" target="_blank" rel="noopener">linocut prints</a>.</p>
+    <p>Data scientist with a background in consulting, industrial engineering and operations research. I love storytelling with data in Python, SQL and Tableau. Off the clock I <a href="https://www.instagram.com/cafemonkii/" target="_blank" rel="noopener">cook</a>.</p>
     <div class="links">
       <a class="btn primary" href="#projects">See projects</a>
       <a class="btn" href="https://drive.google.com/file/d/1aEIsk6zhlVCYyd0n1k4lEcuNgkFKHmJc/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a>
