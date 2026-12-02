@@ -52,7 +52,7 @@ layout: default
 
   <div class="project">
     <a class="cover" href="https://www.instagram.com/no.filter.kaapi.klub" target="_blank" rel="noopener" aria-label="No Filter Kaapi Klub on Instagram"></a>
-    <div class="thumb"><img src="images/kaapi_klub.png" alt="No Filter Kaapi Klub" onerror="this.remove()"></div>
+    <div class="thumb"><img src="images/kaapi_klub.jpg" alt="No Filter Kaapi Klub" onerror="this.remove()"></div>
     <div class="body">
       <h3>No Filter Kaapi Klub</h3>
       <p>My South Indian filter coffee (kaapi) club. Follow along on Instagram.</p>
