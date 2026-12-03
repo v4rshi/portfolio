@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bacon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful but calm, like a good habit app; no guilt.
+   IDEA: a moodboard of wants on one side, a piggy bank on the other.
+   PICTURE: the board of priced cards; the pig filling up.
+   COLOUR and TYPE: white and ink, hot pink #FF1493 accent; Epilogue + Inter.
+   LAYOUT: one centred column, two tabs, big numbers first. */
+:root{color-scheme:light;--bg:#fff;--ink:#1E2027;--soft:#5C5F6B;--line:#E8E4DC;--card:#fff;--tint:#FFF0F7;--pink:#FF1493;--pinkd:#C80F73}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:20px max(4vw,16px) 64px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.brand{font:800 26px/1 Epilogue,sans-serif;letter-spacing:-.03em}.brand b{color:var(--pink)}
+.tabs{display:flex;padding:4px;border:1px solid var(--line);border-radius:999px;gap:4px}
+.tabs a{text-decoration:none;color:var(--soft);font-weight:500;font-size:14px;padding:9px 18px;border-radius:999px;min-height:40px;display:flex;align-items:center}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.big{font:800 clamp(44px,9vw,84px)/1 Epilogue,sans-serif;letter-spacing:-.04em;margin:0}
+.lede{color:var(--soft);margin:8px 0 0;font-size:17px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.pink{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn:focus-visible,.tabs a:focus-visible,input:focus-visible,.x:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.add{display:grid;grid-template-columns:2fr 1fr 1.4fr auto;gap:8px;margin:28px 0 8px}
+.add input,.field input{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 14px;min-height:46px;font-size:16px;width:100%}
+.err{color:var(--pinkd);font-size:13px;min-height:20px;margin:0}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:12px}
+.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.tile{aspect-ratio:4/3;display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;background:hsl(var(--h) 60% 94%);color:hsl(var(--h) 40% 32%);font:800 44px/1 Epilogue,sans-serif;position:relative}
+.tile small{font:500 12px Inter,sans-serif;opacity:.9}
+.x{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:0;background:var(--card);color:var(--soft);cursor:pointer;font-size:14px}
+.cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cb .nm{font-weight:600;line-height:1.3}
+.cb .pr{font:800 22px/1.1 Epilogue,sans-serif;letter-spacing:-.02em;margin-top:2px}
+.cb .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:8px;font-size:13px;color:var(--soft)}
+.cb a{color:var(--soft)}
+.lock{font-size:12px;color:var(--soft)}
+.treat{padding:7px 12px;min-height:36px;font-size:13px}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:40px 20px;text-align:center;color:var(--soft)}
+.got{margin-top:28px}.got h3{font:600 14px Inter,sans-serif;color:var(--soft);margin:0 0 6px}
+.got li{color:var(--soft);font-size:14px}
+.pig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.stage{position:relative;width:100%;aspect-ratio:4/3;cursor:pointer}.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#pops{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pop{position:absolute;top:14%;font:800 22px/1 Epilogue,sans-serif;color:var(--pinkd);animation:pop .85s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes pop{0%{opacity:1;transform:translateY(0) scale(.85)}40%{opacity:1;transform:translateY(-28px) scale(1.1)}100%{opacity:0;transform:translateY(-56px) scale(.95)}}
+.snd{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:12px;color:var(--soft);cursor:pointer;min-height:32px;margin-left:8px}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:18px 0 6px}.bar i{display:block;height:100%;background:var(--pink);width:0;transition:width .5s}
+.meta{display:flex;justify-content:space-between;color:var(--soft);font-size:14px}
+.streak{display:inline-flex;gap:8px;align-items:center;background:var(--tint);color:var(--pinkd);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;margin-bottom:14px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.done{margin-top:22px;padding:14px 16px;border-radius:14px;background:var(--tint);display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:28px}
+.dots i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line)}
+.dots i.y{background:var(--pink);border-color:var(--pink)}.dots i.n{background:var(--line)}.dots i.t{border-color:var(--ink)}
+.legend{font-size:12px;color:var(--soft);margin-top:8px}
+.goal{margin-top:36px;border-top:1px solid var(--line);padding-top:20px}
+.field{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+.field label{font-size:13px;color:var(--soft);display:grid;gap:4px}
+.banner{background:var(--pink);color:#fff;border-radius:16px;padding:16px 18px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600}
+.banner a{color:#fff}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:999px;display:none;gap:12px;align-items:center;font-size:14px;z-index:5}
+.toast.on{display:flex}.toast button{background:none;border:0;color:var(--pink);font-weight:600;cursor:pointer;min-height:36px}
+.sync{font-size:12px;color:var(--soft);margin-top:40px;text-align:center}
+@media(prefers-reduced-motion:reduce){.pop{animation:none;opacity:0}.bar i{transition:none}}
+@media(max-width:700px){.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{font-size:32px;padding:10px}.tile small{display:none}.cb{padding:10px}.cb .row{flex-wrap:wrap}.add{grid-template-columns:1fr 1fr}.add .lnk{grid-column:1/-1}.add button{grid-column:1/-1}.pig{grid-template-columns:1fr;gap:12px}.field{grid-template-columns:1fr 1fr}.field button{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">bacon<b>.</b></div>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#wishlist" id="tw">Wishlist</a>
+      <a href="#piggy" id="tp">Piggy bank</a>
+    </nav>
+  </header>
+
+  <section id="wishlist" hidden>
+    <p class="big" id="total">$0</p>
+    <p class="lede" id="totalNote">of stuff you want right now.</p>
+    <form class="add" id="addForm" novalidate>
+      <input class="lnk" id="fLink" type="url" placeholder="Paste a link" autocomplete="off">
+      <input id="fPrice" inputmode="decimal" placeholder="Price" autocomplete="off">
+      <input id="fName" placeholder="Name (we'll guess)" autocomplete="off">
+      <button class="btn main" type="submit">Add</button>
+    </form>
+    <p class="err" id="addErr" role="alert"></p>
+    <div class="board" id="board"></div>
+    <div class="got" id="got"></div>
+  </section>
+
+  <section id="piggy" hidden>
+    <div id="banner"></div>
+    <div class="pig">
+      <div class="stage"><canvas id="pigCanvas" aria-label="Glass piggy bank filling with gold coins"></canvas><div id="pops" aria-hidden="true"></div></div>
+      <div>
+        <div><span class="streak" id="streak">0-day streak</span><button class="snd" id="snd" type="button" aria-pressed="true">Sound on</button></div>
+        <p class="big" id="saved">$0</p>
+        <p class="lede" id="savedNote">in the pig</p>
+        <div class="bar"><i id="barI"></i></div>
+        <div class="meta"><span id="goalTxt"></span><span id="dayTxt"></span></div>
+        <div id="today"></div>
+      </div>
+    </div>
+    <div class="dots" id="dots" aria-label="Days in this goal"></div>
+    <p class="legend">Pink: no-spend day · Grey: spent · Outline: today</p>
+    <div class="goal">
+      <form class="field" id="goalForm">
+        <label>A no-spend day adds<input id="gDaily" inputmode="decimal"></label>
+        <label>Goal length in days<input id="gDays" inputmode="numeric"></label>
+        <button class="btn" type="submit">Update goal</button>
+      </form>
+      <p class="err" id="goalErr" role="alert"></p>
+      <p class="legend" id="goalSum"></p>
+      <button class="btn" id="fresh" type="button" style="margin-top:8px">Start a new goal</button>
+      <div id="freshAsk"></div>
+    </div>
+  </section>
+
+  <p class="sync" id="sync">Saved in this browser</p>
+</div>
+<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastUndo" type="button">Undo</button></div>
+
+<script>
+{
+const KEY='bacon.v1';
+const blank=()=>({items:[],daily:30,days:30,start:today(),log:{},treats:[],updated:0});
+let S=blank(),dbRef=null,saving=false,queued=false,undoFn=null,toastT=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+(Math.round(n*100)/100).toLocaleString(undefined,{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+function today(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function addDays(iso,n){const [y,m,d]=iso.split('-').map(Number);return today(new Date(y,m-1,d+n))}
+function daysBetween(a,b){const p=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};return Math.round((p(b)-p(a))/864e5)}
+function num(v){const n=parseFloat(String(v).replace(/[^0-9.]/g,''));return isFinite(n)?n:NaN}
+
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.items)S=Object.assign(blank(),s)}catch(e){}}
+function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(dbRef)push()}
+async function push(){if(saving){queued=true;return}saving=true;try{await dbRef.set(JSON.parse(JSON.stringify(S)));$('sync').textContent='Saved to your Claude account'}catch(e){$('sync').textContent='Saved in this browser'}saving=false;if(queued){queued=false;push()}}
+
+const saved=()=>Object.values(S.log).reduce((a,v)=>a+(v>0?v:0),0)-S.treats.reduce((a,t)=>a+t.price,0);
+const goal=()=>S.daily*S.days;
+function streak(){let n=0,d=today();if(!(S.log[d]>0))d=addDays(d,-1);while(S.log[d]>0){n++;d=addDays(d,-1)}return n}
+
+function guess(url){try{const u=new URL(url);const host=u.hostname.replace(/^www\./,'');let seg=u.pathname.split('/').filter(Boolean).filter(s=>!/^(p|dp|product|products|item|items|shop|en|us|en-us|gp)$/i.test(s)&&!/^[A-Z0-9]{8,}$/.test(s)&&!/^\d+$/.test(s));let name=(seg.sort((a,b)=>b.length-a.length)[0]||'').replace(/\.(html?|php|aspx?)$/,'').replace(/[-_+]+/g,' ').replace(/\b\d{5,}\b/g,'').trim();name=name?name.charAt(0).toUpperCase()+name.slice(1):'';return{host,name}}catch(e){return{host:'',name:''}}}
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
+
+
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+class Sound{constructor(){this.on=true;this.ctx=null}
+  init(){if(!this.ctx){const A=window.AudioContext||window.webkitAudioContext;if(A)this.ctx=new A()}if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume()}
+  clink(){if(!this.on)return;try{this.init();if(!this.ctx)return;const c=this.ctx,n=c.currentTime,a=c.createOscillator(),b=c.createOscillator(),g=c.createGain(),j=.94+Math.random()*.14;a.type='sine';b.type='triangle';a.frequency.setValueAtTime(1950*j,n);a.frequency.exponentialRampToValueAtTime(2650*j,n+.04);b.frequency.setValueAtTime(3120*j,n);g.gain.setValueAtTime(.001,n);g.gain.linearRampToValueAtTime(.09,n+.008);g.gain.exponentialRampToValueAtTime(.0001,n+.24);a.connect(g);b.connect(g);g.connect(c.destination);a.start(n);b.start(n);a.stop(n+.25);b.stop(n+.25)}catch(e){}}
+  fanfare(){if(!this.on)return;try{this.init();if(!this.ctx)return;[523.25,659.25,783.99,1046.5].forEach((f,i)=>{const c=this.ctx,n=c.currentTime+i*.09,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(f,n);g.gain.setValueAtTime(.001,n);g.gain.linearRampToValueAtTime(.14,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+.45);o.connect(g);g.connect(c.destination);o.start(n);o.stop(n+.46)})}catch(e){}}}
+class Pig{
+  constructor(cv){this.cv=cv;this.c=cv.getContext('2d');this.sound=new Sound();this.ratio=0;this.coins=[];this.falling=[];this.parts=[];this.off=0;this.vel=0;this.sx=1;this.sy=1;this.running=false;this.ink='#1E2027';
+    const ro=new ResizeObserver(()=>this.resize());ro.observe(cv);this.resize()}
+  resize(){const r=this.cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);this.cv.width=Math.max(1,r.width*d|0);this.cv.height=Math.max(1,r.height*d|0);this.ink=getComputedStyle(document.body).color;this.draw()}
+  body(c){c.beginPath();c.moveTo(270,118);c.bezierCurveTo(355,114,445,148,462,232);c.bezierCurveTo(472,282,452,326,416,348);c.lineTo(414,386);c.quadraticCurveTo(412,396,396,396);c.lineTo(374,396);c.quadraticCurveTo(362,396,360,384);c.lineTo(356,362);c.bezierCurveTo(315,370,265,370,224,360);c.lineTo(218,386);c.quadraticCurveTo(216,396,200,396);c.lineTo(178,396);c.quadraticCurveTo(166,396,165,384);c.lineTo(164,344);c.bezierCurveTo(138,328,124,304,120,282);c.lineTo(94,280);c.quadraticCurveTo(82,278,82,254);c.quadraticCurveTo(82,230,96,228);c.lineTo(122,224);c.bezierCurveTo(132,174,176,134,240,120);c.closePath()}
+  target(){return this.ratio<=0?0:Math.max(1,Math.min(145,Math.ceil(this.ratio*145)))}
+  coin(){const k=this.coins.length,y=354-k/145*204+(Math.random()-.5)*8,hw=Math.sin((y-140)/220*Math.PI)*138+22;return{x:290+(Math.random()*2-1)*(hw-18),y,r:15+Math.random()*2.5,t:(Math.random()-.5)*.65,edge:Math.random()<.38}}
+  sync(){const t=this.target();while(this.coins.length>t)this.coins.pop();while(this.coins.length<t)this.coins.push(this.coin())}
+  setRatio(r){this.ratio=Math.max(0,r);if(!this.falling.length)this.sync();this.draw()}
+  drop(n){if(RM){this.sound.clink();return}for(let i=0;i<n;i++)this.falling.push({x:278+(Math.random()-.5)*26,y:-25,vy:140+Math.random()*60,r:17,a:Math.random()*Math.PI,sp:8+Math.random()*6,delay:i*.065,inside:false});this.start()}
+  bounce(s){this.vel=95*s;this.sx=1+.025*s;this.sy=1-.03*s;this.start()}
+  spark(x,y,n,big){for(let i=0;i<n;i++){const a=big?Math.random()*Math.PI*2:Math.PI*2*i/n+Math.random()*.5,v=big?80+Math.random()*210:45+Math.random()*85;this.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(big?60:30),s:big?4+Math.random()*5:3+Math.random()*4,life:big?1.2:1,dec:big?.85+Math.random()*.5:1.4+Math.random()*.8,col:big?['#FACC15','#FF1493','#FEF08A','#FF7AC1'][i%4]:(Math.random()>.3?'#FACC15':'#FEF08A')})}}
+  celebrate(){this.sound.fanfare();if(RM)return;for(let i=0;i<42;i++)this.spark(285+(Math.random()-.5)*180,230+(Math.random()-.5)*120,1,true);this.start()}
+  start(){if(this.running||RM){this.draw();return}this.running=true;this.last=performance.now();requestAnimationFrame(t=>this.loop(t))}
+  loop(now){const dt=Math.min(.05,(now-this.last)/1000);this.last=now;this.step(dt);this.draw();
+    const busy=this.falling.length||this.parts.length||Math.abs(this.off)>.05||Math.abs(this.vel)>.5||Math.abs(this.sx-1)>.001;
+    if(busy)requestAnimationFrame(t=>this.loop(t));else{this.running=false;this.off=0;this.vel=0;this.sx=this.sy=1;this.sync();this.draw()}}
+  step(dt){this.vel+=(-180*this.off-14*this.vel)*dt;this.off+=this.vel*dt;this.sx+=(1-this.sx)*Math.min(1,dt*14);this.sy+=(1-this.sy)*Math.min(1,dt*14);
+    const top=this.coins.length?Math.max(155,345-this.coins.length/145*185):345;
+    for(let i=this.falling.length-1;i>=0;i--){const f=this.falling[i];if(f.delay>0){f.delay-=dt;continue}f.vy+=1450*dt;f.y+=f.vy*dt;f.a+=f.sp*dt;
+      if(!f.inside&&f.y>=122){f.inside=true;this.spark(f.x,122,5)}
+      if(f.y>=top){if(this.coins.length<this.target())this.coins.push(this.coin());this.bounce(.85);this.sound.clink();this.spark(f.x,top,4);this.falling.splice(i,1)}}
+    for(let i=this.parts.length-1;i>=0;i--){const p=this.parts[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=180*dt;p.life-=p.dec*dt;if(p.life<=0)this.parts.splice(i,1)}}
+  gold(c,x,y,r,a,edge){c.save();c.translate(x,y);if(edge){c.rotate(a);const w=r*1.85,h=r*.56,g=c.createLinearGradient(-w/2,-h/2,w/2,h/2);g.addColorStop(0,'#B45309');g.addColorStop(.35,'#FDE047');g.addColorStop(.7,'#EAB308');g.addColorStop(1,'#92400E');c.fillStyle=g;c.beginPath();c.roundRect(-w/2,-h/2,w,h,3);c.fill();c.strokeStyle='#78350F';c.lineWidth=1;c.stroke()}
+    else{c.scale(Math.max(.22,Math.abs(Math.cos(a))),1);const g=c.createLinearGradient(-r,-r,r,r);g.addColorStop(0,'#FEF08A');g.addColorStop(.45,'#EAB308');g.addColorStop(1,'#A16207');c.fillStyle=g;c.beginPath();c.arc(0,0,r,0,7);c.fill();c.strokeStyle='#854D0E';c.lineWidth=1.4;c.stroke();c.strokeStyle='rgba(254,240,138,.85)';c.lineWidth=1.2;c.beginPath();c.arc(0,0,r*.74,0,7);c.stroke()}c.restore()}
+  draw(){const c=this.c,W=this.cv.width,H=this.cv.height;c.clearRect(0,0,W,H);const k=Math.min(W/600,H/450);c.save();c.translate((W-600*k)/2,(H-450*k)/2);c.scale(k,k);
+    c.fillStyle='rgba(128,128,128,.12)';c.beginPath();c.ellipse(285,402,170,12,0,0,7);c.fill();
+    for(const f of this.falling)if(f.delay<=0&&!f.inside)this.gold(c,f.x,f.y,f.r,f.a,false);
+    c.save();c.translate(285,396+this.off);c.scale(this.sx,this.sy);c.translate(-285,-396);
+    c.strokeStyle=this.ink;c.globalAlpha=.55;c.lineWidth=5;c.lineCap='round';c.beginPath();c.moveTo(458,224);c.bezierCurveTo(492,210,498,245,476,250);c.bezierCurveTo(462,253,468,228,495,235);c.stroke();c.globalAlpha=1;
+    this.body(c);c.fillStyle='rgba(255,20,147,.06)';c.fill();
+    c.save();this.body(c);c.clip();for(const s of this.coins)this.gold(c,s.x,s.y,s.r,s.t,s.edge);for(const f of this.falling)if(f.delay<=0&&f.inside)this.gold(c,f.x,f.y,f.r,f.a,false);c.restore();
+    c.fillStyle=this.ink;c.beginPath();c.ellipse(278,120,32,4.5,-.04,0,7);c.fill();
+    this.body(c);c.strokeStyle=this.ink;c.globalAlpha=.7;c.lineWidth=3;c.stroke();c.globalAlpha=1;
+    c.save();this.body(c);c.clip();c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=9;c.beginPath();c.arc(285,255,134,Math.PI*1.15,Math.PI*1.62);c.stroke();c.restore();
+    c.beginPath();c.moveTo(192,144);c.quadraticCurveTo(176,98,206,94);c.quadraticCurveTo(226,96,224,134);c.closePath();c.fillStyle='rgba(255,20,147,.08)';c.fill();c.strokeStyle=this.ink;c.globalAlpha=.7;c.lineWidth=2.5;c.stroke();
+    c.lineWidth=2;c.beginPath();c.ellipse(95,254,7,22,0,0,7);c.stroke();c.globalAlpha=1;c.fillStyle=this.ink;c.beginPath();c.ellipse(154,198,4.5,6.5,-.2,0,7);c.fill();
+    c.restore();
+    for(const p of this.parts){c.save();c.globalAlpha=Math.max(0,Math.min(1,p.life));c.fillStyle=p.col;c.translate(p.x,p.y);c.beginPath();c.moveTo(0,-p.s*1.6);c.lineTo(p.s*.45,-p.s*.45);c.lineTo(p.s*1.6,0);c.lineTo(p.s*.45,p.s*.45);c.lineTo(0,p.s*1.6);c.lineTo(-p.s*.45,p.s*.45);c.lineTo(-p.s*1.6,0);c.lineTo(-p.s*.45,-p.s*.45);c.closePath();c.fill();c.restore()}
+    c.restore()}
+}
+const pig=new Pig($('pigCanvas'));
+function popText(t){if(RM)return;const d=document.createElement('div');d.className='pop';d.textContent=t;d.style.left=(40+Math.random()*14)+'%';$('pops').appendChild(d);setTimeout(()=>d.remove(),900)}
+function renderWish(){
+  const live=S.items,tot=live.reduce((a,i)=>a+i.price,0);
+  $('total').textContent=money(tot);
+  $('totalNote').textContent=live.length?`of stuff you want right now. That's ${Math.ceil(tot/S.daily)} no-spend days of saving.`:'of stuff you want right now.';
+  const open=saved()>=goal(),pot=saved();
+  $('board').innerHTML=live.length?live.map(i=>{
+    const h=hue(i.host||i.name);const safe=/^https:\/\//.test(i.link)?i.link:'';
+    const act=open&&i.price<=pot?`<button class="btn pink treat" data-treat="${esc(i.id)}">Treat myself</button>`:`<span class="lock">${open?'Not enough in the pig':'Locked until your goal'}</span>`;
+    return `<article class="card"><div class="tile" style="--h:${h}"><span>${esc((i.name||i.host||'?').charAt(0).toUpperCase())}</span><small>${esc(i.host||'')}</small><button class="x" data-del="${esc(i.id)}" aria-label="Remove ${esc(i.name)}">✕</button></div><div class="cb"><div class="nm">${esc(i.name||i.host)}</div><div class="pr">${money(i.price)}</div><div class="row">${safe?`<a href="${esc(safe)}" target="_blank" rel="noopener">Open ↗</a>`:'<span></span>'}${act}</div></div></article>`}).join('')
+    :'<div class="empty" style="grid-column:1/-1">Paste a link to something you want. It goes here instead of in your cart.</div>';
+  $('got').innerHTML=S.treats.length?`<h3>Got it, guilt-free</h3><ul>${S.treats.map(t=>`<li>${esc(t.name)}, ${money(t.price)}</li>`).join('')}</ul>`:'';
+}
+
+function renderPig(){
+  const pot=saved(),g=goal(),p=Math.max(0,Math.min(1,pot/g)),t=today(),day=Math.min(S.days,daysBetween(S.start,t)+1);
+  $('saved').textContent=money(Math.max(0,pot));
+  $('savedNote').textContent=`in the pig, of your ${money(g)} goal`;
+  $('barI').style.width=(p*100)+'%';
+  pig.setRatio(Math.max(0,pot)/g);
+  const st=streak();$('streak').textContent=`${st}-day streak`;
+  $('goalTxt').textContent=money(Math.max(0,g-pot))+' to go';
+  $('dayTxt').textContent=day>0?`Day ${day} of ${S.days}`:`Starts ${S.start}`;
+  const v=S.log[t];
+  $('today').innerHTML=v===undefined?`<div class="acts"><button class="btn pink" id="noSpend" type="button">I didn't spend today · +${money(S.daily)}</button><button class="btn" id="spent" type="button">I spent today</button></div>`
+    :`<div class="done"><span>${v>0?`Nice. ${money(v)} went in the pig today.`:'Logged as a spend day. The pig keeps everything already in it.'}</span><button class="btn" id="undoDay" type="button">Undo</button></div>`;
+  $('dots').innerHTML=Array.from({length:S.days},(_,i)=>{const d=addDays(S.start,i),l=S.log[d];return `<i class="${l>0?'y':l===0?'n':''}${d===t?' t':''}" title="${d}"></i>`}).join('');
+  $('banner').innerHTML=pot>=g?`<div class="banner"><span>Goal hit. Your wishlist is unlocked.</span><a href="#wishlist">Pick a treat →</a></div>`:'';
+  $('gDaily').value=S.daily;$('gDays').value=S.days;
+  $('goalSum').textContent=`${S.days} days × ${money(S.daily)} = ${money(g)} goal. Started ${S.start}.`;
+}
+function render(){renderWish();renderPig()}
+
+function route(){const w=location.hash!=='#piggy';$('wishlist').hidden=!w;$('piggy').hidden=w;$('tw').toggleAttribute('aria-current',w);$('tp').toggleAttribute('aria-current',!w);if(w)$('tw').setAttribute('aria-current','page');else $('tp').setAttribute('aria-current','page')}
+window.addEventListener('hashchange',route);
+
+function toast(msg,undo){$('toastMsg').textContent=msg;undoFn=undo;$('toastUndo').style.display=undo?'':'none';$('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),5000)}
+$('toastUndo').addEventListener('click',()=>{if(undoFn){undoFn();save();render()}$('toast').classList.remove('on')});
+
+$('fLink').addEventListener('input',e=>{const g=guess(e.target.value.trim());if(g.name&&!$('fName').dataset.typed)$('fName').value=g.name});
+$('fName').addEventListener('input',e=>{e.target.dataset.typed=e.target.value?'1':''});
+$('addForm').addEventListener('input',()=>$('addErr').textContent='');
+$('addForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const link=$('fLink').value.trim(),price=num($('fPrice').value),g=guess(link);let name=$('fName').value.trim()||g.name;
+  if(!link&&!name){$('addErr').textContent='Paste a link or type a name first.';return}
+  if(link&&!g.host){$('addErr').textContent="That link doesn't look right. Check it starts with https://";return}
+  if(!(price>0)){$('addErr').textContent='Add the price so it counts toward your total.';return}
+  S.items.unshift({id:Date.now().toString(36),link,host:g.host,name:name||g.host,price,added:today()});
+  $('addForm').reset();delete $('fName').dataset.typed;save();render();$('fLink').focus();
+});
+$('board').addEventListener('click',e=>{
+  const del=e.target.closest('[data-del]'),tr=e.target.closest('[data-treat]');
+  if(del){const i=S.items.findIndex(x=>x.id===del.dataset.del);const it=S.items[i];S.items.splice(i,1);save();render();toast(`Removed ${it.name}. ${money(it.price)} you won't spend.`,()=>S.items.splice(i,0,it))}
+  if(tr){const i=S.items.findIndex(x=>x.id===tr.dataset.treat);const it=S.items[i];S.items.splice(i,1);S.treats.push({name:it.name,price:it.price,date:today(),item:it});save();render();toast(`Enjoy it. ${money(it.price)} came out of the pig.`,()=>{S.treats.pop();S.items.splice(i,0,it)})}
+});
+$('piggy').addEventListener('click',e=>{
+  const t=today();
+  if(e.target.id==='noSpend'){const before=saved();S.log[t]=S.daily;pig.drop(Math.min(10,Math.max(3,Math.round(S.daily/5))));popText('+'+money(S.daily));save();render();if(before<goal()&&saved()>=goal())pig.celebrate()}
+  if(e.target.closest('.stage')){pig.bounce(.6);pig.sound.clink()}
+  if(e.target.id==='snd'){pig.sound.on=!pig.sound.on;e.target.textContent=pig.sound.on?'Sound on':'Sound off';e.target.setAttribute('aria-pressed',pig.sound.on);try{localStorage.setItem('bacon.sound',pig.sound.on?'1':'0')}catch(x){}}
+  if(e.target.id==='spent'){S.log[t]=0;save();render();toast('No shame. Your pig keeps what it has; the streak just restarts.')}
+  if(e.target.id==='undoDay'){delete S.log[t];save();render()}
+  if(e.target.id==='fresh'){$('freshAsk').innerHTML=`<div class="done"><span>Empty the pig and start a new ${S.days}-day goal from today? Your wishlist stays.</span><span><button class="btn pink" id="freshYes" type="button">Start fresh</button> <button class="btn" id="freshNo" type="button">Cancel</button></span></div>`}
+  if(e.target.id==='freshNo')$('freshAsk').innerHTML='';
+  if(e.target.id==='freshYes'){S.log={};S.treats=[];S.start=t;$('freshAsk').innerHTML='';save();render()}
+});
+$('goalForm').addEventListener('submit',e=>{
+  e.preventDefault();const d=num($('gDaily').value),n=Math.round(num($('gDays').value));
+  if(!(d>0)){$('goalErr').textContent='A no-spend day needs to be worth more than $0.';return}
+  if(!(n>=1&&n<=366)){$('goalErr').textContent='Pick a length between 1 and 366 days.';return}
+  $('goalErr').textContent='';S.daily=d;S.days=n;save();render();toast('Goal updated.')
+});
+
+load();try{if(localStorage.getItem('bacon.sound')==='0'){pig.sound.on=false;$('snd').textContent='Sound off';$('snd').setAttribute('aria-pressed','false')}}catch(x){}route();render();
+window.addEventListener('hashchange',()=>{if(location.hash==='#piggy')pig.resize()});
+(async()=>{try{
+  const [db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);
+  if(!db||!user)return;const id=await user.id();if(!id)return;
+  dbRef=db.doc('data/users/'+id+'/bacon');
+  const timer=setTimeout(()=>{$('sync').textContent='Saved in this browser (account not reachable yet)'},10000);
+  const snap=await dbRef.get();clearTimeout(timer);
+  const remote=snap.exists?snap.data():null;
+  if(remote&&(remote.updated||0)>(S.updated||0)){S=Object.assign(blank(),JSON.parse(JSON.stringify(remote)));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+  else if(S.updated)push();
+  $('sync').textContent='Saved to your Claude account';
+}catch(e){}})();
+}
+</script>
+</body>
+</html>
