@@ -2,7 +2,7 @@
 
 **Live site:** https://v4rshi.github.io/portfolio/
 
-I'm a data professional with an interest in product. Most of my experience is in retail analytics, across asset protection and marketing analytics. I like building things I'd actually use, and in my spare time I run a coffee business, [No Filter Kaapi Klub](https://www.instagram.com/no.filter.kaapi.klub).
+I'm a data professional drawn to product, with most of my experience in retail analytics, from asset protection to marketing. I'm most interested in where data meets food, fashion and all things creative. Outside work I experiment in the kitchen and built [No Filter Kaapi Klub](https://www.instagram.com/no.filter.kaapi.klub), a community around my love of coffee and my South Indian culture.
 
 **Looking for:** product-focused data and analytics roles.
 
