@@ -157,7 +157,7 @@ div.project { position: relative; }
 .article hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
 .article img { display: block; margin: 20px auto; border-radius: 10px; border: 1px solid var(--line); }
 .article img.zoom { cursor: zoom-in; }
-.article iframe { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; border: 1px solid var(--line); border-radius: 10px; margin: 20px 0; }
+.article iframe:not(.instagram-media) { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; border: 1px solid var(--line); border-radius: 10px; margin: 20px 0; }
 .article blockquote { margin: 24px 0; padding: 4px 20px; border-left: 3px solid var(--accent); color: var(--ink-soft); }
 .article code { font-size: .9em; background: #F6F5F2; padding: 2px 6px; border-radius: 6px; }
 .article pre { background: #F6F5F2; padding: 16px; border-radius: 10px; overflow-x: auto; }
