@@ -5,8 +5,8 @@ layout: default
 <section class="hero">
   <img src="images/circle_headshot.png" alt="Varshi Srinivas">
   <div>
-    <p class="hello">hi, I'm</p>
-    <h1 data-type="Varshi Srinivas" aria-label="Varshi Srinivas"><span class="ghost" aria-hidden="true">Varshi Srinivas</span><span class="live" aria-hidden="true"><span class="typed">Varshi Srinivas</span><span class="caret"></span></span></h1>
+    <p class="hello type" data-type="hi, I'm" aria-label="hi, I'm"><span class="ghost" aria-hidden="true">hi, I'm</span><span class="live" aria-hidden="true"><span class="typed">hi, I'm</span><span class="caret"></span></span></p>
+    <h1 class="type" data-type="Varshi Srinivas" aria-label="Varshi Srinivas"><span class="ghost" aria-hidden="true">Varshi Srinivas</span><span class="live" aria-hidden="true"><span class="typed">Varshi Srinivas</span><span class="caret"></span></span></h1>
     <p>Data scientist with a background in consulting, industrial engineering and operations research. I love storytelling with data in Python, SQL and Tableau. Off the clock I <a href="https://www.instagram.com/cafemonkii/" target="_blank" rel="noopener">cook</a>.</p>
     <div class="links">
       <a class="btn primary" href="#projects">See projects</a>

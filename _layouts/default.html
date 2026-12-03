@@ -9,8 +9,7 @@
   <link rel="icon" type="image/png" href="{{ '/images/logo.png' | relative_url }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
@@ -36,19 +35,24 @@
   </footer>
 
   <script>
-    // Type out the homepage name letter by letter.
+    // Type "hi, I'm", pause, then type the name, with one cursor moving between them.
     (function () {
-      var el = document.querySelector('.hero h1[data-type]');
-      if (!el) return;
-      var text = el.getAttribute('data-type');
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.classList.add('done'); return; }
-      var out = el.querySelector('.typed'), i = 0;
-      out.textContent = '';
-      (function tick() {
-        out.textContent = text.slice(0, ++i);
-        if (i < text.length) setTimeout(tick, text[i - 1] === ' ' ? 220 : 90 + Math.random() * 70);
-        else el.classList.add('done');
-      })();
+      var lines = Array.prototype.slice.call(document.querySelectorAll('.hero .type'));
+      if (!lines.length) return;
+      var last = lines[lines.length - 1];
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { last.classList.add('done'); return; }
+      lines.forEach(function (el) { el.querySelector('.typed').textContent = ''; });
+      function typeLine(n) {
+        var el = lines[n], text = el.getAttribute('data-type'), out = el.querySelector('.typed'), i = 0;
+        el.classList.add('typing');
+        (function tick() {
+          out.textContent = text.slice(0, ++i);
+          if (i < text.length) return setTimeout(tick, text[i - 1] === ' ' ? 200 : 85 + Math.random() * 70);
+          if (n + 1 < lines.length) setTimeout(function () { el.classList.remove('typing'); typeLine(n + 1); }, 450);
+          else el.classList.add('done');
+        })();
+      }
+      setTimeout(function () { typeLine(0); }, 300);
     })();
   </script>
   <script>
