@@ -7,10 +7,12 @@ layout: default
   <div>
     <p class="hello type" data-type="hi, I'm" aria-label="hi, I'm"><span class="ghost" aria-hidden="true">hi, I'm</span><span class="live" aria-hidden="true"><span class="typed">hi, I'm</span><span class="caret"></span></span></p>
     <h1 class="type" data-type="Varshi Srinivas" aria-label="Varshi Srinivas"><span class="ghost" aria-hidden="true">Varshi Srinivas</span><span class="live" aria-hidden="true"><span class="typed">Varshi Srinivas</span><span class="caret"></span></span></h1>
-    <p>Data scientist with a background in consulting, industrial engineering and operations research. I love storytelling with data in Python, SQL and Tableau. Off the clock I <a href="https://www.instagram.com/cafemonkii/" target="_blank" rel="noopener">cook</a>.</p>
+    <p>Data professional with an interest in product. Most of my experience is in retail analytics, across asset protection and marketing analytics. I enjoy making things I'd actually use, like my <a href="https://v4rshi.github.io/travel_guide/" target="_blank" rel="noopener">travel guide</a>. In my spare time I <a href="https://www.instagram.com/cafemonkii/" target="_blank" rel="noopener">cook</a>, and I started a coffee business, <a href="https://www.instagram.com/no.filter.kaapi.klub" target="_blank" rel="noopener">No Filter Kaapi Klub</a>. I'm excited to see where it goes.</p>
+    <p class="looking"><strong>Looking for:</strong> product-focused data and analytics roles.</p>
     <div class="links">
       <a class="btn primary" href="#projects">See projects</a>
       <a class="btn" href="https://drive.google.com/file/d/1aEIsk6zhlVCYyd0n1k4lEcuNgkFKHmJc/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a>
+      <a class="btn" href="https://github.com/v4rshi" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="btn" href="mailto:battler_haft_0h@icloud.com">Email</a>
     </div>
   </div>

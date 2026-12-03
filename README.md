@@ -1,51 +1,32 @@
-## Developer Portfolio Landing Page Template
+# Varshi Srinivas · Portfolio
 
-### Introduction
+**Live site:** https://v4rshi.github.io/portfolio/
 
-Use this template if you need a quick developer / data science portfolio! Based on a Minimal Jekyll theme for GitHub Pages.
+I'm a data professional with an interest in product. Most of my experience is in retail analytics, across asset protection and marketing analytics. I like building things I'd actually use, and in my spare time I run a coffee business, [No Filter Kaapi Klub](https://www.instagram.com/no.filter.kaapi.klub).
 
-<img src="images/demo.gif?raw=true"/>
+**Looking for:** product-focused data and analytics roles.
 
-### Installation
+## Projects
 
-See full step by step tutorial [on Medium](https://medium.com/@evanca/set-up-your-portfolio-website-in-less-than-10-minutes-with-github-pages-d0efa8ff56fd).
-___
+| Project | What it is | Tools |
+|---|---|---|
+| [Soundtrack of My Life](https://v4rshi.github.io/portfolio/seasons_eda.html) | Exploratory analysis of 9 years of my Spotify playlists: seasonal listening patterns, valence over time, genre Pareto, t-SNE + K-Means clustering. | Python, pandas, Plotly, scikit-learn |
+| [Sentiment Analysis & Recommender](https://v4rshi.github.io/portfolio/sentiment_analysis.html) | Lyrics pipeline with transformer-based emotion classification (sliding window over long lyrics), plus a mood-based recommender and a small web front end, [V's Musical Mood Ring](https://v4rshi.github.io/portfolio/mood_ring.html). | Python, PyTorch, Hugging Face, HTML/CSS/JS |
+| [Travel Guide](https://v4rshi.github.io/travel_guide/) | Interactive map of my favourite eats, coffee, shops and things to do by city. ([repo](https://github.com/v4rshi/travel_guide)) | HTML, CSS, JavaScript, Leaflet |
 
-You can use the editor on GitHub to maintain and preview the content for your website in Markdown files.
+## Notebooks
 
-Whenever you commit to this repository, GitHub Pages will run [Jekyll](https://jekyllrb.com/) to rebuild the pages in your site, from the content in your Markdown files.
+The analysis behind each write-up lives in [`notebooks/`](notebooks):
 
-### Markdown
+- `seasons_eda.ipynb`: Spotify seasonal EDA
+- `lyrics_extraction.ipynb`: fetching and cleaning lyrics
+- `sentiment_analysis.ipynb`: emotion classification on lyrics
+- `recommender.ipynb`: mood-based recommendation logic
 
-Markdown is a lightweight and easy-to-use syntax for styling your writing. It includes conventions for
+## About this site
 
-```markdown
-Syntax highlighted code block
+Built with Jekyll and hosted on GitHub Pages. The layout is in `_layouts/default.html` and styles in `assets/css/site.css`; each project page is a Markdown file in the repo root. Charts and images live in `images/`.
 
-# Header 1
-## Header 2
-### Header 3
+## Contact
 
-- Bulleted
-- List
-
-1. Numbered
-2. List
-
-**Bold** and _Italic_ and `Code` text
-
-[Link](url) and ![Image](src)
-```
-
-For more details see [GitHub Flavored Markdown](https://guides.github.com/features/mastering-markdown/).
-
-### Roadmap
-
-See the [open issues](https://github.com/evanca/quick-portfolio/issues) for a list of proposed features (and known issues).
-___
-
-### References
-
-[1] Jekyll theme "Minimal" for GitHub Pages: https://github.com/pages-themes/minimal (CC0 1.0 Universal License)
-<br>[2] Dummy photo via: https://pixabay.com/photos/man-male-adult-person-caucasian-1209494/ (Pixabay License)
-<br>[3] Dummy thumbnail image created by rawpixel.com: https://www.freepik.com/free-vector/set-elements-infographic_2807573.htm (Standard Freepik License)
+[LinkedIn](https://www.linkedin.com/in/sriniv37/) · [Email](mailto:battler_haft_0h@icloud.com)
