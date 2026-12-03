@@ -90,7 +90,7 @@ function readState_() {
   }));
   return {
     daily: Number(s.daily) || 30, days: Number(s.days) || 30, start: s.start ? day_(s.start) : '',
-    share: s.share === '' || s.share == null ? 20 : Number(s.share), remind: String(s.remind || '20:30'),
+    share: s.share === '' || s.share == null ? 20 : Number(s.share), remind: String(s.remind || '20:30').replace(/^'/, ''),
     kept: { total: Number(s.kept_total) || 0, count: Number(s.kept_count) || 0 },
     updated: Number(s.updated) || 0, items, log, treats, moves,
     big: { name: String(s.big_name || ''), target: Number(s.big_target) || 0, reward: String(s.big_reward || ''), history: rows_('Balance').map(r => ({ date: day_(r[0]), amount: Number(r[1]), ts: Number(r[2]) || 0 })) },
@@ -100,7 +100,7 @@ function readState_() {
 function writeState_(st) {
   const b = st.big || {};
   write_('Settings', [['daily', st.daily], ['days', st.days], ['start', st.start], ['updated', st.updated], ['big_name', text_(b.name)], ['big_target', b.target || 0], ['big_reward', text_(b.reward)],
-    ['share', st.share], ['remind', text_(st.remind)], ['kept_total', (st.kept || {}).total || 0], ['kept_count', (st.kept || {}).count || 0]]);
+    ['share', st.share], ['remind', "'" + (st.remind || '20:30')], ['kept_total', (st.kept || {}).total || 0], ['kept_count', (st.kept || {}).count || 0]]);
   write_('Balance', (b.history || []).map(h => [h.date, h.amount, h.ts || '']));
   write_('Moves', (st.moves || []).map(m => [m.date, m.amount, m.g || '', m.ts || '']));
   write_('Wishlist', (st.items || []).map(i => [text_(i.id), text_(i.name), i.price, text_(i.link), text_(i.host), i.added || '']));
