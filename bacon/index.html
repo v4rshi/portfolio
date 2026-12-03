@@ -63,6 +63,18 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .dots i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line)}
 .dots i.y{background:var(--pink);border-color:var(--pink)}.dots i.n{background:var(--line)}.dots i.t{border-color:var(--ink)}
 .legend{font-size:12px;color:var(--soft);margin-top:8px}
+.bigcard{margin-top:36px;border:1px solid var(--line);border-radius:20px;padding:22px 24px}
+.bigcard.won{background:var(--tint);border-color:var(--pink)}
+.bigcard .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.bigcard .lbl{font-size:13px;color:var(--soft);margin:0}
+.bigcard h2{font:800 24px/1.2 Epilogue,sans-serif;letter-spacing:-.02em;margin:2px 0 0}
+.bigcard .amt{font:800 clamp(36px,6vw,52px)/1 Epilogue,sans-serif;letter-spacing:-.03em;margin:18px 0 0}.bigcard .amt span{font:500 16px Inter,sans-serif;color:var(--soft);letter-spacing:0;margin-left:6px}
+.bigcard .bar{height:14px;border-radius:7px}
+.bigcard .unlock{margin:14px 0 0;font-size:15px}.bigcard .unlock b{color:var(--pinkd)}
+.bigcard form{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;align-items:end}
+.bigcard form label{font-size:13px;color:var(--soft);display:grid;gap:4px;flex:1 1 160px}
+.bigcard input{border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-height:46px;font-size:16px;width:100%;background:var(--card)}
+.spark{display:block;width:100%;height:48px;margin-top:14px}
 .goal{margin-top:36px;border-top:1px solid var(--line);padding-top:20px}
 .field{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
 .field label{font-size:13px;color:var(--soft);display:grid;gap:4px}
@@ -74,7 +86,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .hero{padding:12px 0 8px;max-width:760px}
 .slogan{font:800 clamp(40px,7.5vw,76px)/1.02 Epilogue,sans-serif;letter-spacing:-.035em;margin:0 0 16px;text-wrap:balance}
 a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}a.btn.pink{color:#fff}
-.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:36px 0}
+.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:36px 0}
 .glance a{border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:inherit;display:block}
 .glance a:hover{border-color:var(--ink)}
 .glance .n{font:800 30px/1.1 Epilogue,sans-serif;letter-spacing:-.02em;margin-top:4px}.glance .l{font-size:13px;color:var(--soft)}
@@ -85,7 +97,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 .datacard input{border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-height:46px;font-size:16px;width:100%}
 .sync{font-size:12px;color:var(--soft);margin-top:40px;text-align:center}
 @media(prefers-reduced-motion:reduce){.pop{animation:none;opacity:0}.bar i{transition:none}}
-@media(max-width:700px){.glance{grid-template-columns:1fr}.why p{font-size:17px}.datacard form{grid-template-columns:1fr}.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{font-size:32px;padding:10px}.tile small{display:none}.cb{padding:10px}.cb .row{flex-wrap:wrap}.add{grid-template-columns:1fr 1fr}.add .lnk{grid-column:1/-1}.add button{grid-column:1/-1}.pig{grid-template-columns:1fr;gap:12px}.field{grid-template-columns:1fr 1fr}.field button{grid-column:1/-1}}
+@media(max-width:700px){.glance{grid-template-columns:1fr 1fr}.why p{font-size:17px}.datacard form{grid-template-columns:1fr}.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{font-size:32px;padding:10px}.tile small{display:none}.cb{padding:10px}.cb .row{flex-wrap:wrap}.add{grid-template-columns:1fr 1fr}.add .lnk{grid-column:1/-1}.add button{grid-column:1/-1}.pig{grid-template-columns:1fr;gap:12px}.field{grid-template-columns:1fr 1fr}.field button{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -143,6 +155,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
     </div>
     <div class="dots" id="dots" aria-label="Days in this goal"></div>
     <p class="legend">Pink: no-spend day · Grey: spent · Outline: today</p>
+    <div class="bigcard" id="bigcard"></div>
     <div class="goal">
       <form class="field" id="goalForm">
         <label>A no-spend day adds<input id="gDaily" inputmode="decimal"></label>
@@ -163,7 +176,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 <script>
 {
 const KEY='bacon.v1';
-const blank=()=>({items:[],daily:30,days:30,start:today(),log:{},treats:[],updated:0});
+const blank=()=>({items:[],daily:30,days:30,start:today(),log:{},treats:[],big:{name:'Emergency fund',target:25000,reward:'',history:[]},updated:0});
 let S=blank(),undoFn=null,toastT=null,SY=null,pushT=null,syncing=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -173,11 +186,12 @@ function addDays(iso,n){const [y,m,d]=iso.split('-').map(Number);return today(ne
 function daysBetween(a,b){const p=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};return Math.round((p(b)-p(a))/864e5)}
 function num(v){const n=parseFloat(String(v).replace(/[^0-9.]/g,''));return isFinite(n)?n:NaN}
 
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.items)S=Object.assign(blank(),s)}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.items)S=Object.assign(blank(),s)}catch(e){}fixBig()}
+function fixBig(){S.big=Object.assign({name:'Emergency fund',target:25000,reward:'',history:[]},S.big||{});if(!Array.isArray(S.big.history))S.big.history=[];if(!(S.big.target>0))S.big.target=25000;if(!S.big.name)S.big.name='Emergency fund'}
 function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(SY){clearTimeout(pushT);pushT=setTimeout(pushRemote,1200)}}
 function hhmm(){return new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
 function setSync(t){$('sync').textContent=t;const d=$('syncState');if(d)d.textContent=t}
-function adopt(r){S=Object.assign(blank(),r);if(!S.start)S.start=today();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+function adopt(r){S=Object.assign(blank(),r);fixBig();if(!S.start)S.start=today();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
 async function pullRemote(){const r=await fetch(SY.url+'?token='+encodeURIComponent(SY.token));const j=await r.json();if(j.error)throw new Error(j.error);return j}
 async function pushRemote(){if(!SY)return;if(syncing){clearTimeout(pushT);pushT=setTimeout(pushRemote,800);return}syncing=true;setSync('Syncing…');
   try{const r=await fetch(SY.url,{method:'POST',body:JSON.stringify({token:SY.token,state:S})});const j=await r.json();
@@ -308,11 +322,27 @@ function renderPig(){
   $('goalSum').textContent=`${S.days} days × ${money(S.daily)} = ${money(g)} goal. Started ${S.start}.`;
 }
 function renderHome(){const pot=Math.max(0,saved()),tot=S.items.reduce((a,i)=>a+i.price,0),st=streak();
-  $('glance').innerHTML=`<a href="#piggy"><div class="l">In the pig</div><div class="n">${money(pot)}</div><div class="l">of ${money(goal())}</div></a><a href="#piggy"><div class="l">Streak</div><div class="n">${st} day${st===1?'':'s'}</div><div class="l">${S.log[today()]===undefined?"Today isn't logged yet":'Today is logged'}</div></a><a href="#wishlist"><div class="l">On your wishlist</div><div class="n">${money(tot)}</div><div class="l">${S.items.length} item${S.items.length===1?'':'s'}</div></a>`}
+  $('glance').innerHTML=`<a href="#piggy"><div class="l">In the pig</div><div class="n">${money(pot)}</div><div class="l">of ${money(goal())}</div></a><a href="#piggy"><div class="l">Streak</div><div class="n">${st} day${st===1?'':'s'}</div><div class="l">${S.log[today()]===undefined?"Today isn't logged yet":'Today is logged'}</div></a><a href="#piggy"><div class="l">${esc(S.big.name||'Big goal')}</div><div class="n">${S.big.target>0?Math.floor(Math.min(1,bigNow()/S.big.target)*100):0}%</div><div class="l">of ${money(S.big.target)}</div></a><a href="#wishlist"><div class="l">On your wishlist</div><div class="n">${money(tot)}</div><div class="l">${S.items.length} item${S.items.length===1?'':'s'}</div></a>`}
 function renderData(){$('datacard').innerHTML=SY
   ?`<h2>Your data</h2><p>Connected to your Google Sheet. Changes sync automatically.</p><p id="syncState">${esc($('sync').textContent)}</p><div class="acts" style="margin-top:0"><button class="btn" id="syncBtn" type="button">Sync now</button><button class="btn" id="unlink" type="button">Disconnect</button></div>`
   :`<h2>Your data</h2><p>Right now everything is saved on this device only. Connect your "Bacon data" Google Sheet to keep your phone and laptop in step.</p><form id="linkForm" novalidate><input id="lUrl" placeholder="Web app URL from Apps Script" autocomplete="off"><input id="lTok" type="password" placeholder="Password" autocomplete="off"><button class="btn main" type="submit">Connect</button></form><p class="err" id="linkErr" role="alert"></p>`}
-function render(){renderHome();renderWish();renderPig()}
+let bigEdit=false;
+const bigNow=()=>{const h=S.big.history;return h.length?h[h.length-1].amount:0};
+function renderBig(){const b=S.big,cur=bigNow(),p=b.target>0?Math.min(1,cur/b.target):0,won=b.target>0&&cur>=b.target,last=b.history[b.history.length-1];
+  $('bigcard').className='bigcard'+(won?' won':'');
+  let spark='';if(b.history.length>1){const pts=b.history.slice(-30),vals=pts.map(x=>x.amount),lo=Math.min(...vals),hi=Math.max(...vals),rg=(hi-lo)||1,n=pts.length,ch=vals[n-1]-vals[0];spark=`<svg class="spark" viewBox="0 0 300 48" preserveAspectRatio="none" aria-label="Balance over time"><polyline fill="none" stroke="#FF1493" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="${pts.map((x,i)=>`${(i/(n-1)*300).toFixed(1)},${(44-(x.amount-lo)/rg*40).toFixed(1)}`).join(' ')}"/></svg><p class="legend">${ch>=0?'+':'−'}${money(Math.abs(ch))} since ${pts[0].date}</p>`}
+  $('bigcard').innerHTML=bigEdit
+  ?`<form id="bigEditForm" novalidate><label>Goal name<input id="bName" value="${esc(b.name)}"></label><label>Target<input id="bTarget" inputmode="decimal" value="${b.target}"></label><label>When I hit it, I unlock<input id="bReward" placeholder="A trip, a bag, a day off" value="${esc(b.reward)}"></label><button class="btn main" type="submit">Save</button><button class="btn" id="bCancel" type="button">Cancel</button></form><p class="err" id="bErr" role="alert"></p>`
+  :`<div class="top"><div><p class="lbl">Big goal</p><h2>${esc(b.name||'Big goal')}</h2></div><button class="btn" id="bEdit" type="button">Edit</button></div>
+    <p class="amt">${money(cur)}<span>of ${money(b.target)}</span></p>
+    <div class="bar"><i style="width:${p*100}%"></i></div>
+    <div class="meta"><span>${Math.floor(p*100)}%</span><span>${won?'Goal reached':money(b.target-cur)+' to go'}</span></div>
+    ${spark}
+    <p class="unlock">${won?`Unlocked: <b>${esc(b.reward||'your reward')}</b>. You did it.`:b.reward?`Unlocks <b>${esc(b.reward)}</b> at ${money(b.target)}.`:'Add a reward to unlock when you get there.'}</p>
+    <form id="bigForm" novalidate><label>Current savings balance<input id="bBal" inputmode="decimal" placeholder="${cur?money(cur):'$0'}"></label><button class="btn main" type="submit">Update</button></form>
+    <p class="err" id="bErr" role="alert"></p>
+    <p class="legend">${last?`Last updated ${last.date}.`:'Check your bank, then type your savings balance here.'}</p>`}
+function render(){renderHome();renderWish();renderPig();renderBig()}
 
 function route(){const v=['home','wishlist','piggy'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
   for(const [k,t] of [['home','th'],['wishlist','tw'],['piggy','tp']]){$(k).hidden=k!==v;if(k===v)$(t).setAttribute('aria-current','page');else $(t).removeAttribute('aria-current')}
@@ -356,6 +386,14 @@ $('datacard').addEventListener('submit',e=>{e.preventDefault();const u=$('lUrl')
   SY={url:u,token:t};try{localStorage.setItem('bacon.sync',JSON.stringify(SY))}catch(x){}renderData();syncNow()});
 $('datacard').addEventListener('click',e=>{if(e.target.id==='syncBtn')syncNow();
   if(e.target.id==='unlink'){SY=null;try{localStorage.removeItem('bacon.sync')}catch(x){}renderData();setSync('Saved on this device only')}});
+$('bigcard').addEventListener('submit',e=>{e.preventDefault();
+  if(e.target.id==='bigForm'){const v=num($('bBal').value);if(!(v>=0)||$('bBal').value.trim()===''){$('bErr').textContent='Type your current savings balance, like 8,400.';return}
+    const b=S.big,was=bigNow()>=b.target,d=today();if(b.history.length&&b.history[b.history.length-1].date===d)b.history[b.history.length-1].amount=v;else b.history.push({date:d,amount:v});
+    save();render();if(!was&&v>=b.target&&b.target>0){pig.celebrate();toast('You hit '+money(b.target)+'. '+(b.reward?b.reward+' is unlocked.':'Goal reached.'))}else toast('Balance updated.')}
+  if(e.target.id==='bigEditForm'){const t=num($('bTarget').value),n=$('bName').value.trim();if(!n){$('bErr').textContent='Give your goal a name.';return}if(!(t>0)){$('bErr').textContent='Set a target above $0.';return}
+    Object.assign(S.big,{name:n,target:t,reward:$('bReward').value.trim()});bigEdit=false;save();render()}});
+$('bigcard').addEventListener('click',e=>{if(e.target.id==='bEdit'){bigEdit=true;renderBig();$('bName').focus()}if(e.target.id==='bCancel'){bigEdit=false;renderBig()}});
+$('bigcard').addEventListener('input',()=>{const x=$('bErr');if(x)x.textContent=''});
 $('goalForm').addEventListener('submit',e=>{
   e.preventDefault();const d=num($('gDaily').value),n=Math.round(num($('gDays').value));
   if(!(d>0)){$('goalErr').textContent='A no-spend day needs to be worth more than $0.';return}

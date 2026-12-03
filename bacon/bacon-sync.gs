@@ -10,6 +10,7 @@ const HEADERS = {
   Wishlist: ['id', 'name', 'price', 'link', 'shop', 'added'],
   Days: ['date', 'amount_saved'],
   Treats: ['date', 'id', 'name', 'price', 'link', 'shop'],
+  Balance: ['date', 'balance'],
 };
 
 function doGet(e) {
@@ -84,11 +85,14 @@ function readState_() {
   return {
     daily: Number(s.daily) || 30, days: Number(s.days) || 30, start: s.start ? day_(s.start) : '',
     updated: Number(s.updated) || 0, items, log, treats,
+    big: { name: String(s.big_name || ''), target: Number(s.big_target) || 0, reward: String(s.big_reward || ''), history: rows_('Balance').map(r => ({ date: day_(r[0]), amount: Number(r[1]) })) },
   };
 }
 
 function writeState_(st) {
-  write_('Settings', [['daily', st.daily], ['days', st.days], ['start', st.start], ['updated', st.updated]]);
+  const b = st.big || {};
+  write_('Settings', [['daily', st.daily], ['days', st.days], ['start', st.start], ['updated', st.updated], ['big_name', text_(b.name)], ['big_target', b.target || 0], ['big_reward', text_(b.reward)]]);
+  write_('Balance', (b.history || []).map(h => [h.date, h.amount]));
   write_('Wishlist', (st.items || []).map(i => [text_(i.id), text_(i.name), i.price, text_(i.link), text_(i.host), i.added || '']));
   write_('Days', Object.keys(st.log || {}).sort().map(d => [d, st.log[d]]));
   write_('Treats', (st.treats || []).map(t => [t.date, text_(t.item && t.item.id), text_(t.name), t.price,
