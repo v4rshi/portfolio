@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, calm, on her side. Never scolds.
-   IDEA: a dandelion meadow. Not buying plants dandelions; your wish is a seed puff that fills in, and you blow it when it's ready.
+   IDEA: a dandelion meadow is your savings: not buying plants dandelions, buying anyway blows some away as a wish. Your next nice thing is a daisy whose petals grow in; when it's in full bloom you pick it.
    COLOUR and TYPE: white and ink, dandelion gold (#A16207 for text, #FACC15 for flowers), stem green; Epilogue + Inter, same family as Bacon.
    SAFETY: neutral name, no alarming words on screen, quick exit, optional passcode, nothing leaves the device. */
 :root{color-scheme:light;--bg:#fff;--ink:#1E2027;--soft:#5C5F6B;--line:#E8E4DC;--card:#fff;--tint:#FEFBE8;--acc:#A16207;--accd:#854D0E;--gold:#FACC15;--stem:#65A30D;--edge:#F2E3A0}
@@ -31,14 +31,17 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .btn:focus-visible,input:focus-visible,textarea:focus-visible,.hb:focus-visible,.urge:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .exit{background:var(--ink);color:#fff;border-color:var(--ink)}
 .next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
-.puff{width:100%;max-width:330px;display:block;margin:0 auto;overflow:visible}
-.puff .sd{transition:opacity .5s}.puff .sd.off{opacity:0}
-.puff.blow .sd{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0;transition:transform 1.8s cubic-bezier(.2,.6,.3,1) var(--d),opacity 1.8s ease-in var(--d)}
+.daisy{width:100%;max-width:330px;display:block;margin:0 auto;overflow:visible}
+.daisy .pt{transition:opacity .5s,fill .5s}
+.daisy #daisyG{transform-box:view-box;transform-origin:150px 300px;transition:transform 1.2s cubic-bezier(.3,0,.3,1),opacity 1.2s ease-in}
+.daisy.pick #daisyG{transform:translateY(-70px) rotate(-14deg);opacity:0}
 .meadow{margin:0 0 16px;position:relative;overflow:hidden}
 .mtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .field{display:block;width:calc(100% + 44px);margin:14px -22px 0;height:clamp(140px,22vw,226px)}
-.field .f{transform-box:fill-box;transform-origin:50% 100%}
-.field .f.new{animation:grow .9s cubic-bezier(.2,1.4,.4,1) both}
+.field .a{transform-box:fill-box;transform-origin:50% 100%}
+.field .a.new{animation:grow .9s cubic-bezier(.2,1.4,.4,1) both}
+.field .a.go{animation:blowoff 2.4s cubic-bezier(.3,0,.4,1) var(--d) forwards}
+@keyframes blowoff{0%{transform:none;opacity:1}25%{transform:translate(4px,-6px) rotate(4deg);opacity:1}100%{transform:translate(150px,-120px) rotate(30deg);opacity:0}}
 @keyframes grow{from{transform:scale(0)}to{transform:scale(1)}}
 .mstats{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-top:14px}
 .mstats .big{margin:0}
@@ -51,9 +54,9 @@ h1{font:800 clamp(32px,6vw,52px)/1.05 Epilogue,sans-serif;letter-spacing:-.035em
 .bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:18px 0 8px}.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .6s}
 .meta{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;gap:10px}
 .ready{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--tint);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600}
-.urge{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;text-align:left;border:0;background:var(--ink);color:#fff;border-radius:22px;padding:22px 24px;margin:32px 0;cursor:pointer}
-.urge b{display:block;font:800 24px/1.2 Epilogue,sans-serif;letter-spacing:-.02em}.urge small{color:#C9CBD2;font-size:14px}
-.urge i{font:800 30px/1 Epilogue,sans-serif;font-style:normal;color:#FDE047}
+.urge{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;text-align:left;border:0;background:#D3EE5E;color:var(--ink);border-radius:22px;padding:22px 24px;margin:32px 0;cursor:pointer}
+.urge b{display:block;font:800 24px/1.2 Epilogue,sans-serif;letter-spacing:-.02em}.urge small{color:#3B4410;font-size:14px}.urge:hover{background:#C8E64C}
+.urge i{font:800 30px/1 Epilogue,sans-serif;font-style:normal;color:var(--ink)}
 .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
 .card{border:1px solid var(--line);border-radius:20px;padding:20px 22px}
 .card h2{font:800 22px/1.2 Epilogue,sans-serif;letter-spacing:-.02em;margin:0 0 2px}
@@ -68,7 +71,7 @@ h1{font:800 clamp(32px,6vw,52px)/1.05 Epilogue,sans-serif;letter-spacing:-.035em
 .note{font-size:13px;color:var(--soft);margin:10px 0 0}
 .wl{list-style:none;margin:12px 0 0;padding:0}
 .wl li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 0}
-.wl .n{flex:1}.wl .n a{color:var(--soft);font-size:13px}.wl .p{font-weight:600}
+.wl .n{flex:1;display:flex;align-items:center;gap:8px}.wl .n svg{flex:none}.wl .n a{color:var(--soft);font-size:13px}.wl .p{font-weight:600}
 .ico{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--soft)}
 form.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 input,textarea{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 14px;min-height:46px;font-size:16px;width:100%}
@@ -122,8 +125,8 @@ dialog::backdrop{background:rgba(30,32,39,.45)}
 .lede{font-size:18px!important;color:var(--soft);margin:0}
 .quiet{font-size:14px!important;color:var(--soft);background:#F7F7F8;border-radius:12px;padding:10px 14px;margin:18px 0 0}
 .help-list{border:1px solid var(--line);border-radius:16px;padding:6px 18px;margin-top:14px}.help-list p{margin:12px 0}
-@media(prefers-reduced-motion:reduce){.bar i,.timer .fg,.puff .sd{transition:none!important}.pop,.seed,.field .f.new{animation:none!important}.seed{display:none}}
-@media(max-width:720px){.next{grid-template-columns:1fr;gap:8px}.puff{max-width:240px}.grid{grid-template-columns:1fr}.vs{grid-template-columns:1fr}.dz{padding:24px 18px 20px}.urge b{font-size:20px}.set .two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.bar i,.timer .fg,.daisy .pt,.daisy #daisyG{transition:none!important}.pop,.seed,.field .a.new,.field .a.go{animation:none!important}.field .a.go{opacity:0}.seed{display:none}}
+@media(max-width:720px){.next{grid-template-columns:1fr;gap:8px}.daisy{max-width:240px}.grid{grid-template-columns:1fr}.vs{grid-template-columns:1fr}.dz{padding:24px 18px 20px}.urge b{font-size:20px}.set .two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -147,7 +150,7 @@ dialog::backdrop{background:rgba(30,32,39,.45)}
   <main id="paneToday">
   <section class="next">
     <div style="position:relative">
-      <svg class="puff" id="puff" viewBox="0 0 300 310" role="img" aria-labelledby="puffT"><title id="puffT">A dandelion seed head that fills in as you earn your wish</title><g id="puffG"></g></svg>
+      <svg class="daisy" id="daisy" viewBox="0 0 300 310" role="img" aria-labelledby="daisyT"><title id="daisyT">A daisy whose petals grow in as you earn your next nice thing</title><g id="daisyG"></g></svg>
       <div id="pops" aria-hidden="true"></div>
     </div>
     <div id="nextBox" aria-live="polite"></div>
@@ -262,26 +265,25 @@ function toast(msg,undo){$('toastMsg').textContent=msg;undoFn=undo||null;$('toas
 $('toastUndo').addEventListener('click',()=>{if(undoFn){undoFn();save();render()}$('toast').classList.remove('on')});
 
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const SEEDS=40,PX=150,PY=118;
-const PUFF=(()=>{const r=rng(42),a=[];for(let i=0;i<SEEDS;i++){const ang=i/SEEDS*Math.PI*2+(r()-.5)*.12,len=62+r()*14;a.push({ang,len,ord:r()})}
-  const order=a.map((x,i)=>i).sort((p,q)=>a[p].ord-a[q].ord);order.forEach((idx,k)=>a[idx].k=k);return a})();
-function seedPath(len){return `M0 -14 L0 ${-len+8} M0 ${-len+8} l-6 -9 M0 ${-len+8} l-2.5 -10 M0 ${-len+8} l2.5 -10 M0 ${-len+8} l6 -9`}
-function renderPuff(p){const k=Math.round(p*SEEDS),r=rng(7);
-  $('puffG').innerHTML=`<path d="M${PX} ${PY+10} C${PX-4} 190 ${PX+10} 240 ${PX+2} 306" fill="none" stroke="#65A30D" stroke-width="5" stroke-linecap="round"/>
-  <path d="M${PX+2} 300 C${PX-50} 286 ${PX-72} 262 ${PX-88} 238 l18 4 -10-18 20 8 -6-20 22 14 C${PX-30} 250 ${PX-8} 274 ${PX+2} 300z" fill="#84CC16" opacity=".85"/>
-  <path d="M${PX+2} 302 C${PX+48} 292 ${PX+70} 270 ${PX+84} 246 l-18 5 9-18 -19 9 5-20 -21 14 C${PX+30} 262 ${PX+10} 284 ${PX+2} 302z" fill="#65A30D" opacity=".85"/>
-  ${PUFF.map(sd=>{const on=sd.k<k,deg=sd.ang*180/Math.PI+90,th=deg*Math.PI/180,vx=Math.cos(sd.ang)*120+220+r()*90,vy=Math.sin(sd.ang)*120-150-r()*90,dx=(vx*Math.cos(th)+vy*Math.sin(th)).toFixed(0),dy=(-vx*Math.sin(th)+vy*Math.cos(th)).toFixed(0);
-    return `<g transform="translate(${PX} ${PY}) rotate(${deg.toFixed(1)})"><g class="sd${on?'':' off'}" style="--dx:${dx}px;--dy:${dy}px;--r:${(r()*120-60).toFixed(0)}deg;--d:${(sd.k*0.03).toFixed(2)}s"><path d="${seedPath(sd.len)}" fill="none" stroke="#A8A29E" stroke-width="1.4" stroke-linecap="round"/><circle cy="${-sd.len+6}" r="1.6" fill="#D6D3D1"/></g>${on?'':`<circle cy="${-sd.len+4}" r="2" fill="#EFEAE0"/>`}</g>`}).join('')}
-  <circle cx="${PX}" cy="${PY}" r="14" fill="#D9C79A"/><circle cx="${PX}" cy="${PY}" r="9" fill="#C8B27A"/>`;
-  $('puff').classList.remove('blow')}
-function renderNext(){const it=cur(),p=it?Math.min(1,S.earned/it.price):0;renderPuff(it?p:0);
-  if(!it){$('nextBox').innerHTML=`<p class="kicker">Your wish</p><h1>What would you love?</h1><p class="sub" style="margin-top:10px">Add something to your wishlist. Small habits, and things you decide not to buy, fill it in seed by seed. When it's full, make the wish and it's yours, guilt-free.</p>${S.earned>0?`<p class="note">${money(S.earned)} already earned and waiting.</p>`:''}`;return}
-  $('nextBox').innerHTML=`<p class="kicker">Your wish</p><h1>${esc(it.name)}</h1><p class="price">${money(it.price)}</p>
+const PETALS=16,DX=150,DY=118;
+function renderDaisy(p){const k=Math.min(PETALS,Math.floor(p*PETALS+1e-9));
+  const pts=Array.from({length:PETALS},(_,i)=>{const deg=i*360/PETALS,on=i<k;
+    return `<ellipse class="pt" cx="${DX}" cy="${DY-48}" rx="13" ry="34" transform="rotate(${deg} ${DX} ${DY})" fill="${on?'#fff':'#F8F7F4'}" stroke="${on?'#D6D3D1':'#E7E5E4'}" stroke-width="1.5" ${on?'':'stroke-dasharray="4 4" opacity=".5"'}/>`}).join('');
+  $('daisyG').innerHTML=`<path d="M${DX} ${DY+20} C${DX-6} 190 ${DX+8} 240 ${DX} 306" fill="none" stroke="#65A30D" stroke-width="5" stroke-linecap="round"/>
+  <path d="M${DX} 268 C${DX-30} 250 ${DX-62} 248 ${DX-84} 262 C${DX-60} 280 ${DX-28} 282 ${DX} 268z" fill="#84CC16"/>
+  <path d="M${DX+1} 236 C${DX+30} 218 ${DX+60} 216 ${DX+82} 230 C${DX+58} 248 ${DX+28} 250 ${DX+1} 236z" fill="#65A30D"/>
+  ${pts}<circle cx="${DX}" cy="${DY}" r="24" fill="#FACC15"/><circle cx="${DX}" cy="${DY}" r="24" fill="none" stroke="#EAB308" stroke-width="2" stroke-dasharray="2 3"/><circle cx="${DX-6}" cy="${DY-6}" r="6" fill="#FDE68A" opacity=".8"/>`;
+  $('daisy').classList.remove('pick')}
+const miniDaisy=on=>on?'<svg width="20" height="20" viewBox="-10 -10 20 20" aria-hidden="true">'+Array.from({length:8},(_,i)=>`<ellipse cy="-5.5" rx="2.4" ry="4.2" transform="rotate(${i*45})" fill="#fff" stroke="#D6D3D1"/>`).join('')+'<circle r="3.2" fill="#FACC15"/></svg>'
+  :'<svg width="20" height="20" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0 9V1" stroke="#65A30D" stroke-width="1.6"/><ellipse cy="-2" rx="4" ry="5.5" fill="#A3C962"/><path d="M-1.5 -6.5q1.5 -2 3 0" fill="#fff"/></svg>';
+function renderNext(){const it=cur(),p=it?Math.min(1,S.earned/it.price):0;renderDaisy(it?p:0);
+  if(!it){$('nextBox').innerHTML=`<p class="kicker">Blooming next</p><h1>What would you love?</h1><p class="sub" style="margin-top:10px">Add something to your wishlist and it becomes a daisy. Small habits, and things you decide not to buy, grow its petals. When it's in full bloom, pick it and it's yours, guilt-free.</p>${S.earned>0?`<p class="note">${money(S.earned)} already earned and waiting.</p>`:''}`;return}
+  $('nextBox').innerHTML=`<p class="kicker">Blooming next</p><h1>${esc(it.name)}</h1><p class="price">${money(it.price)}</p>
     <div class="bar"><i style="width:${p*100}%"></i></div><div class="meta"><span>${money(Math.min(S.earned,it.price))} earned</span><span>${pct(S.earned,it)}%</span></div>
-    ${p>=1?`<div class="ready"><span>Your wish is ready. Blow the dandelion, then go get it, guilt-free.</span><button class="btn acc sm" id="gotIt" type="button">Make the wish</button></div>`:`<p class="note">${money(it.price-S.earned)} to go. That's about ${Math.ceil((it.price-S.earned)/S.habitVal)} small things.</p>`}`}
+    ${p>=1?`<div class="ready"><span>In full bloom. Pick it, then go get it, guilt-free.</span><button class="btn acc sm" id="gotIt" type="button">Pick it</button></div>`:`<p class="note">${money(it.price-S.earned)} to go. That's about ${Math.ceil((it.price-S.earned)/S.habitVal)} small things.</p>`}`}
 function renderHabits(){const d=doneToday();
   $('habits').innerHTML=S.habits.map(h=>{const on=d.includes(h.id);return `<li><button class="hb" type="button" data-h="${esc(h.id)}" aria-pressed="${on}"><span class="ck" aria-hidden="true">${on?'✓':''}</span><span class="nm">${esc(h.name)}</span><span class="v">+${money(S.habitVal)}</span></button></li>`}).join('');
-  $('habitNote').textContent=`Each one fills your wish ${money(S.habitVal)} more. ${d.length?`${d.length} today.`:'Tap one when you do it.'}`;
+  $('habitNote').textContent=`Each one grows your daisy ${money(S.habitVal)} more. ${d.length?`${d.length} today.`:'Tap one when you do it.'}`;
   $('todayLbl').textContent='Today · '+new Date().toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}
 let fundEdit=false,shown=-1;
 const goalOf=()=>S.fund.target>0?S.fund.target:1000;
@@ -292,25 +294,28 @@ const dn=a=>{const n=flowers(a);return n<.5?'part of a dandelion':`${Math.round(
 let SLOTS=[],slotKey=-1;
 function slots(){const n=slotsN();if(slotKey===n)return SLOTS;if(slotKey!==-1)shown=-1;const r=rng(n*7919+13);SLOTS=[];
   for(let i=0;i<n;i++){const d=r(),y=96+d*124;SLOTS.push({i,x:14+r()*772,y,s:.5+d*.7,puff:r()<.1,h:16+r()*16,sw:(r()-.5)*8})}slotKey=n;return SLOTS}
-function flowerSVG(f,cls){const h=f.h;return `<g class="f${cls}" transform="translate(${f.x.toFixed(1)} ${f.y.toFixed(1)}) scale(${f.s.toFixed(2)})"><path d="M0 0 q${f.sw.toFixed(1)} ${(-h/2).toFixed(1)} 0 ${-h}" stroke="#65A30D" stroke-width="2.4" fill="none" stroke-linecap="round"/>${f.puff
+function flowerSVG(f,cls,style,asPuff){const h=f.h,puff=asPuff||f.puff;return `<g class="f" transform="translate(${f.x.toFixed(1)} ${f.y.toFixed(1)}) scale(${f.s.toFixed(2)})"><g class="a${cls}"${style?` style="${style}"`:''}><path d="M0 0 q${f.sw.toFixed(1)} ${(-h/2).toFixed(1)} 0 ${-h}" stroke="#65A30D" stroke-width="2.4" fill="none" stroke-linecap="round"/>${puff
   ?`<circle cy="${-h}" r="8" fill="#fff" stroke="#D6D3D1" stroke-width="1.2"/><circle cy="${-h}" r="2.2" fill="#C8B27A"/>`
-  :`<circle cy="${-h}" r="7.5" fill="#FACC15"/><circle cy="${-h}" r="7.5" fill="none" stroke="#EAB308" stroke-width="1.5" stroke-dasharray="2 2"/><circle cy="${-h}" r="3" fill="#EAB308"/>`}</g>`}
-function driftedThisMonth(){const m=today().slice(0,7);return r2(S.urges.filter(u=>u.out==='bought'&&today(new Date(u.ts)).slice(0,7)===m).reduce((a,u)=>a+(u.price||0),0))}
+  :`<circle cy="${-h}" r="7.5" fill="#FACC15"/><circle cy="${-h}" r="7.5" fill="none" stroke="#EAB308" stroke-width="1.5" stroke-dasharray="2 2"/><circle cy="${-h}" r="3" fill="#EAB308"/>`}</g></g>`}
+function driftedThisMonth(){const m=today().slice(0,7);return r2(S.urges.filter(u=>u.out==='bought'&&today(new Date(u.ts)).slice(0,7)===m).reduce((a,u)=>a+(u.blown||0),0))}
+let leaving=null;
 function renderFund(){const f=S.fund,n=slotsN(),all=slots(),count=Math.min(n,Math.floor(f.total/fv()+1e-9)),p=f.target>0?Math.min(1,f.total/f.target):0;
   if(fundEdit){$('fund').innerHTML=`<form id="fundForm" novalidate><p class="lbl">Your meadow</p><div class="set" style="padding:8px 0 0"><label>Name<input id="fName" value="${esc(f.name)}" autocomplete="off"></label><label>Goal (a full meadow)<input id="fTarget" inputmode="decimal" value="${f.target||''}" placeholder="1,000"></label><label>Total so far<input id="fTotal" inputmode="decimal" value="${f.total||''}" placeholder="0"></label><div style="display:flex;gap:8px"><button class="btn main" type="submit">Save</button><button class="btn" id="fCancel" type="button">Cancel</button></div><p class="err" id="fErr" role="alert"></p></div></form>`;return}
   const planted=all.slice(0,count).sort((a,b)=>a.y-b.y),dr=driftedThisMonth();
   $('fund').innerHTML=`<div class="mtop"><div><p class="lbl">Your meadow</p><h2>${esc(f.name)}</h2></div><button class="btn sm" id="fEdit" type="button">Edit</button></div>
     <svg class="field" viewBox="0 56 800 180" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${count} of ${n} dandelions planted"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7FEE7"/><stop offset="1" stop-color="#E2F5C4"/></linearGradient></defs>
       <path d="M0 92 C160 70 300 98 420 84 S680 66 800 88 V236 H0z" fill="url(#gr)"/>
-      ${planted.map(fl=>flowerSVG(fl,shown>=0&&fl.i>=shown?' new':'')).join('')}</svg>
+      ${(()=>{let list=planted.map(fl=>flowerSVG(fl,shown>=0&&fl.i>=shown?' new':''));
+        if(leaving&&!RM){const go=all.slice(leaving.to,leaving.from);list=list.concat(go.map((fl,k)=>flowerSVG(fl,' go',`--d:${(k*.12).toFixed(2)}s`,true)))}
+        leaving=null;return list.join('')})()}</svg>
     <div class="mstats"><p class="big">${money(f.total)}</p><p class="meta" style="margin:0"><span>${count} of ${n} dandelions${f.target>0?` · ${Math.floor(p*100)}% of ${money(f.target)}`:''}</span></p></div>
-    <p class="note">Each dandelion is ${money(fv())} you didn't spend. ${f.target>0?'':'Set a goal to choose how big your meadow is. '}Worth moving into savings when you can.${dr>0?` ${money(dr)} drifted away this month, and that's okay.`:''}</p>
+    <p class="note">Each dandelion is ${money(fv())} you didn't spend. ${f.target>0?'':'Set a goal to choose how big your meadow is. '}Worth moving into savings when you can.${dr>0?` ${money(dr)} blew away as wishes this month, and that's okay.`:''}</p>
     <div class="drift" id="drift" aria-hidden="true"></div>`;
   shown=count}
 function driftSeeds(n){if(RM)return;const box=$('drift');if(!box)return;for(let i=0;i<n;i++){const d=document.createElement('div');d.className='seed';d.style.left=(20+Math.random()*50)+'%';d.style.top=(45+Math.random()*30)+'%';d.style.setProperty('--dx',(160+Math.random()*260)+'px');d.style.setProperty('--dy',(-120-Math.random()*140)+'px');d.style.setProperty('--r',(Math.random()*200-100)+'deg');d.style.animationDelay=(i*.12)+'s';
   d.innerHTML='<svg viewBox="-11 -11 22 22" width="22" height="22"><path d="M0 8 L0 -3 M0 -3 l-5 -6 M0 -3 l-2 -7 M0 -3 l2 -7 M0 -3 l5 -6" stroke="#A8A29E" stroke-width="1.3" fill="none" stroke-linecap="round"/><circle cy="8" r="1.6" fill="#C8B27A"/></svg>';box.appendChild(d);setTimeout(()=>d.remove(),2600+i*120)}}
-function renderWish(){$('wl').innerHTML=S.wish.length?S.wish.map((w,i)=>`<li><span class="n">${i===0?'<b>Now:</b> ':''}${esc(w.name)}</span><span class="p">${money(w.price)}</span>${i>0?`<button class="ico" type="button" data-up="${esc(w.id)}" aria-label="Make ${esc(w.name)} next" title="Make this next">↑</button>`:''}<button class="ico" type="button" data-del="${esc(w.id)}" aria-label="Remove ${esc(w.name)}" title="Remove">✕</button></li>`).join(''):'<li class="note" style="border:0">Nothing yet. Add something you\'d genuinely enjoy.</li>';
-  if(S.got.length)$('wl').insertAdjacentHTML('beforeend',`<li class="note">Wishes made: ${S.got.slice(-3).reverse().map(g=>esc(g.name)).join(', ')}</li>`)}
+function renderWish(){$('wl').innerHTML=S.wish.length?S.wish.map((w,i)=>`<li><span class="n">${miniDaisy(i===0)}<span>${i===0?'<b>Now:</b> ':''}${esc(w.name)}</span></span><span class="p">${money(w.price)}</span>${i>0?`<button class="ico" type="button" data-up="${esc(w.id)}" aria-label="Make ${esc(w.name)} next" title="Make this next">↑</button>`:''}<button class="ico" type="button" data-del="${esc(w.id)}" aria-label="Remove ${esc(w.name)}" title="Remove">✕</button></li>`).join(''):'<li class="note" style="border:0">Nothing yet. Add something you\'d genuinely enjoy.</li>';
+  if(S.got.length)$('wl').insertAdjacentHTML('beforeend',`<li class="note">Picked, guilt-free: ${S.got.slice(-3).reverse().map(g=>esc(g.name)).join(', ')}</li>`)}
 function renderSettings(){if($('settings').open&&$('setBox').contains(document.activeElement))return;
   $('setBox').innerHTML=`<form id="setForm" class="set" style="padding:0" novalidate>
     <label>My small things, one per line<textarea id="sHabits" rows="6">${esc(S.habits.map(h=>h.name).join('\n'))}</textarea></label>
@@ -323,7 +328,7 @@ function render(){renderNext();renderHabits();renderFund();renderWish();renderSe
 
 // habits
 $('habits').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const id=b.dataset.h,t=today(),d=(S.done[t]=S.done[t]||[]);
-  if(d.includes(id)){S.done[t]=d.filter(x=>x!==id);S.earned=Math.max(0,r2(S.earned-S.habitVal))}else{const it=cur(),was=it&&S.earned>=it.price;d.push(id);S.earned=r2(S.earned+S.habitVal);pop('+'+money(S.habitVal));if(it&&!was&&S.earned>=it.price)setTimeout(()=>toast(`Your wish for ${it.name} is ready.`),400)}
+  if(d.includes(id)){S.done[t]=d.filter(x=>x!==id);S.earned=Math.max(0,r2(S.earned-S.habitVal))}else{const it=cur(),was=it&&S.earned>=it.price;d.push(id);S.earned=r2(S.earned+S.habitVal);pop('+'+money(S.habitVal));if(it&&!was&&S.earned>=it.price)setTimeout(()=>toast(`${it.name} is in full bloom.`),400)}
   save();render()});
 // wishlist
 $('wishForm').addEventListener('submit',e=>{e.preventDefault();const n=$('wName').value.trim(),p=num($('wPrice').value);
@@ -334,8 +339,8 @@ $('wl').addEventListener('click',e=>{const up=e.target.closest('[data-up]'),del=
   if(del){const i=S.wish.findIndex(w=>w.id===del.dataset.del);const [w]=S.wish.splice(i,1);save();render();toast(`Removed ${w.name}.`,()=>S.wish.splice(i,0,w))}});
 $('nextBox').addEventListener('click',e=>{if(e.target.id!=='gotIt')return;e.target.disabled=true;
   const done=()=>{const it=S.wish.shift();const prevE=S.earned;S.earned=r2(S.earned-it.price);S.got.push({name:it.name,price:it.price,date:today()});save();render();
-    toast(`Wish made. Enjoy ${it.name}, you earned it.`,()=>{S.wish.unshift(it);S.earned=prevE;S.got.pop()})};
-  if(RM){done();return}$('puff').classList.add('blow');setTimeout(done,2300)});
+    toast(`Picked. Enjoy ${it.name}, you earned it.`,()=>{S.wish.unshift(it);S.earned=prevE;S.got.pop()})};
+  if(RM){done();return}$('daisy').classList.add('pick');setTimeout(done,1300)});
 // fund
 $('fund').addEventListener('click',e=>{if(e.target.id==='fEdit'){fundEdit=true;renderFund();$('fName').focus()}if(e.target.id==='fCancel'){fundEdit=false;renderFund()}});
 $('fund').addEventListener('submit',e=>{e.preventDefault();const n=$('fName').value.trim(),t=$('fTarget').value.trim()?num($('fTarget').value):0,tot=$('fTotal').value.trim()?num($('fTotal').value):0;
@@ -375,9 +380,10 @@ $('urgeD').addEventListener('close',()=>{if($('urgeD').open)return;clearInterval
 $('urgeBtn').addEventListener('click',openUrge);
 function vsHtml(){const p=num(U.price);if(!(p>0))return `<p class="note">Add the price to see what it costs you, and what not buying it gets you.</p>`;
   const it=cur(),f=S.fund,tr=treatOf(p),fd=fundOf(p);
-  const gainT=it?`your wish for ${esc(it.name)} fills ${pct(S.earned,it)}% → ${pct(S.earned+tr,it)}%`:`+${money(tr)} toward your next wish`;
-  return `<div class="vs"><div class="lose"><p class="h">If I buy it</p><p class="n">−${money(p)}</p><p class="t">That's ${dn(fd)} that won't grow in your meadow. Once a week, that's ${money(p*52)} a year.</p></div>
-    <div class="gain"><p class="h">If I don't buy it</p><p class="n">+${money(fd)}</p><p class="t">plants ${dn(fd)} in ${esc(f.name)}, and ${gainT}${it&&pct(S.earned+tr,it)>=100?'. That makes your wish ready!':''}</p></div></div>`}
+  const gainT=it?`your ${esc(it.name)} daisy blooms ${pct(S.earned,it)}% → ${pct(S.earned+tr,it)}%`:`+${money(tr)} toward your next daisy`;
+  const bl=Math.min(fd,f.total),loseT=bl>=fv()/2?`${dn(bl)} blow away from your meadow as a wish.`:`Your meadow has nothing to blow away yet, but that's ${dn(fd)} that won't grow.`;
+  return `<div class="vs"><div class="lose"><p class="h">If I buy it</p><p class="n">−${money(p)}</p><p class="t">${loseT} Once a week, that's ${money(p*52)} a year.</p></div>
+    <div class="gain"><p class="h">If I don't buy it</p><p class="n">+${money(fd)}</p><p class="t">plants ${dn(fd)} in ${esc(f.name)}, and ${gainT}${it&&pct(S.earned+tr,it)>=100?'. That makes it bloom!':''}</p></div></div>`}
 function renderUrge(){const d=doneToday();
   $('dz').innerHTML=`<button class="x2" type="button" data-u="close" aria-label="Close">✕</button><p class="kicker">Before you buy</p><h2 id="uH">What's tempting you?</h2><p class="sub">No judgment. Just look at both sides.</p>
   <div class="pf"><input id="uName" placeholder="A sweater, lipstick, a snack" aria-label="What is it?" autocomplete="off" value="${esc(U.name)}"><input id="uPrice" inputmode="decimal" placeholder="Price" aria-label="Price" autocomplete="off" value="${esc(U.price)}"></div>
@@ -399,8 +405,11 @@ $('urgeD').addEventListener('click',e=>{if(!U)return;if(e.target===$('urgeD')){c
   const p=num(U.price),name=U.name.trim();
   if(k==='skip'){if(!(p>0)){$('uErr').textContent='Add the price so it counts.';return}const it=cur(),was=it&&S.earned>=it.price,fd=fundOf(p),tr=treatOf(p),hab=markHabit(U.alt);
     S.fund.total=r2(S.fund.total+fd);S.earned=r2(S.earned+tr);S.urges.push({ts:Date.now(),name,price:p,out:'skip',alt:U.alt||''});save();closeUrge();render();pop('+'+money(tr+(hab?S.habitVal:0)));
-    toast(it&&!was&&S.earned>=it.price?`Planted. Your wish for ${it.name} is ready.`:`Planted. ${money(fd)} in your meadow.`);return}
-  if(k==='buy'){markHabit(U.alt);S.urges.push({ts:Date.now(),name,price:p>0?p:0,out:'bought',alt:U.alt||''});save();closeUrge();render();driftSeeds(p>0?Math.max(2,Math.min(8,Math.round(flowers(fundOf(p))))):2);toast("That's okay. A few seeds drifted, and your meadow is still here.")}});
+    toast(it&&!was&&S.earned>=it.price?`Planted. ${it.name} is in full bloom.`:`Planted. ${money(fd)} in your meadow.`);return}
+  if(k==='buy'){markHabit(U.alt);const before=S.fund.total,bl=p>0?Math.min(fundOf(p),before):0,fromN=Math.min(slotsN(),Math.floor(before/fv()+1e-9));
+    S.fund.total=r2(before-bl);const toN=Math.min(slotsN(),Math.floor(S.fund.total/fv()+1e-9));const u={ts:Date.now(),name,price:p>0?p:0,out:'bought',alt:U.alt||'',blown:r2(bl)};S.urges.push(u);
+    save();closeUrge();if(toN<fromN)leaving={from:fromN,to:toN};render();driftSeeds(toN<fromN?Math.min(8,fromN-toN+1):2);
+    toast(toN<fromN?`You made a wish on ${fromN-toN} dandelion${fromN-toN===1?'':'s'}. That's okay.`:"That's okay. You paused first, and that counts.",bl>0?()=>{S.fund.total=before;S.urges=S.urges.filter(x=>x!==u)}:null)}});
 
 load();render();route();if(S.pin)lock();
 }
