@@ -268,7 +268,7 @@ function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t
 const PETALS=16,DX=150,DY=118;
 function renderDaisy(p){const k=Math.min(PETALS,Math.floor(p*PETALS+1e-9));
   const pts=Array.from({length:PETALS},(_,i)=>{const deg=i*360/PETALS,on=i<k;
-    return `<ellipse class="pt" cx="${DX}" cy="${DY-48}" rx="13" ry="34" transform="rotate(${deg} ${DX} ${DY})" fill="${on?'#fff':'#F8F7F4'}" stroke="${on?'#D6D3D1':'#E7E5E4'}" stroke-width="1.5" ${on?'':'stroke-dasharray="4 4" opacity=".5"'}/>`}).join('');
+    return `<ellipse class="pt" cx="${DX}" cy="${DY-48}" rx="13" ry="34" transform="rotate(${deg} ${DX} ${DY})" fill="${on?'#fff':'#FCFBF9'}" stroke="${on?'#CFCAC2':'#E7E5E4'}" stroke-width="1.5" ${on?'':'stroke-dasharray="3 4"'}/>`}).join('');
   $('daisyG').innerHTML=`<path d="M${DX} ${DY+20} C${DX-6} 190 ${DX+8} 240 ${DX} 306" fill="none" stroke="#65A30D" stroke-width="5" stroke-linecap="round"/>
   <path d="M${DX} 268 C${DX-30} 250 ${DX-62} 248 ${DX-84} 262 C${DX-60} 280 ${DX-28} 282 ${DX} 268z" fill="#84CC16"/>
   <path d="M${DX+1} 236 C${DX+30} 218 ${DX+60} 216 ${DX+82} 230 C${DX+58} 248 ${DX+28} 250 ${DX+1} 236z" fill="#65A30D"/>
