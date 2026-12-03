@@ -179,7 +179,6 @@ div.project { position: relative; }
 @media (max-width: 680px) {
   .topbar { padding: 14px 18px; }
   .nav a { padding: 5px 9px; font-size: 10px; }
-  .nav a:nth-child(n+3) { display: none; }
   .hero { grid-template-columns: 1fr; gap: 20px; padding: 40px 0; text-align: left; }
   .hero img { width: 120px; height: 120px; }
   .projects { grid-template-columns: 1fr; }
