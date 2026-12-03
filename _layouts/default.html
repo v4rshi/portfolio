@@ -10,13 +10,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
   <header class="topbar">
-    <a class="wordmark" href="{{ '/' | relative_url }}">Varshi<span class="accent">.</span></a>
+    <a class="home-btn" href="{{ '/' | relative_url }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</a>
     <nav class="nav">
       <a href="{{ '/' | relative_url }}#projects">Projects</a>
       <a href="https://v4rshi.github.io/travel_guide/">Travel</a>
@@ -35,6 +35,22 @@
     <a href="mailto:battler_haft_0h@icloud.com">battler_haft_0h@icloud.com</a>
   </footer>
 
+  <script>
+    // Type out the homepage name letter by letter.
+    (function () {
+      var el = document.querySelector('.hero h1[data-type]');
+      if (!el) return;
+      var text = el.getAttribute('data-type');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.classList.add('done'); return; }
+      var out = el.querySelector('.typed'), i = 0;
+      out.textContent = '';
+      (function tick() {
+        out.textContent = text.slice(0, ++i);
+        if (i < text.length) setTimeout(tick, text[i - 1] === ' ' ? 220 : 90 + Math.random() * 70);
+        else el.classList.add('done');
+      })();
+    })();
+  </script>
   <script>
     // Click any chart marked .zoom to enlarge it; click again (or the backdrop) to close.
     document.addEventListener('DOMContentLoaded', function () {
