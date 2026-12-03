@@ -216,8 +216,14 @@ div.project { position: relative; }
 .ig-box p { margin: 0; }
 .ig-handle { font-weight: 600; }
 .ig-sub { font-size: 14px; color: var(--ink-soft); }
-.ig-posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; align-items: start; }
-.ig-posts .instagram-media { min-width: 0 !important; width: 100% !important; margin: 0 !important; }
+.ig-posts {
+  display: flex; gap: 16px; align-items: flex-start; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 4px 2px 14px; margin: 8px 0 0; -webkit-overflow-scrolling: touch;
+}
+.ig-posts > * { flex: 0 0 326px; scroll-snap-align: start; }
+.ig-posts .instagram-media { min-width: 0 !important; width: 326px !important; max-width: 326px !important; margin: 0 !important; }
+.article .ig-posts blockquote.instagram-media { border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; color: var(--ink); background: #fff; }
+@media (max-width: 400px) { .ig-posts > *, .ig-posts .instagram-media { flex-basis: 86vw; width: 86vw !important; } }
 @media (max-width: 600px) { .press-cards { grid-template-columns: 1fr; } }
 
 /* Chart lightbox */

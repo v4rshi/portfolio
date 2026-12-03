@@ -57,7 +57,7 @@ The Klub is taking a little break right now, but the best is yet to come. Someth
 </div>
 
 <!-- Instagram posts: add a post's link to the list below to show it here. -->
-<div class="ig-posts" data-posts=""></div>
+<div class="ig-posts" data-posts="https://www.instagram.com/p/DLBlN_7JKgu/, https://www.instagram.com/p/DNNvhZSxmbL/, https://www.instagram.com/p/DPqPZ7ejmWQ/"></div>
 
 <script>
   // Shows Instagram posts listed in data-posts (comma-separated post links).
