@@ -75,8 +75,30 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .bigcard form label{font-size:13px;color:var(--soft);display:grid;gap:4px;flex:1 1 160px}
 .bigcard input{border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-height:46px;font-size:16px;width:100%;background:var(--card)}
 .spark{display:block;width:100%;height:48px;margin-top:14px}
+.split{font-size:14px;color:var(--soft);margin:10px 0 0}.split b{color:var(--ink);font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;min-height:36px;display:inline-flex;gap:6px;align-items:center}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.chip .st{width:8px;height:8px;border-radius:50%;background:var(--line)}.chip .st.y{background:var(--pink)}.chip .st.p{background:#FF9ACF}.chip .st.r{background:#fff;border:1.5px dashed var(--pink)}.chip .st.n{background:#9AA0AA}.chip .st.e{background:#fff;border:1.5px solid #9AA0AA}
+.logp{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.partf{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.partf input{border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;font-size:16px;width:150px}
+.rule{font-size:12px;color:var(--soft);margin:12px 0 0}
+.movecard{margin-top:28px;border:1px solid var(--line);border-radius:20px;padding:20px 22px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.movecard.due{border-color:var(--pink);background:var(--tint)}
+.movecard h3{font:800 26px/1.15 Epilogue,sans-serif;letter-spacing:-.02em;margin:2px 0 4px}.movecard p{margin:0;font-size:14px;color:var(--soft);max-width:520px}
+.movecard .lbl{font-size:13px;color:var(--soft);margin:0}
+.dots i.p{background:#FF9ACF;border-color:#FF9ACF}.dots i.r{border:1.5px dashed var(--pink)}
+.lg{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 10px;vertical-align:-1px;border:1.5px solid var(--line)}.lg:first-child{margin-left:0}
+.lg.y{background:var(--pink);border-color:var(--pink)}.lg.p{background:#FF9ACF;border-color:#FF9ACF}.lg.r{border:1.5px dashed var(--pink)}.lg.n{background:var(--line)}.lg.t{border-color:var(--ink)}
+.jars{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.jar{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--soft)}.jar b{color:var(--ink);font-weight:600}
+.remind{margin-top:28px;border-top:1px solid var(--line);padding-top:20px}
+.remind h3{font:700 18px/1.2 Epilogue,sans-serif;margin:0 0 4px}.remind p{margin:0 0 12px;font-size:14px;color:var(--soft)}
+.remind .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.remind input{border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;font-size:16px}
+.nudge{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--tint);border:1px solid var(--pink);border-radius:16px;padding:14px 18px;margin-top:24px;font-weight:600}
 .goal{margin-top:36px;border-top:1px solid var(--line);padding-top:20px}
-.field{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+.field{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:end}
 .field label{font-size:13px;color:var(--soft);display:grid;gap:4px}
 .banner{background:var(--pink);color:#fff;border-radius:16px;padding:16px 18px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600}
 .banner a{color:#fff}
@@ -97,7 +119,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 .datacard input{border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-height:46px;font-size:16px;width:100%}
 .sync{font-size:12px;color:var(--soft);margin-top:40px;text-align:center}
 @media(prefers-reduced-motion:reduce){.pop{animation:none;opacity:0}.bar i{transition:none}}
-@media(max-width:700px){.glance{grid-template-columns:1fr 1fr}.why p{font-size:17px}.datacard form{grid-template-columns:1fr}.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{font-size:32px;padding:10px}.tile small{display:none}.cb{padding:10px}.cb .row{flex-wrap:wrap}.add{grid-template-columns:1fr 1fr}.add .lnk{grid-column:1/-1}.add button{grid-column:1/-1}.pig{grid-template-columns:1fr;gap:12px}.field{grid-template-columns:1fr 1fr}.field button{grid-column:1/-1}}
+@media(max-width:700px){.glance{grid-template-columns:1fr 1fr}.why p{font-size:17px}.datacard form{grid-template-columns:1fr}.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{font-size:32px;padding:10px}.tile small{display:none}.cb{padding:10px}.cb .row{flex-wrap:wrap}.add{grid-template-columns:1fr 1fr}.add .lnk{grid-column:1/-1}.add button{grid-column:1/-1}.pig{grid-template-columns:1fr;gap:12px}.field{grid-template-columns:1fr 1fr}.movecard h3{font-size:22px}.field button{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -117,6 +139,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
       <p class="lede">Every day you don't spend, your pig gets fatter. Every want goes on the board instead of in your cart. Hit your goal, and the treats you've been eyeing are yours, guilt-free.</p>
       <div class="acts"><a class="btn pink" href="#piggy">Feed the pig</a><a class="btn" href="#wishlist">See my wishlist</a></div>
     </div>
+    <div id="nudge"></div>
     <div class="glance" id="glance"></div>
     <div class="why">
       <p>I built Bacon because budgeting apps never stuck for me. My brain wants the reward now, and savings always felt invisible. So here, not spending is the game: every no-spend day fattens the pig, every want waits on the board, and treats are earned, not stolen from future me.</p>
@@ -129,6 +152,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
   <section id="wishlist" hidden>
     <p class="big" id="total">$0</p>
     <p class="lede" id="totalNote">of stuff you want right now.</p>
+    <div class="jars" id="jars"></div>
     <form class="add" id="addForm" novalidate>
       <input class="lnk" id="fLink" type="url" placeholder="Paste a link" autocomplete="off">
       <input id="fPrice" inputmode="decimal" placeholder="Price" autocomplete="off">
@@ -150,22 +174,26 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
         <p class="lede" id="savedNote">in the pig</p>
         <div class="bar"><i id="barI"></i></div>
         <div class="meta"><span id="goalTxt"></span><span id="dayTxt"></span></div>
+        <p class="split" id="split"></p>
         <div id="today"></div>
       </div>
     </div>
+    <div class="movecard" id="movecard"></div>
     <div class="dots" id="dots" aria-label="Days in this goal"></div>
-    <p class="legend">Pink: no-spend day · Grey: spent · Outline: today</p>
+    <p class="legend"><i class="lg y"></i>No spend <i class="lg p"></i>Spent a little <i class="lg r"></i>Rest day <i class="lg n"></i>Spent <i class="lg t"></i>Today</p>
     <div class="bigcard" id="bigcard"></div>
     <div class="goal">
       <form class="field" id="goalForm">
         <label>A no-spend day adds<input id="gDaily" inputmode="decimal"></label>
         <label>Goal length in days<input id="gDays" inputmode="numeric"></label>
+        <label>Treat jar share (%)<input id="gShare" inputmode="numeric"></label>
         <button class="btn" type="submit">Update goal</button>
       </form>
       <p class="err" id="goalErr" role="alert"></p>
       <p class="legend" id="goalSum"></p>
       <button class="btn" id="fresh" type="button" style="margin-top:8px">Start a new goal</button>
       <div id="freshAsk"></div>
+      <div class="remind" id="remind"></div>
     </div>
   </section>
 
@@ -176,7 +204,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 <script>
 {
 const KEY='bacon.v1';
-const blank=()=>({items:[],daily:30,days:30,start:today(),log:{},treats:[],big:{name:'Emergency fund',target:25000,reward:'',history:[]},updated:0});
+const blank=()=>({items:[],daily:30,days:30,share:20,start:today(),log:{},treats:[],moves:[],kept:{total:0,count:0},remind:'20:30',big:{name:'Emergency fund',target:25000,reward:'',history:[]},updated:0});
 let S=blank(),undoFn=null,toastT=null,SY=null,pushT=null,syncing=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -186,12 +214,13 @@ function addDays(iso,n){const [y,m,d]=iso.split('-').map(Number);return today(ne
 function daysBetween(a,b){const p=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};return Math.round((p(b)-p(a))/864e5)}
 function num(v){const n=parseFloat(String(v).replace(/[^0-9.]/g,''));return isFinite(n)?n:NaN}
 
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.items)S=Object.assign(blank(),s)}catch(e){}fixBig()}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.items)S=Object.assign(blank(),s)}catch(e){}norm()}
+function norm(){fixBig();for(const d in S.log){const v=S.log[d];if(typeof v==='number')S.log[d]={k:v>0?'no':'spent',a:v}}if(!Array.isArray(S.moves))S.moves=[];if(!S.kept)S.kept={total:0,count:0};if(!(S.share>=0&&S.share<=100))S.share=20;if(!S.remind)S.remind='20:30';for(const h of S.big.history)if(!h.ts)h.ts=new Date(h.date+'T12:00').getTime()}
 function fixBig(){S.big=Object.assign({name:'Emergency fund',target:25000,reward:'',history:[]},S.big||{});if(!Array.isArray(S.big.history))S.big.history=[];if(!(S.big.target>0))S.big.target=25000;if(!S.big.name)S.big.name='Emergency fund'}
 function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(SY){clearTimeout(pushT);pushT=setTimeout(pushRemote,1200)}}
 function hhmm(){return new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
 function setSync(t){$('sync').textContent=t;const d=$('syncState');if(d)d.textContent=t}
-function adopt(r){S=Object.assign(blank(),r);fixBig();if(!S.start)S.start=today();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+function adopt(r){S=Object.assign(blank(),r);norm();if(!S.start)S.start=today();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
 async function pullRemote(){const r=await fetch(SY.url+'?token='+encodeURIComponent(SY.token));const j=await r.json();if(j.error)throw new Error(j.error);return j}
 async function pushRemote(){if(!SY)return;if(syncing){clearTimeout(pushT);pushT=setTimeout(pushRemote,800);return}syncing=true;setSync('Syncing…');
   try{const r=await fetch(SY.url,{method:'POST',body:JSON.stringify({token:SY.token,state:S})});const j=await r.json();
@@ -201,9 +230,22 @@ async function syncNow(){if(!SY)return;setSync('Syncing…');
   try{const rem=await pullRemote();if((rem.updated||0)>(S.updated||0)){adopt(rem);setSync('Synced to Google Sheets at '+hhmm())}else if((S.updated||0)>(rem.updated||0))await pushRemote();else setSync('Synced to Google Sheets at '+hhmm())}
   catch(e){setSync(e.message==='unauthorized'?"Google Sheets didn't accept the password. Check it matches your script.":"Couldn't reach Google Sheets. Saved on this device.")}}
 
-const saved=()=>Object.values(S.log).reduce((a,v)=>a+(v>0?v:0),0)-S.treats.reduce((a,t)=>a+t.price,0);
+const r2=n=>Math.round(n*100)/100;
 const goal=()=>S.daily*S.days;
-function streak(){let n=0,d=today();if(!(S.log[d]>0))d=addDays(d,-1);while(S.log[d]>0){n++;d=addDays(d,-1)}return n}
+const earned=()=>r2(Object.values(S.log).reduce((a,v)=>a+(v&&v.a>0?v.a:0),0));
+const saveSide=()=>r2(earned()*(1-S.share/100));
+const movedGoal=()=>r2(S.moves.filter(m=>m.g===S.start).reduce((a,m)=>a+m.amount,0));
+const toMove=()=>Math.max(0,r2(saveSide()-movedGoal()));
+const treatJar=()=>Math.max(0,r2(earned()*S.share/100-S.treats.reduce((a,t)=>a+t.price,0)));
+const pigFull=()=>earned()>=goal();
+const unlocked=()=>pigFull()&&toMove()<.01;
+const lastMove=()=>S.moves.length?S.moves[S.moves.length-1]:null;
+const moveDue=()=>toMove()>0&&(!lastMove()||daysBetween(lastMove().date,today())>=7||pigFull());
+const keeps=k=>k==='no'||k==='part'||k==='rest';
+function streak(){let n=0,d=today(),t=d;for(let i=0;i<4000;i++){const v=S.log[d];if(v){if(!keeps(v.k))break;n++}else if(daysBetween(d,t)>3||daysBetween(S.start,d)<0&&!Object.keys(S.log).some(x=>x<d))break;d=addDays(d,-1)}return n}
+function weekStart(iso){const [y,m,dd]=iso.split('-').map(Number);const dt=new Date(y,m-1,dd);return addDays(iso,-((dt.getDay()+6)%7))}
+function restLeft(iso){const ws=weekStart(iso);let used=0;for(let i=0;i<7;i++){const v=S.log[addDays(ws,i)];if(v&&v.k==='rest'&&addDays(ws,i)!==iso)used++}return Math.max(0,2-used)}
+const KIND={no:'No spend',part:'Spent a little',rest:'Rest day',spent:'Spent'};
 
 function guess(url){try{const u=new URL(url);const host=u.hostname.replace(/^www\./,'');let seg=u.pathname.split('/').filter(Boolean).filter(s=>!/^(p|dp|product|products|item|items|shop|en|us|en-us|gp)$/i.test(s)&&!/^[A-Z0-9]{8,}$/.test(s)&&!/^\d+$/.test(s));let name=(seg.sort((a,b)=>b.length-a.length)[0]||'').replace(/\.(html?|php|aspx?)$/,'').replace(/[-_+]+/g,' ').replace(/\b\d{5,}\b/g,'').trim();name=name?name.charAt(0).toUpperCase()+name.slice(1):'';return{host,name}}catch(e){return{host:'',name:''}}}
 const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
@@ -290,39 +332,69 @@ function renderWish(){
   const live=S.items,tot=live.reduce((a,i)=>a+i.price,0);
   $('total').textContent=money(tot);
   $('totalNote').textContent=live.length?`of stuff you want right now. That's ${Math.ceil(tot/S.daily)} no-spend days of saving.`:'of stuff you want right now.';
-  const open=saved()>=goal(),pot=saved();
+  const open=unlocked(),pot=treatJar();
+  $('jars').innerHTML=`<span class="jar">Treat jar <b>${money(pot)}</b></span>`+(S.kept.count?`<span class="jar">Money kept <b>${money(S.kept.total)}</b> from ${S.kept.count} skipped</span>`:'');
   $('board').innerHTML=live.length?live.map(i=>{
     const h=hue(i.host||i.name);const safe=/^https:\/\//.test(i.link)?i.link:'';
-    const act=open&&i.price<=pot?`<button class="btn pink treat" data-treat="${esc(i.id)}">Treat myself</button>`:`<span class="lock">${open?'Not enough in the pig':'Locked until your goal'}</span>`;
-    return `<article class="card"><div class="tile" style="--h:${h}"><span>${esc((i.name||i.host||'?').charAt(0).toUpperCase())}</span><small>${esc(i.host||'')}</small><button class="x" data-del="${esc(i.id)}" aria-label="Remove ${esc(i.name)}">✕</button></div><div class="cb"><div class="nm">${esc(i.name||i.host)}</div><div class="pr">${money(i.price)}</div><div class="row">${safe?`<a href="${esc(safe)}" target="_blank" rel="noopener">Open ↗</a>`:'<span></span>'}${act}</div></div></article>`}).join('')
+    const act=open&&i.price<=pot?`<button class="btn pink treat" data-treat="${esc(i.id)}">Treat myself</button>`:`<span class="lock">${open?'More than your treat jar':pigFull()?'Move your savings to unlock':'Locked until the pig is full'}</span>`;
+    return `<article class="card"><div class="tile" style="--h:${h}"><span>${esc((i.name||i.host||'?').charAt(0).toUpperCase())}</span><small>${esc(i.host||'')}</small><button class="x" data-del="${esc(i.id)}" aria-label="Skip ${esc(i.name)}" title="Don't need it">✕</button></div><div class="cb"><div class="nm">${esc(i.name||i.host)}</div><div class="pr">${money(i.price)}</div><div class="row">${safe?`<a href="${esc(safe)}" target="_blank" rel="noopener">Open ↗</a>`:'<span></span>'}${act}</div></div></article>`}).join('')
     :'<div class="empty" style="grid-column:1/-1">Paste a link to something you want. It goes here instead of in your cart.</div>';
   $('got').innerHTML=S.treats.length?`<h3>Got it, guilt-free</h3><ul>${S.treats.map(t=>`<li>${esc(t.name)}, ${money(t.price)}</li>`).join('')}</ul>`:'';
 }
 
+let logDay=null,partOpen=false;
+function dayChips(){const t=today(),out=[];for(let k=0;k<4;k++){const d=addDays(t,-k);if(daysBetween(S.start,d)<0)break;out.push(d)}return out}
+const dayName=d=>{const n=daysBetween(d,today());return n===0?'Today':n===1?'Yesterday':n+' days ago'};
+const stCls=v=>!v?'e':v.k==='no'?'y':v.k==='part'?'p':v.k==='rest'?'r':'n';
 function renderPig(){
-  const pot=saved(),g=goal(),p=Math.max(0,Math.min(1,pot/g)),t=today(),day=Math.min(S.days,daysBetween(S.start,t)+1);
-  $('saved').textContent=money(Math.max(0,pot));
+  const e=earned(),g=goal(),p=Math.max(0,Math.min(1,e/g)),t=today(),day=Math.min(S.days,daysBetween(S.start,t)+1);
+  $('saved').textContent=money(e);
   $('savedNote').textContent=`in the pig, of your ${money(g)} goal`;
   $('barI').style.width=(p*100)+'%';
-  pig.setRatio(Math.max(0,pot)/g);
+  pig.setRatio(e/g);
   const st=streak();$('streak').textContent=`${st}-day streak`;
-  $('goalTxt').textContent=money(Math.max(0,g-pot))+' to go';
+  $('goalTxt').textContent=pigFull()?'Pig is full':money(g-e)+' to go';
   $('dayTxt').textContent=day>0?`Day ${day} of ${S.days}`:`Starts ${S.start}`;
-  const v=S.log[t];
-  $('today').innerHTML=v===undefined?`<div class="acts"><button class="btn pink" id="noSpend" type="button">I didn't spend today · +${money(S.daily)}</button><button class="btn" id="spent" type="button">I spent today</button></div>`
-    :`<div class="done"><span>${v>0?`Nice. ${money(v)} went in the pig today.`:'Logged as a spend day. The pig keeps everything already in it.'}</span><button class="btn" id="undoDay" type="button">Undo</button></div>`;
-  $('dots').innerHTML=Array.from({length:S.days},(_,i)=>{const d=addDays(S.start,i),l=S.log[d];return `<i class="${l>0?'y':l===0?'n':''}${d===t?' t':''}" title="${d}"></i>`}).join('');
-  $('banner').innerHTML=pot>=g?`<div class="banner"><span>Goal hit. Your wishlist is unlocked.</span><a href="#wishlist">Pick a treat →</a></div>`:'';
-  $('gDaily').value=S.daily;$('gDays').value=S.days;
-  $('goalSum').textContent=`${S.days} days × ${money(S.daily)} = ${money(g)} goal. Started ${S.start}.`;
+  $('split').innerHTML=`<b>${money(saveSide())}</b> savings · <b>${money(treatJar())}</b> in your treat jar`;
+  const days=dayChips();if(!logDay||!days.includes(logDay))logDay=days.find(d=>!S.log[d])||t;
+  const v=S.log[logDay],nice=dayName(logDay).toLowerCase(),rl=restLeft(logDay);
+  const chips=days.length>1?`<div class="chips" role="group" aria-label="Pick a day to log">${days.map(d=>`<button class="chip" type="button" data-day="${d}" aria-pressed="${d===logDay}"><span class="st ${stCls(S.log[d])}"></span>${dayName(d)}</button>`).join('')}</div>`:'';
+  const panel=v?`<div class="done"><span>${dayName(logDay)}: <b>${KIND[v.k]}</b>${v.a>0?`, ${money(v.a)} in the pig`:''}.</span><button class="btn" id="undoDay" type="button">Change</button></div>`
+    :`<div class="logp"><button class="btn pink" data-log="no" type="button">No spend · +${money(S.daily)}</button><button class="btn" data-log="part" type="button">Spent a little</button>${rl>0?`<button class="btn" data-log="rest" type="button">Rest day · ${rl} left</button>`:''}<button class="btn" data-log="spent" type="button">Spent</button></div>
+      ${partOpen?`<form class="partf" id="partForm" novalidate><input id="partAmt" inputmode="decimal" placeholder="Unplanned $" aria-label="How much unplanned spending"><button class="btn main" type="submit">Log it</button></form><p class="err" id="partErr" role="alert"></p>`:''}
+      <p class="rule">Logging ${nice}. Rent, bills, groceries and anything planned don't count, only unplanned spending.</p>`;
+  $('today').innerHTML=chips+panel;
+  const lm=lastMove(),due=moveDue(),tm=toMove();
+  $('movecard').className='movecard'+(due?' due':'');
+  $('movecard').innerHTML=tm>0
+    ?`<div><p class="lbl">Move it</p><h3>Move ${money(tm)} to savings</h3><p>That's your ${100-S.share}% savings share of what the pig has earned${lm?` since ${lm.date}`:''}. Transfer it to your savings account, then tick it off. It goes straight into ${esc(S.big.name)}.</p></div><button class="btn pink" id="moved" type="button">I moved it</button>`
+    :`<div><p class="lbl">Move it</p><h3>All moved</h3><p>${lm?`Last move: ${money(lm.amount)} on ${lm.date}.`:'When no-spend days add up, this tells you how much to transfer to savings.'}</p></div>`;
+  $('dots').innerHTML=Array.from({length:S.days},(_,i)=>{const d=addDays(S.start,i),l=S.log[d];return `<i class="${l?{no:'y',part:'p',rest:'r',spent:'n'}[l.k]:''}${d===t?' t':''}" title="${d}${l?': '+KIND[l.k]:''}"></i>`}).join('');
+  $('banner').innerHTML=unlocked()?`<div class="banner"><span>Pig full and savings moved. Your wishlist is unlocked, with ${money(treatJar())} in your treat jar.</span><a href="#wishlist">Pick a treat →</a></div>`
+    :pigFull()?`<div class="banner"><span>The pig is full! Move ${money(toMove())} to savings to unlock your wishlist.</span></div>`:'';
+  $('gDaily').value=S.daily;$('gDays').value=S.days;$('gShare').value=S.share;
+  $('goalSum').textContent=`${S.days} days × ${money(S.daily)} = ${money(g)} goal. ${100-S.share}% goes to savings, ${S.share}% to your treat jar. Started ${S.start}.`;
+  renderRemind();
 }
-function renderHome(){const pot=Math.max(0,saved()),tot=S.items.reduce((a,i)=>a+i.price,0),st=streak();
-  $('glance').innerHTML=`<a href="#piggy"><div class="l">In the pig</div><div class="n">${money(pot)}</div><div class="l">of ${money(goal())}</div></a><a href="#piggy"><div class="l">Streak</div><div class="n">${st} day${st===1?'':'s'}</div><div class="l">${S.log[today()]===undefined?"Today isn't logged yet":'Today is logged'}</div></a><a href="#piggy"><div class="l">${esc(S.big.name||'Big goal')}</div><div class="n">${S.big.target>0?Math.floor(Math.min(1,bigNow()/S.big.target)*100):0}%</div><div class="l">of ${money(S.big.target)}</div></a><a href="#wishlist"><div class="l">On your wishlist</div><div class="n">${money(tot)}</div><div class="l">${S.items.length} item${S.items.length===1?'':'s'}</div></a>`}
+function gcal(){const [h,m]=S.remind.split(':').map(Number),d=new Date();d.setHours(h,m,0,0);const f=x=>x.getFullYear()+String(x.getMonth()+1).padStart(2,'0')+String(x.getDate()).padStart(2,'0')+'T'+String(x.getHours()).padStart(2,'0')+String(x.getMinutes()).padStart(2,'0')+'00';const e=new Date(d.getTime()+5*60000);
+  const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';const det='Did you spend today? Log it in Bacon: '+location.href.split('#')[0]+'#piggy';
+  return {g:'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Log today in Bacon')+'&details='+encodeURIComponent(det)+'&dates='+f(d)+'/'+f(e)+'&recur='+encodeURIComponent('RRULE:FREQ=DAILY')+(tz?'&ctz='+encodeURIComponent(tz):''),
+    ics:'data:text/calendar;charset=utf-8,'+encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Bacon//EN','BEGIN:VEVENT','UID:bacon-daily-'+Date.now()+'@bacon','DTSTAMP:'+f(new Date()),'DTSTART:'+f(d),'DTEND:'+f(e),'RRULE:FREQ=DAILY','SUMMARY:Log today in Bacon','DESCRIPTION:'+det,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:Log today in Bacon','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n'))}}
+function renderRemind(){const c=gcal();$('remind').innerHTML=`<h3>Daily reminder</h3><p>Pick a time and add a repeating reminder to your calendar. It links straight back here.</p><div class="row"><input id="rTime" type="time" value="${esc(S.remind)}" aria-label="Reminder time"><a class="btn main" href="${c.g}" target="_blank" rel="noopener">Add to Google Calendar</a><a class="btn" href="${c.ics}" download="bacon-reminder.ics">Apple or Outlook calendar</a></div>`}
+
+function renderNudge(){const t=today();let h='';
+  if(moveDue())h=`<div class="nudge"><span>Time to move ${money(toMove())} to savings.</span><a class="btn pink" href="#piggy">Move it</a></div>`;
+  else if(!S.log[t])h=`<div class="nudge"><span>${dayChips().filter(d=>!S.log[d]).length>1?"You've got days to log.":'Did you spend today?'}</span><a class="btn pink" href="#piggy">Log it</a></div>`;
+  $('nudge').innerHTML=h}
+function renderHome(){renderNudge();const pot=earned(),tot=S.items.reduce((a,i)=>a+i.price,0),st=streak();
+  $('glance').innerHTML=`<a href="#piggy"><div class="l">In the pig</div><div class="n">${money(pot)}</div><div class="l">${toMove()>0?money(toMove())+' to move':'of '+money(goal())}</div></a><a href="#piggy"><div class="l">Streak</div><div class="n">${st} day${st===1?'':'s'}</div><div class="l">${S.log[today()]===undefined?"Today isn't logged yet":'Today is logged'}</div></a><a href="#piggy"><div class="l">${esc(S.big.name||'Big goal')}</div><div class="n">${S.big.target>0?Math.floor(Math.min(1,bigNow()/S.big.target)*100):0}%</div><div class="l">of ${money(S.big.target)}</div></a><a href="#wishlist"><div class="l">On your wishlist</div><div class="n">${money(tot)}</div><div class="l">${S.items.length} item${S.items.length===1?'':'s'}</div></a>`}
 function renderData(){$('datacard').innerHTML=SY
   ?`<h2>Your data</h2><p>Connected to your Google Sheet. Changes sync automatically.</p><p id="syncState">${esc($('sync').textContent)}</p><div class="acts" style="margin-top:0"><button class="btn" id="syncBtn" type="button">Sync now</button><button class="btn" id="unlink" type="button">Disconnect</button></div>`
   :`<h2>Your data</h2><p>Right now everything is saved on this device only. Connect your "Bacon data" Google Sheet to keep your phone and laptop in step.</p><form id="linkForm" novalidate><input id="lUrl" placeholder="Web app URL from Apps Script" autocomplete="off"><input id="lTok" type="password" placeholder="Password" autocomplete="off"><button class="btn main" type="submit">Connect</button></form><p class="err" id="linkErr" role="alert"></p>`}
 let bigEdit=false;
-const bigNow=()=>{const h=S.big.history;return h.length?h[h.length-1].amount:0};
+const bigLast=()=>{const h=S.big.history;return h.length?h[h.length-1]:null};
+const movesSince=()=>{const l=bigLast(),ts=l?l.ts:0;return r2(S.moves.filter(m=>m.ts>ts).reduce((a,m)=>a+m.amount,0))};
+const bigNow=()=>{const l=bigLast();return r2((l?l.amount:0)+movesSince())};
 function renderBig(){const b=S.big,cur=bigNow(),p=b.target>0?Math.min(1,cur/b.target):0,won=b.target>0&&cur>=b.target,last=b.history[b.history.length-1];
   $('bigcard').className='bigcard'+(won?' won':'');
   let spark='';if(b.history.length>1){const pts=b.history.slice(-30),vals=pts.map(x=>x.amount),lo=Math.min(...vals),hi=Math.max(...vals),rg=(hi-lo)||1,n=pts.length,ch=vals[n-1]-vals[0];spark=`<svg class="spark" viewBox="0 0 300 48" preserveAspectRatio="none" aria-label="Balance over time"><polyline fill="none" stroke="#FF1493" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="${pts.map((x,i)=>`${(i/(n-1)*300).toFixed(1)},${(44-(x.amount-lo)/rg*40).toFixed(1)}`).join(' ')}"/></svg><p class="legend">${ch>=0?'+':'−'}${money(Math.abs(ch))} since ${pts[0].date}</p>`}
@@ -336,7 +408,7 @@ function renderBig(){const b=S.big,cur=bigNow(),p=b.target>0?Math.min(1,cur/b.ta
     <p class="unlock">${won?`Unlocked: <b>${esc(b.reward||'your reward')}</b>. You did it.`:b.reward?`Unlocks <b>${esc(b.reward)}</b> at ${money(b.target)}.`:'Add a reward to unlock when you get there.'}</p>
     <form id="bigForm" novalidate><label>Current savings balance<input id="bBal" inputmode="decimal" placeholder="${cur?money(cur):'$0'}"></label><button class="btn main" type="submit">Update</button></form>
     <p class="err" id="bErr" role="alert"></p>
-    <p class="legend">${last?`Last updated ${last.date}.`:'Check your bank, then type your savings balance here.'}</p>`}
+    <p class="legend">${last?`Last updated ${last.date}.`:'Check your bank, then type your savings balance here.'}${movesSince()>0?` Includes ${money(movesSince())} you moved since then.`:''}</p>`}
 function render(){renderHome();renderWish();renderPig();renderBig()}
 
 function route(){const v=['home','wishlist','piggy'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
@@ -361,20 +433,33 @@ $('addForm').addEventListener('submit',e=>{
 });
 $('board').addEventListener('click',e=>{
   const del=e.target.closest('[data-del]'),tr=e.target.closest('[data-treat]');
-  if(del){const i=S.items.findIndex(x=>x.id===del.dataset.del);const it=S.items[i];S.items.splice(i,1);save();render();toast(`Removed ${it.name}. ${money(it.price)} you won't spend.`,()=>S.items.splice(i,0,it))}
-  if(tr){const i=S.items.findIndex(x=>x.id===tr.dataset.treat);const it=S.items[i];S.items.splice(i,1);S.treats.push({name:it.name,price:it.price,date:today(),item:it});save();render();toast(`Enjoy it. ${money(it.price)} came out of the pig.`,()=>{S.treats.pop();S.items.splice(i,0,it)})}
+  if(del){const i=S.items.findIndex(x=>x.id===del.dataset.del);const it=S.items[i];S.items.splice(i,1);S.kept.total=r2(S.kept.total+it.price);S.kept.count++;save();render();toast(`Skipped ${it.name}. ${money(it.price)} kept.`,()=>{S.items.splice(i,0,it);S.kept.total=r2(S.kept.total-it.price);S.kept.count--})}
+  if(tr){const i=S.items.findIndex(x=>x.id===tr.dataset.treat);const it=S.items[i];S.items.splice(i,1);S.treats.push({name:it.name,price:it.price,date:today(),item:it});save();render();toast(`Enjoy it. ${money(it.price)} came out of your treat jar.`,()=>{S.treats.pop();S.items.splice(i,0,it)})}
 });
+function logIt(kind,spentAmt){const d=logDay,wasFull=pigFull(),a=kind==='no'?S.daily:kind==='part'?Math.max(0,r2(S.daily-spentAmt)):0;
+  const k=kind==='part'&&a<=0?'spent':kind;S.log[d]=k==='part'?{k,a,x:spentAmt}:{k,a};partOpen=false;
+  if(a>0){pig.drop(Math.min(10,Math.max(2,Math.round(a/5))));popText('+'+money(a))}
+  save();logDay=dayChips().find(x=>!S.log[x])||logDay;render();
+  if(!wasFull&&pigFull())pig.celebrate();
+  if(k==='spent')toast('No shame. The pig keeps what it has; the streak just restarts.');
+  if(k==='rest')toast('Rest day logged. Your streak is safe.')}
 $('piggy').addEventListener('click',e=>{
-  const t=today();
-  if(e.target.id==='noSpend'){const before=saved();S.log[t]=S.daily;pig.drop(Math.min(10,Math.max(3,Math.round(S.daily/5))));popText('+'+money(S.daily));save();render();if(before<goal()&&saved()>=goal())pig.celebrate()}
+  const ch=e.target.closest('[data-day]');if(ch){logDay=ch.dataset.day;partOpen=false;renderPig();return}
+  const lg=e.target.closest('[data-log]');if(lg){const k=lg.dataset.log;if(k==='part'){partOpen=true;renderPig();$('partAmt').focus();return}logIt(k);return}
   if(e.target.closest('.stage')){pig.bounce(.6);pig.sound.clink()}
   if(e.target.id==='snd'){pig.sound.on=!pig.sound.on;e.target.textContent=pig.sound.on?'Sound on':'Sound off';e.target.setAttribute('aria-pressed',pig.sound.on);try{localStorage.setItem('bacon.sound',pig.sound.on?'1':'0')}catch(x){}}
-  if(e.target.id==='spent'){S.log[t]=0;save();render();toast('No shame. Your pig keeps what it has; the streak just restarts.')}
-  if(e.target.id==='undoDay'){delete S.log[t];save();render()}
-  if(e.target.id==='fresh'){$('freshAsk').innerHTML=`<div class="done"><span>Empty the pig and start a new ${S.days}-day goal from today? Your wishlist stays.</span><span><button class="btn pink" id="freshYes" type="button">Start fresh</button> <button class="btn" id="freshNo" type="button">Cancel</button></span></div>`}
+  if(e.target.id==='undoDay'){delete S.log[logDay];save();render()}
+  if(e.target.id==='moved'){const amt=toMove(),wasBig=bigNow()>=S.big.target;S.moves.push({date:today(),amount:amt,g:S.start,ts:Date.now()});save();render();
+    toast(`${money(amt)} moved into ${S.big.name}.`,()=>S.moves.pop());
+    if(unlocked())pig.celebrate();else if(!wasBig&&bigNow()>=S.big.target)pig.celebrate()}
+  if(e.target.id==='fresh'){const tm=toMove();$('freshAsk').innerHTML=`<div class="done"><span>${tm>0?`You still have ${money(tm)} to move. `:''}Empty the pig and start a new ${S.days}-day goal from today? Your wishlist, treat history and big goal stay.</span><span><button class="btn pink" id="freshYes" type="button">Start fresh</button> <button class="btn" id="freshNo" type="button">Cancel</button></span></div>`}
   if(e.target.id==='freshNo')$('freshAsk').innerHTML='';
-  if(e.target.id==='freshYes'){S.log={};S.treats=[];S.start=t;$('freshAsk').innerHTML='';save();render()}
+  if(e.target.id==='freshYes'){S.log={};S.treats=[];S.start=today();logDay=null;$('freshAsk').innerHTML='';save();render()}
 });
+$('piggy').addEventListener('submit',e=>{if(e.target.id!=='partForm')return;e.preventDefault();const v=num($('partAmt').value);
+  if(!(v>=0)||$('partAmt').value.trim()===''){$('partErr').textContent='Type how much unplanned spending, like 12.';return}logIt('part',v)});
+$('piggy').addEventListener('change',e=>{if(e.target.id==='rTime'&&e.target.value){S.remind=e.target.value;save();renderRemind()}});
+
 $('datacard').addEventListener('submit',e=>{e.preventDefault();const u=$('lUrl').value.trim(),t=$('lTok').value;
   if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(u)){$('linkErr').textContent='Paste the web app URL. It starts with https://script.google.com/macros/s/ and ends with /exec.';return}
   if(!t){$('linkErr').textContent='Enter the password you put in the script.';return}
@@ -383,7 +468,7 @@ $('datacard').addEventListener('click',e=>{if(e.target.id==='syncBtn')syncNow();
   if(e.target.id==='unlink'){SY=null;try{localStorage.removeItem('bacon.sync')}catch(x){}renderData();setSync('Saved on this device only')}});
 $('bigcard').addEventListener('submit',e=>{e.preventDefault();
   if(e.target.id==='bigForm'){const v=num($('bBal').value);if(!(v>=0)||$('bBal').value.trim()===''){$('bErr').textContent='Type your current savings balance, like 8,400.';return}
-    const b=S.big,was=bigNow()>=b.target,d=today();if(b.history.length&&b.history[b.history.length-1].date===d)b.history[b.history.length-1].amount=v;else b.history.push({date:d,amount:v});
+    const b=S.big,was=bigNow()>=b.target,d=today();b.history.push({date:d,amount:v,ts:Date.now()});if(b.history.length>1&&b.history[b.history.length-2].date===d)b.history.splice(b.history.length-2,1);
     save();render();if(!was&&v>=b.target&&b.target>0){pig.celebrate();toast('You hit '+money(b.target)+'. '+(b.reward?b.reward+' is unlocked.':'Goal reached.'))}else toast('Balance updated.')}
   if(e.target.id==='bigEditForm'){const t=num($('bTarget').value),n=$('bName').value.trim();if(!n){$('bErr').textContent='Give your goal a name.';return}if(!(t>0)){$('bErr').textContent='Set a target above $0.';return}
     Object.assign(S.big,{name:n,target:t,reward:$('bReward').value.trim()});bigEdit=false;save();render()}});
@@ -393,7 +478,8 @@ $('goalForm').addEventListener('submit',e=>{
   e.preventDefault();const d=num($('gDaily').value),n=Math.round(num($('gDays').value));
   if(!(d>0)){$('goalErr').textContent='A no-spend day needs to be worth more than $0.';return}
   if(!(n>=1&&n<=366)){$('goalErr').textContent='Pick a length between 1 and 366 days.';return}
-  $('goalErr').textContent='';S.daily=d;S.days=n;save();render();toast('Goal updated.')
+  const sh=Math.round(num($('gShare').value));if(!(sh>=0&&sh<=50)){$('goalErr').textContent='Keep the treat jar share between 0 and 50%.';return}
+  $('goalErr').textContent='';S.daily=d;S.days=n;S.share=sh;save();render();toast('Goal updated.')
 });
 
 load();try{if(localStorage.getItem('bacon.sound')==='1'){pig.sound.on=true;$('snd').textContent='Sound on';$('snd').setAttribute('aria-pressed','true')}}catch(x){}route();render();
