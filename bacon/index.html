@@ -70,9 +70,26 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .banner a{color:#fff}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:999px;display:none;gap:12px;align-items:center;font-size:14px;z-index:5}
 .toast.on{display:flex}.toast button{background:none;border:0;color:var(--pink);font-weight:600;cursor:pointer;min-height:36px}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--pinkd);margin:0 0 10px}
+.hero{padding:12px 0 8px;max-width:760px}
+.slogan{font:800 clamp(40px,7.5vw,76px)/1.02 Epilogue,sans-serif;letter-spacing:-.035em;margin:0 0 16px;text-wrap:balance}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}a.btn.pink{color:#fff}
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:36px 0}
+.glance a{border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:inherit;display:block}
+.glance a:hover{border-color:var(--ink)}
+.glance .n{font:800 30px/1.1 Epilogue,sans-serif;letter-spacing:-.02em;margin-top:4px}.glance .l{font-size:13px;color:var(--soft)}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:28px;border-top:1px solid var(--line);padding-top:28px}
+.mvt{font:600 21px/1.4 Epilogue,sans-serif;letter-spacing:-.01em;margin:0}
+.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px}
+.principles div{background:var(--tint);border-radius:16px;padding:18px}
+.principles h3{font:700 17px/1.3 Epilogue,sans-serif;margin:0 0 6px}.principles p{margin:0;font-size:14px;color:var(--soft)}
+.datacard{margin-top:40px;border:1px solid var(--line);border-radius:16px;padding:20px}
+.datacard h2{font:700 20px/1.2 Epilogue,sans-serif;margin:0 0 6px}.datacard p{margin:0 0 12px;color:var(--soft);font-size:14px}
+.datacard form{display:grid;grid-template-columns:2fr 1fr auto;gap:8px}
+.datacard input{border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-height:46px;font-size:16px;width:100%}
 .sync{font-size:12px;color:var(--soft);margin-top:40px;text-align:center}
 @media(prefers-reduced-motion:reduce){.pop{animation:none;opacity:0}.bar i{transition:none}}
-@media(max-width:700px){.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{font-size:32px;padding:10px}.tile small{display:none}.cb{padding:10px}.cb .row{flex-wrap:wrap}.add{grid-template-columns:1fr 1fr}.add .lnk{grid-column:1/-1}.add button{grid-column:1/-1}.pig{grid-template-columns:1fr;gap:12px}.field{grid-template-columns:1fr 1fr}.field button{grid-column:1/-1}}
+@media(max-width:700px){.glance{grid-template-columns:1fr}.mv{grid-template-columns:1fr;gap:20px}.principles{grid-template-columns:1fr}.datacard form{grid-template-columns:1fr}.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{font-size:32px;padding:10px}.tile small{display:none}.cb{padding:10px}.cb .row{flex-wrap:wrap}.add{grid-template-columns:1fr 1fr}.add .lnk{grid-column:1/-1}.add button{grid-column:1/-1}.pig{grid-template-columns:1fr;gap:12px}.field{grid-template-columns:1fr 1fr}.field button{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -80,10 +97,31 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
   <header>
     <div class="brand">bacon<b>.</b></div>
     <nav class="tabs" aria-label="Sections">
+      <a href="#home" id="th">Home</a>
       <a href="#wishlist" id="tw">Wishlist</a>
       <a href="#piggy" id="tp">Piggy bank</a>
     </nav>
   </header>
+
+  <section id="home" hidden>
+    <div class="hero">
+      <p class="kicker">Bacon · a no-spend game</p>
+      <h1 class="slogan">Keep savin' to bring home the bacon.</h1>
+      <p class="lede">Every day you don't spend, your pig gets fatter. Every want goes on the board instead of in your cart. Hit your goal, and the treats you've been eyeing are yours, guilt-free.</p>
+      <div class="acts"><a class="btn pink" href="#piggy">Feed the pig</a><a class="btn" href="#wishlist">See my wishlist</a></div>
+    </div>
+    <div class="glance" id="glance"></div>
+    <div class="mv">
+      <div><p class="kicker">Mission</p><p class="mvt">Make saving feel like winning, especially for ADHD brains and anyone who's been told they're "bad with money".</p></div>
+      <div><p class="kicker">Vision</p><p class="mvt">A world where everyone, especially neurodivergent people and women, has money of their own, understands it, and can never be controlled through it.</p></div>
+    </div>
+    <div class="principles">
+      <div><h3>No shame, just streaks</h3><p>Slipping up resets a streak, never your savings. Tomorrow is a new day.</p></div>
+      <div><h3>See it to save it</h3><p>Money you can watch pile up is money you want to keep.</p></div>
+      <div><h3>Treats are earned</h3><p>Your wishlist unlocks when your goal is hit, so every treat comes from money you already set aside.</p></div>
+    </div>
+    <div class="datacard" id="datacard"></div>
+  </section>
 
   <section id="wishlist" hidden>
     <p class="big" id="total">$0</p>
@@ -135,7 +173,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 {
 const KEY='bacon.v1';
 const blank=()=>({items:[],daily:30,days:30,start:today(),log:{},treats:[],updated:0});
-let S=blank(),dbRef=null,saving=false,queued=false,undoFn=null,toastT=null;
+let S=blank(),undoFn=null,toastT=null,SY=null,pushT=null,syncing=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'$'+(Math.round(n*100)/100).toLocaleString(undefined,{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
@@ -145,8 +183,18 @@ function daysBetween(a,b){const p=s=>{const [y,m,d]=s.split('-').map(Number);ret
 function num(v){const n=parseFloat(String(v).replace(/[^0-9.]/g,''));return isFinite(n)?n:NaN}
 
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.items)S=Object.assign(blank(),s)}catch(e){}}
-function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(dbRef)push()}
-async function push(){if(saving){queued=true;return}saving=true;try{await dbRef.set(JSON.parse(JSON.stringify(S)));$('sync').textContent='Saved to your Claude account'}catch(e){$('sync').textContent='Saved in this browser'}saving=false;if(queued){queued=false;push()}}
+function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(SY){clearTimeout(pushT);pushT=setTimeout(pushRemote,1200)}}
+function hhmm(){return new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
+function setSync(t){$('sync').textContent=t;const d=$('syncState');if(d)d.textContent=t}
+function adopt(r){S=Object.assign(blank(),r);if(!S.start)S.start=today();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+async function pullRemote(){const r=await fetch(SY.url+'?token='+encodeURIComponent(SY.token));const j=await r.json();if(j.error)throw new Error(j.error);return j}
+async function pushRemote(){if(!SY)return;if(syncing){clearTimeout(pushT);pushT=setTimeout(pushRemote,800);return}syncing=true;setSync('Syncing…');
+  try{const r=await fetch(SY.url,{method:'POST',body:JSON.stringify({token:SY.token,state:S})});const j=await r.json();
+    if(j.ok)setSync('Synced to Google Sheets at '+hhmm());else if(j.error==='stale'){adopt(j.state);setSync('Loaded newer data from Google Sheets')}else throw new Error(j.error)}
+  catch(e){setSync(e.message==='unauthorized'?"Google Sheets didn't accept the password. Check it matches your script.":"Couldn't reach Google Sheets. Saved on this device.")}syncing=false}
+async function syncNow(){if(!SY)return;setSync('Syncing…');
+  try{const rem=await pullRemote();if((rem.updated||0)>(S.updated||0)){adopt(rem);setSync('Synced to Google Sheets at '+hhmm())}else if((S.updated||0)>(rem.updated||0))await pushRemote();else setSync('Synced to Google Sheets at '+hhmm())}
+  catch(e){setSync(e.message==='unauthorized'?"Google Sheets didn't accept the password. Check it matches your script.":"Couldn't reach Google Sheets. Saved on this device.")}}
 
 const saved=()=>Object.values(S.log).reduce((a,v)=>a+(v>0?v:0),0)-S.treats.reduce((a,t)=>a+t.price,0);
 const goal=()=>S.daily*S.days;
@@ -234,9 +282,16 @@ function renderPig(){
   $('gDaily').value=S.daily;$('gDays').value=S.days;
   $('goalSum').textContent=`${S.days} days × ${money(S.daily)} = ${money(g)} goal. Started ${S.start}.`;
 }
-function render(){renderWish();renderPig()}
+function renderHome(){const pot=Math.max(0,saved()),tot=S.items.reduce((a,i)=>a+i.price,0),st=streak();
+  $('glance').innerHTML=`<a href="#piggy"><div class="l">In the pig</div><div class="n">${money(pot)}</div><div class="l">of ${money(goal())}</div></a><a href="#piggy"><div class="l">Streak</div><div class="n">${st} day${st===1?'':'s'}</div><div class="l">${S.log[today()]===undefined?"Today isn't logged yet":'Today is logged'}</div></a><a href="#wishlist"><div class="l">On your wishlist</div><div class="n">${money(tot)}</div><div class="l">${S.items.length} item${S.items.length===1?'':'s'}</div></a>`}
+function renderData(){$('datacard').innerHTML=SY
+  ?`<h2>Your data</h2><p>Connected to your Google Sheet. Changes sync automatically.</p><p id="syncState">${esc($('sync').textContent)}</p><div class="acts" style="margin-top:0"><button class="btn" id="syncBtn" type="button">Sync now</button><button class="btn" id="unlink" type="button">Disconnect</button></div>`
+  :`<h2>Your data</h2><p>Right now everything is saved on this device only. Connect your "Bacon data" Google Sheet to keep your phone and laptop in step.</p><form id="linkForm" novalidate><input id="lUrl" placeholder="Web app URL from Apps Script" autocomplete="off"><input id="lTok" type="password" placeholder="Password" autocomplete="off"><button class="btn main" type="submit">Connect</button></form><p class="err" id="linkErr" role="alert"></p>`}
+function render(){renderHome();renderWish();renderPig()}
 
-function route(){const w=location.hash!=='#piggy';$('wishlist').hidden=!w;$('piggy').hidden=w;$('tw').toggleAttribute('aria-current',w);$('tp').toggleAttribute('aria-current',!w);if(w)$('tw').setAttribute('aria-current','page');else $('tp').setAttribute('aria-current','page')}
+function route(){const v=['home','wishlist','piggy'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
+  for(const [k,t] of [['home','th'],['wishlist','tw'],['piggy','tp']]){$(k).hidden=k!==v;if(k===v)$(t).setAttribute('aria-current','page');else $(t).removeAttribute('aria-current')}
+  if(v==='piggy')pig.resize();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 
 function toast(msg,undo){$('toastMsg').textContent=msg;undoFn=undo;$('toastUndo').style.display=undo?'':'none';$('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),5000)}
@@ -270,6 +325,12 @@ $('piggy').addEventListener('click',e=>{
   if(e.target.id==='freshNo')$('freshAsk').innerHTML='';
   if(e.target.id==='freshYes'){S.log={};S.treats=[];S.start=t;$('freshAsk').innerHTML='';save();render()}
 });
+$('datacard').addEventListener('submit',e=>{e.preventDefault();const u=$('lUrl').value.trim(),t=$('lTok').value;
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(u)){$('linkErr').textContent='Paste the web app URL. It starts with https://script.google.com/macros/s/ and ends with /exec.';return}
+  if(!t){$('linkErr').textContent='Enter the password you put in the script.';return}
+  SY={url:u,token:t};try{localStorage.setItem('bacon.sync',JSON.stringify(SY))}catch(x){}renderData();syncNow()});
+$('datacard').addEventListener('click',e=>{if(e.target.id==='syncBtn')syncNow();
+  if(e.target.id==='unlink'){SY=null;try{localStorage.removeItem('bacon.sync')}catch(x){}renderData();setSync('Saved on this device only')}});
 $('goalForm').addEventListener('submit',e=>{
   e.preventDefault();const d=num($('gDaily').value),n=Math.round(num($('gDays').value));
   if(!(d>0)){$('goalErr').textContent='A no-spend day needs to be worth more than $0.';return}
@@ -278,18 +339,9 @@ $('goalForm').addEventListener('submit',e=>{
 });
 
 load();try{if(localStorage.getItem('bacon.sound')==='0'){pig.sound.on=false;$('snd').textContent='Sound off';$('snd').setAttribute('aria-pressed','false')}}catch(x){}route();render();
-window.addEventListener('hashchange',()=>{if(location.hash==='#piggy')pig.resize()});
-(async()=>{try{
-  const [db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);
-  if(!db||!user)return;const id=await user.id();if(!id)return;
-  dbRef=db.doc('data/users/'+id+'/bacon');
-  const timer=setTimeout(()=>{$('sync').textContent='Saved in this browser (account not reachable yet)'},10000);
-  const snap=await dbRef.get();clearTimeout(timer);
-  const remote=snap.exists?snap.data():null;
-  if(remote&&(remote.updated||0)>(S.updated||0)){S=Object.assign(blank(),JSON.parse(JSON.stringify(remote)));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
-  else if(S.updated)push();
-  $('sync').textContent='Saved to your Claude account';
-}catch(e){}})();
+try{SY=JSON.parse(localStorage.getItem('bacon.sync'))}catch(e){}
+renderData();if(SY)syncNow();else setSync('Saved on this device only');
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SY)syncNow()});
 }
 </script>
 </body>
