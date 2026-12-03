@@ -118,7 +118,53 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 .datacard form{display:grid;grid-template-columns:2fr 1fr auto;gap:8px}
 .datacard input{border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-height:46px;font-size:16px;width:100%}
 .sync{font-size:12px;color:var(--soft);margin-top:40px;text-align:center}
-@media(prefers-reduced-motion:reduce){.pop{animation:none;opacity:0}.bar i{transition:none}}
+/* v0.3: pause, hours of work, returns, patterns */
+.urge{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;text-align:left;border:1.5px solid var(--ink);background:var(--card);border-radius:20px;padding:18px 22px;margin-top:28px;cursor:pointer}
+.urge:hover{background:var(--tint)}.urge:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.urge b{display:block;font:800 22px/1.2 Epilogue,sans-serif;letter-spacing:-.02em;color:var(--ink)}.urge small{color:var(--soft);font-size:14px}
+.urge i{font:800 28px/1 Epilogue,sans-serif;font-style:normal;color:var(--pink)}
+dialog.pause{border:0;border-radius:24px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink);background:var(--bg);box-shadow:0 20px 60px rgba(30,32,39,.25)}
+dialog.pause::backdrop{background:rgba(30,32,39,.45)}
+.pz{padding:28px 26px 24px;position:relative}
+.pz h2{font:800 30px/1.15 Epilogue,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
+.sub{color:var(--soft);margin:0;font-size:15px}
+.x2{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--soft);cursor:pointer;font-size:15px}
+.ring{width:168px;height:168px;margin:22px auto 6px;position:relative;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8}.ring .bg{stroke:var(--line)}.ring .fg{stroke:var(--pink);stroke-linecap:round;transition:stroke-dashoffset .3s linear}
+.bub{position:absolute;width:112px;height:112px;border-radius:50%;background:var(--tint);animation:breathe 10s ease-in-out infinite}
+@keyframes breathe{0%{transform:scale(.72)}40%{transform:scale(1)}100%{transform:scale(.72)}}
+.ring .t{position:relative;font:800 38px/1 Epilogue,sans-serif;letter-spacing:-.02em}
+.breath{text-align:center;color:var(--pinkd);font-weight:600;margin:0 0 18px;min-height:24px}
+.pzf{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.pzf.three{grid-template-columns:2fr 1fr 1.3fr}
+.pzf input,.rform input,.wagef input,.pz textarea{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 14px;min-height:46px;font-size:16px;width:100%}
+.pz textarea{min-height:150px;font:inherit;resize:vertical}
+.pzf label,.rform label{font-size:13px;color:var(--soft);display:grid;gap:4px}
+.hrs{font-size:13px;color:var(--pinkd);font-weight:500;margin:0}
+.pz .hrs{margin:8px 0 0;min-height:20px;font-size:15px}
+.pzh{font:700 16px/1.2 Epilogue,sans-serif;margin:20px 0 0}
+.chip.tried{border-color:var(--pink);background:var(--tint);color:var(--pinkd)}
+.linkish{border:0;background:none;color:var(--soft);text-decoration:underline;cursor:pointer;font-size:13px;padding:8px 0;min-height:36px}
+.pzacts{display:grid;gap:8px;margin-top:22px}
+.pzacts .note{font-size:13px;color:var(--soft);text-align:center;margin:2px 0 0}
+.wagef{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.wagef input{width:220px;flex:0 1 220px}
+button.jar{background:var(--card);cursor:pointer;min-height:36px;font:inherit;font-size:14px}button.jar:hover{border-color:var(--ink)}
+.returns{margin-top:44px;border-top:1px solid var(--line);padding-top:26px}
+.returns h2,.patterns h2{font:800 24px/1.2 Epilogue,sans-serif;letter-spacing:-.02em;margin:2px 0 4px}
+.rform{display:grid;grid-template-columns:2fr 1fr 1.2fr auto;gap:8px;margin-top:16px;align-items:end}
+.ret{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:10px;flex-wrap:wrap}
+.ret.soon{border-color:var(--pink);background:var(--tint)}
+.ret .nm{font-weight:600}.ret .when{font-size:13px;color:var(--soft)}.ret.soon .when{color:var(--pinkd);font-weight:600}
+.ret .acts{margin:0;gap:6px}.ret .btn{padding:8px 14px;min-height:40px;font-size:14px}
+.patterns{margin:0 0 40px;border:1px solid var(--line);border-radius:20px;padding:22px 24px}
+.patterns .lbl{font-size:13px;color:var(--soft);margin:0}
+.patterns ul{list-style:none;margin:14px 0 0;padding:0}.patterns li{padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;height:92px;margin-top:18px}
+.wk div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-size:12px;color:var(--soft)}
+.wk i{display:block;width:100%;max-width:30px;border-radius:6px 6px 2px 2px;background:var(--line);min-height:4px}.wk i.on{background:var(--pink)}
+@media(prefers-reduced-motion:reduce){.pop{animation:none;opacity:0}.bar i{transition:none}.bub{animation:none;transform:scale(.86)}.ring .fg{transition:none}}
+@media(max-width:700px){.rform{grid-template-columns:1fr 1fr}.rform #rName,.rform button{grid-column:1/-1}.pz{padding:24px 18px 20px}.pz h2{font-size:26px}.pzf.three{grid-template-columns:1fr 1fr}.pzf.three .full{grid-column:1/-1}.urge b{font-size:19px}}
 @media(max-width:700px){.glance{grid-template-columns:1fr 1fr}.why p{font-size:17px}.datacard form{grid-template-columns:1fr}.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{font-size:32px;padding:10px}.tile small{display:none}.cb{padding:10px}.cb .row{flex-wrap:wrap}.add{grid-template-columns:1fr 1fr}.add .lnk{grid-column:1/-1}.add button{grid-column:1/-1}.pig{grid-template-columns:1fr;gap:12px}.field{grid-template-columns:1fr 1fr}.movecard h3{font-size:22px}.field button{grid-column:1/-1}}
 </style>
 </head>
@@ -139,8 +185,10 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
       <p class="lede">Every day you don't spend, your pig gets fatter. Every want goes on the board instead of in your cart. Hit your goal, and the treats you've been eyeing are yours, guilt-free.</p>
       <div class="acts"><a class="btn pink" href="#piggy">Feed the pig</a><a class="btn" href="#wishlist">See my wishlist</a></div>
     </div>
+    <button class="urge" type="button" data-urge><span><b>I want to buy something</b><small>Tap before you check out. 90 seconds, no lecture.</small></span><i aria-hidden="true">→</i></button>
     <div id="nudge"></div>
     <div class="glance" id="glance"></div>
+    <div class="patterns" id="patterns"></div>
     <div class="why">
       <p>I built Bacon because budgeting apps never stuck for me. My brain wants the reward now, and savings always felt invisible. So here, not spending is the game: every no-spend day fattens the pig, every want waits on the board, and treats are earned, not stolen from future me.</p>
       <p>Knowing your own money is also how you keep it yours. That matters for anyone whose brain works differently, and for every woman who's been told money isn't her thing.</p>
@@ -153,6 +201,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
     <p class="big" id="total">$0</p>
     <p class="lede" id="totalNote">of stuff you want right now.</p>
     <div class="jars" id="jars"></div>
+    <div id="wageBox"></div>
+    <div class="acts" style="margin-top:18px"><button class="btn pink" type="button" data-urge>I want to buy something</button></div>
     <form class="add" id="addForm" novalidate>
       <input class="lnk" id="fLink" type="url" placeholder="Paste a link" autocomplete="off">
       <input id="fPrice" inputmode="decimal" placeholder="Price" autocomplete="off">
@@ -162,6 +212,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
     <p class="err" id="addErr" role="alert"></p>
     <div class="board" id="board"></div>
     <div class="got" id="got"></div>
+    <div class="returns" id="returns"></div>
   </section>
 
   <section id="piggy" hidden>
@@ -180,7 +231,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
     </div>
     <div class="movecard" id="movecard"></div>
     <div class="dots" id="dots" aria-label="Days in this goal"></div>
-    <p class="legend"><i class="lg y"></i>No spend <i class="lg p"></i>Spent a little <i class="lg r"></i>Rest day <i class="lg n"></i>Spent <i class="lg t"></i>Today</p>
+    <p class="legend"><i class="lg y"></i>No spend <i class="lg p"></i>Spent a little <i class="lg r"></i>Rest day <i class="lg n"></i>Got away <i class="lg t"></i>Today</p>
     <div class="bigcard" id="bigcard"></div>
     <div class="goal">
       <form class="field" id="goalForm">
@@ -199,12 +250,14 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 
   <p class="sync" id="sync">Saved in this browser</p>
 </div>
+<dialog class="pause" id="pause" aria-labelledby="pzH"><div class="pz" id="pz"></div></dialog>
 <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastUndo" type="button">Undo</button></div>
 
 <script>
 {
 const KEY='bacon.v1';
-const blank=()=>({items:[],daily:30,days:30,share:20,start:today(),log:{},treats:[],moves:[],kept:{total:0,count:0},remind:'20:30',big:{name:'Emergency fund',target:25000,reward:'',history:[]},updated:0});
+const INSTEAD=['Take a short walk','Text a friend','Make a coffee or tea','Drink a glass of water','Put on a song I love'];
+const blank=()=>({items:[],wage:0,instead:INSTEAD.slice(),urges:[],returns:[],daily:30,days:30,share:20,start:today(),log:{},treats:[],moves:[],kept:{total:0,count:0},remind:'20:30',big:{name:'Emergency fund',target:25000,reward:'',history:[]},updated:0});
 let S=blank(),undoFn=null,toastT=null,SY=null,pushT=null,syncing=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -215,12 +268,12 @@ function daysBetween(a,b){const p=s=>{const [y,m,d]=s.split('-').map(Number);ret
 function num(v){const n=parseFloat(String(v).replace(/[^0-9.]/g,''));return isFinite(n)?n:NaN}
 
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.items)S=Object.assign(blank(),s)}catch(e){}norm()}
-function norm(){fixBig();for(const d in S.log){const v=S.log[d];if(typeof v==='number')S.log[d]={k:v>0?'no':'spent',a:v}}if(!Array.isArray(S.moves))S.moves=[];if(!S.kept)S.kept={total:0,count:0};if(!(S.share>=0&&S.share<=100))S.share=20;if(!S.remind)S.remind='20:30';for(const h of S.big.history)if(!h.ts)h.ts=new Date(h.date+'T12:00').getTime()}
+function norm(){fixBig();for(const d in S.log){const v=S.log[d];if(typeof v==='number')S.log[d]={k:v>0?'no':'spent',a:v}}if(!Array.isArray(S.moves))S.moves=[];if(!S.kept)S.kept={total:0,count:0};if(!(S.share>=0&&S.share<=100))S.share=20;if(!S.remind)S.remind='20:30';if(!Array.isArray(S.urges))S.urges=[];if(!Array.isArray(S.returns))S.returns=[];if(!Array.isArray(S.instead)||!S.instead.length)S.instead=INSTEAD.slice();if(!(S.wage>=0))S.wage=0;for(const h of S.big.history)if(!h.ts)h.ts=new Date(h.date+'T12:00').getTime()}
 function fixBig(){S.big=Object.assign({name:'Emergency fund',target:25000,reward:'',history:[]},S.big||{});if(!Array.isArray(S.big.history))S.big.history=[];if(!(S.big.target>0))S.big.target=25000;if(!S.big.name)S.big.name='Emergency fund'}
 function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(SY){clearTimeout(pushT);pushT=setTimeout(pushRemote,1200)}}
 function hhmm(){return new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
 function setSync(t){$('sync').textContent=t;const d=$('syncState');if(d)d.textContent=t}
-function adopt(r){S=Object.assign(blank(),r);norm();if(!S.start)S.start=today();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+function adopt(r){const keep={};for(const k of ['urges','returns','instead','wage'])if(r[k]===undefined)keep[k]=S[k];S=Object.assign(blank(),r,keep);norm();if(!S.start)S.start=today();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
 async function pullRemote(){const r=await fetch(SY.url+'?token='+encodeURIComponent(SY.token));const j=await r.json();if(j.error)throw new Error(j.error);return j}
 async function pushRemote(){if(!SY)return;if(syncing){clearTimeout(pushT);pushT=setTimeout(pushRemote,800);return}syncing=true;setSync('Syncing…');
   try{const r=await fetch(SY.url,{method:'POST',body:JSON.stringify({token:SY.token,state:S})});const j=await r.json();
@@ -232,7 +285,8 @@ async function syncNow(){if(!SY)return;setSync('Syncing…');
 
 const r2=n=>Math.round(n*100)/100;
 const goal=()=>S.daily*S.days;
-const earned=()=>r2(Object.values(S.log).reduce((a,v)=>a+(v&&v.a>0?v.a:0),0));
+const refunds=()=>r2(S.returns.filter(x=>x.st==='back'&&x.g===S.start).reduce((a,x)=>a+x.price,0));
+const earned=()=>r2(Object.values(S.log).reduce((a,v)=>a+(v&&v.a>0?v.a:0),0)+refunds());
 const saveSide=()=>r2(earned()*(1-S.share/100));
 const movedGoal=()=>r2(S.moves.filter(m=>m.g===S.start).reduce((a,m)=>a+m.amount,0));
 const toMove=()=>Math.max(0,r2(saveSide()-movedGoal()));
@@ -245,9 +299,9 @@ const keeps=k=>k==='no'||k==='part'||k==='rest';
 function streak(){let n=0,d=today(),t=d;for(let i=0;i<4000;i++){const v=S.log[d];if(v){if(!keeps(v.k))break;n++}else if(daysBetween(d,t)>3||daysBetween(S.start,d)<0&&!Object.keys(S.log).some(x=>x<d))break;d=addDays(d,-1)}return n}
 function weekStart(iso){const [y,m,dd]=iso.split('-').map(Number);const dt=new Date(y,m-1,dd);return addDays(iso,-((dt.getDay()+6)%7))}
 function restLeft(iso){const ws=weekStart(iso);let used=0;for(let i=0;i<7;i++){const v=S.log[addDays(ws,i)];if(v&&v.k==='rest'&&addDays(ws,i)!==iso)used++}return Math.max(0,2-used)}
-const KIND={no:'No spend',part:'Spent a little',rest:'Rest day',spent:'Spent'};
+const KIND={no:'No spend',part:'Spent a little',rest:'Rest day',spent:'Got away from me'};
 
-function guess(url){try{const u=new URL(url);const host=u.hostname.replace(/^www\./,'');let seg=u.pathname.split('/').filter(Boolean).filter(s=>!/^(p|dp|product|products|item|items|shop|en|us|en-us|gp)$/i.test(s)&&!/^[A-Z0-9]{8,}$/.test(s)&&!/^\d+$/.test(s));let name=(seg.sort((a,b)=>b.length-a.length)[0]||'').replace(/\.(html?|php|aspx?)$/,'').replace(/[-_+]+/g,' ').replace(/\b\d{5,}\b/g,'').trim();name=name?name.charAt(0).toUpperCase()+name.slice(1):'';return{host,name}}catch(e){return{host:'',name:''}}}
+function guess(url){try{const u=new URL(url);const host=u.hostname.replace(/^www\./,'');let seg=u.pathname.split('/').filter(Boolean).filter(s=>!/^(p|dp|product|products|item|items|shop|en|us|en-us|gp)$/i.test(s)&&!/^[A-Z0-9]{8,}$/.test(s)&&!/^\d+$/.test(s));let name=(seg.sort((a,b)=>b.length-a.length)[0]||'').replace(/\.(html?|php|aspx?)$/,'').replace(/[-_]p?\d{3,}$/i,'').replace(/[-_+]+/g,' ').replace(/\b\d{5,}\b/g,'').trim();name=name?name.charAt(0).toUpperCase()+name.slice(1):'';return{host,name}}catch(e){return{host:'',name:''}}}
 const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
 
 
@@ -331,13 +385,15 @@ function popText(t){if(RM)return;const d=document.createElement('div');d.classNa
 function renderWish(){
   const live=S.items,tot=live.reduce((a,i)=>a+i.price,0);
   $('total').textContent=money(tot);
-  $('totalNote').textContent=live.length?`of stuff you want right now. That's ${Math.ceil(tot/S.daily)} no-spend days of saving.`:'of stuff you want right now.';
+  $('totalNote').textContent=live.length?`of stuff you want right now. That's ${Math.ceil(tot/S.daily)} no-spend days of saving${S.wage>0?`, or ${hours(tot)}`:''}.`:'of stuff you want right now.';
   const open=unlocked(),pot=treatJar();
-  $('jars').innerHTML=`<span class="jar">Treat jar <b>${money(pot)}</b></span>`+(S.kept.count?`<span class="jar">Money kept <b>${money(S.kept.total)}</b> from ${S.kept.count} skipped</span>`:'');
+  $('jars').innerHTML=`<span class="jar">Treat jar <b>${money(pot)}</b></span>`+(S.kept.count?`<span class="jar">Money kept <b>${money(S.kept.total)}</b> from ${S.kept.count} skipped</span>`:'')+`<button class="jar" id="wageBtn" type="button" aria-expanded="${wageOpen}">${S.wage>0?`Hours of work at <b>${money(S.wage)}/hr</b>`:'Show prices in hours of work'}</button>`;
+  $('wageBox').innerHTML=wageOpen?`<form class="wagef" id="wageForm" novalidate><input id="wageIn" inputmode="decimal" placeholder="Take-home pay per hour" aria-label="Take-home pay per hour" value="${S.wage||''}"><button class="btn main" type="submit">Save</button>${S.wage>0?'<button class="btn" id="wageOff" type="button">Turn off</button>':''}</form><p class="legend">Use what you take home after tax. It's only used to show prices as time.</p><p class="err" id="wageErr" role="alert"></p>`:'';
+  renderReturns();
   $('board').innerHTML=live.length?live.map(i=>{
     const h=hue(i.host||i.name);const safe=/^https:\/\//.test(i.link)?i.link:'';
     const act=open&&i.price<=pot?`<button class="btn pink treat" data-treat="${esc(i.id)}">Treat myself</button>`:`<span class="lock">${open?'More than your treat jar':pigFull()?'Move your savings to unlock':'Locked until the pig is full'}</span>`;
-    return `<article class="card"><div class="tile" style="--h:${h}"><span>${esc((i.name||i.host||'?').charAt(0).toUpperCase())}</span><small>${esc(i.host||'')}</small><button class="x" data-del="${esc(i.id)}" aria-label="Skip ${esc(i.name)}" title="Don't need it">✕</button></div><div class="cb"><div class="nm">${esc(i.name||i.host)}</div><div class="pr">${money(i.price)}</div><div class="row">${safe?`<a href="${esc(safe)}" target="_blank" rel="noopener">Open ↗</a>`:'<span></span>'}${act}</div></div></article>`}).join('')
+    return `<article class="card"><div class="tile" style="--h:${h}"><span>${esc((i.name||i.host||'?').charAt(0).toUpperCase())}</span><small>${esc(i.host||'')}</small><button class="x" data-del="${esc(i.id)}" aria-label="Skip ${esc(i.name)}" title="Don't need it">✕</button></div><div class="cb"><div class="nm">${esc(i.name||i.host)}</div><div class="pr">${money(i.price)}</div>${S.wage>0?`<p class="hrs">${hours(i.price)}</p>`:''}<div class="row">${safe?`<a href="${esc(safe)}" target="_blank" rel="noopener">Open ↗</a>`:'<span></span>'}${act}</div></div></article>`}).join('')
     :'<div class="empty" style="grid-column:1/-1">Paste a link to something you want. It goes here instead of in your cart.</div>';
   $('got').innerHTML=S.treats.length?`<h3>Got it, guilt-free</h3><ul>${S.treats.map(t=>`<li>${esc(t.name)}, ${money(t.price)}</li>`).join('')}</ul>`:'';
 }
@@ -345,6 +401,7 @@ function renderWish(){
 let logDay=null,partOpen=false;
 function dayChips(){const t=today(),out=[];for(let k=0;k<4;k++){const d=addDays(t,-k);if(daysBetween(S.start,d)<0)break;out.push(d)}return out}
 const dayName=d=>{const n=daysBetween(d,today());return n===0?'Today':n===1?'Yesterday':n+' days ago'};
+const gotAway=d=>{const n=daysBetween(d,today());return (n===0?'Today':n===1?'Yesterday':'That day')+' got away from me'};
 const stCls=v=>!v?'e':v.k==='no'?'y':v.k==='part'?'p':v.k==='rest'?'r':'n';
 function renderPig(){
   const e=earned(),g=goal(),p=Math.max(0,Math.min(1,e/g)),t=today(),day=Math.min(S.days,daysBetween(S.start,t)+1);
@@ -360,7 +417,7 @@ function renderPig(){
   const v=S.log[logDay],nice=dayName(logDay).toLowerCase(),rl=restLeft(logDay);
   const chips=days.length>1?`<div class="chips" role="group" aria-label="Pick a day to log">${days.map(d=>`<button class="chip" type="button" data-day="${d}" aria-pressed="${d===logDay}"><span class="st ${stCls(S.log[d])}"></span>${dayName(d)}</button>`).join('')}</div>`:'';
   const panel=v?`<div class="done"><span>${dayName(logDay)}: <b>${KIND[v.k]}</b>${v.a>0?`, ${money(v.a)} in the pig`:''}.</span><button class="btn" id="undoDay" type="button">Change</button></div>`
-    :`<div class="logp"><button class="btn pink" data-log="no" type="button">No spend · +${money(S.daily)}</button><button class="btn" data-log="part" type="button">Spent a little</button>${rl>0?`<button class="btn" data-log="rest" type="button">Rest day · ${rl} left</button>`:''}<button class="btn" data-log="spent" type="button">Spent</button></div>
+    :`<div class="logp"><button class="btn pink" data-log="no" type="button">No spend · +${money(S.daily)}</button><button class="btn" data-log="part" type="button">Spent a little</button>${rl>0?`<button class="btn" data-log="rest" type="button">Rest day · ${rl} left</button>`:''}<button class="btn" data-log="spent" type="button">${gotAway(logDay)}</button></div>
       ${partOpen?`<form class="partf" id="partForm" novalidate><input id="partAmt" inputmode="decimal" placeholder="Unplanned $" aria-label="How much unplanned spending"><button class="btn main" type="submit">Log it</button></form><p class="err" id="partErr" role="alert"></p>`:''}
       <p class="rule">Logging ${nice}. Rent, bills, groceries and anything planned don't count, only unplanned spending.</p>`;
   $('today').innerHTML=chips+panel;
@@ -382,8 +439,9 @@ function gcal(){const [h,m]=S.remind.split(':').map(Number),d=new Date();d.setHo
     ics:'data:text/calendar;charset=utf-8,'+encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Bacon//EN','BEGIN:VEVENT','UID:bacon-daily-'+Date.now()+'@bacon','DTSTAMP:'+f(new Date()),'DTSTART:'+f(d),'DTEND:'+f(e),'RRULE:FREQ=DAILY','SUMMARY:Log today in Bacon','DESCRIPTION:'+det,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:Log today in Bacon','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n'))}}
 function renderRemind(){const c=gcal();$('remind').innerHTML=`<h3>Daily reminder</h3><p>Pick a time and add a repeating reminder to your calendar. It links straight back here.</p><div class="row"><input id="rTime" type="time" value="${esc(S.remind)}" aria-label="Reminder time"><a class="btn main" href="${c.g}" target="_blank" rel="noopener">Add to Google Calendar</a><a class="btn" href="${c.ics}" download="bacon-reminder.ics">Apple or Outlook calendar</a></div>`}
 
-function renderNudge(){const t=today();let h='';
-  if(moveDue())h=`<div class="nudge"><span>Time to move ${money(toMove())} to savings.</span><a class="btn pink" href="#piggy">Move it</a></div>`;
+function renderNudge(){const t=today();let h='';const soon=S.returns.filter(r=>r.st==='open'&&daysBetween(t,r.by)>=0&&daysBetween(t,r.by)<=3).sort((a,b)=>a.by<b.by?-1:1)[0];
+  if(soon){const l=daysBetween(t,soon.by);h=`<div class="nudge"><span>${l===0?'Last day':`${l} day${l===1?'':'s'} left`} to return ${esc(soon.name)}.</span><a class="btn pink" href="#wishlist">See returns</a></div>`}
+  else if(moveDue())h=`<div class="nudge"><span>Time to move ${money(toMove())} to savings.</span><a class="btn pink" href="#piggy">Move it</a></div>`;
   else if(!S.log[t])h=`<div class="nudge"><span>${dayChips().filter(d=>!S.log[d]).length>1?"You've got days to log.":'Did you spend today?'}</span><a class="btn pink" href="#piggy">Log it</a></div>`;
   $('nudge').innerHTML=h}
 function renderHome(){renderNudge();const pot=earned(),tot=S.items.reduce((a,i)=>a+i.price,0),st=streak();
@@ -409,7 +467,105 @@ function renderBig(){const b=S.big,cur=bigNow(),p=b.target>0?Math.min(1,cur/b.ta
     <form id="bigForm" novalidate><label>Current savings balance<input id="bBal" inputmode="decimal" placeholder="${cur?money(cur):'$0'}"></label><button class="btn main" type="submit">Update</button></form>
     <p class="err" id="bErr" role="alert"></p>
     <p class="legend">${last?`Last updated ${last.date}.`:'Check your bank, then type your savings balance here.'}${movesSince()>0?` Includes ${money(movesSince())} you moved since then.`:''}</p>`}
-function render(){renderHome();renderWish();renderPig();renderBig()}
+
+// ---- v0.3: hours of work ----
+let wageOpen=false;
+function hours(p){if(!(S.wage>0)||!(p>0))return '';const h=p/S.wage;if(h<1){const m=Math.max(1,Math.round(h*60));return `${m} minute${m===1?'':'s'} of work`}
+  const r=Math.round(h*2)/2;let t=`${r} hour${r===1?'':'s'} of work`;if(h>=16)t+=` (about ${Math.round(h/8*2)/2} workdays)`;return t}
+function fmtDate(iso){const [y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{month:'short',day:'numeric'})}
+
+// ---- v0.3: returns ----
+function retCal(r){const t=today();let d=addDays(r.by,-2);if(daysBetween(t,d)<0)d=daysBetween(t,r.by)>=0?t:r.by;const f=x=>x.replace(/-/g,'');
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Return '+r.name)+'&details='+encodeURIComponent(`Last day to return it: ${fmtDate(r.by)}. When the refund lands, tick it off in Bacon so it goes into your pig: `+location.href.split('#')[0]+'#wishlist')+'&dates='+f(d)+'/'+f(addDays(d,1))}
+function renderReturns(){const t=today(),open=S.returns.filter(r=>r.st==='open'||r.st==='sent').sort((a,b)=>a.by<b.by?-1:1),back=S.returns.filter(r=>r.st==='back'),bt=r2(back.reduce((a,r)=>a+r.price,0));
+  $('returns').innerHTML=`<h2>Returns</h2><p class="sub">Regret something you bought? Track the return window so it doesn't slip by. When the refund lands, it goes into your pig.</p>
+  <form class="rform" id="retForm" novalidate><input id="rName" placeholder="What did you buy?" aria-label="What did you buy?" autocomplete="off"><input id="rPrice" inputmode="decimal" placeholder="Price" aria-label="Price" autocomplete="off"><label>Return by<input id="rBy" type="date" value="${addDays(t,30)}"></label><button class="btn main" type="submit">Track it</button></form><p class="err" id="retErr" role="alert"></p>
+  <div>${open.map(r=>{const left=daysBetween(t,r.by),soon=r.st==='open'&&left>=0&&left<=3;
+    const when=r.st==='sent'?'Sent back. Waiting on the refund.':left<0?`The return window closed on ${fmtDate(r.by)}`:left===0?'Today is the last day to return it':`Return by ${fmtDate(r.by)} · ${left} day${left===1?'':'s'} left`;
+    const acts=r.st==='sent'?`<button class="btn pink" type="button" data-ret="back" data-id="${esc(r.id)}">Refund's in</button>`
+      :`<button class="btn pink" type="button" data-ret="sent" data-id="${esc(r.id)}">Sent it back</button>${left>=0?`<a class="btn" href="${retCal(r)}" target="_blank" rel="noopener">Remind me</a>`:''}<button class="btn" type="button" data-ret="kept" data-id="${esc(r.id)}">Keeping it</button>`;
+    return `<div class="ret${soon?' soon':''}"><div><div class="nm">${esc(r.name)} · ${money(r.price)}</div><div class="when">${when}</div></div><div class="acts">${acts}</div></div>`}).join('')}</div>
+  ${back.length?`<p class="legend">${money(bt)} back from ${back.length} return${back.length===1?'':'s'}.</p>`:''}`}
+function addReturn(name,price,by){S.returns.unshift({id:Date.now().toString(36),name,price,by,st:'open',added:today()})}
+
+// ---- v0.3: patterns ----
+const WDS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const part=h=>h<5?'night':h<12?'morning':h<17?'afternoon':h<22?'evening':'night';
+function renderPatterns(){const u=S.urges,got=Object.keys(S.log).filter(d=>S.log[d].k==='spent'||S.log[d].k==='part'),n=u.length+got.length;
+  if(n<3){$('patterns').innerHTML=`<p class="lbl">Patterns</p><h2>When spending happens</h2><p class="sub">After a few pauses or logged days, this shows when the urge to spend tends to hit. No judgment, it's just useful to know.</p>`;return}
+  const wk=[0,0,0,0,0,0,0],combo={};
+  for(const x of u){const d=new Date(x.ts),k=d.getDay()+'|'+part(d.getHours());wk[d.getDay()]++;combo[k]=(combo[k]||0)+1}
+  for(const d of got){const [y,m,dd]=d.split('-').map(Number);wk[new Date(y,m-1,dd).getDay()]++}
+  const L=[],top=Object.entries(combo).sort((a,b)=>b[1]-a[1])[0];
+  if(top&&top[1]>=2){const [d,pp]=top[0].split('|');L.push(pp==='night'?`Urges tend to hit late at night on ${WDS[d]}s.`:`Urges tend to hit on ${WDS[d]} ${pp}s.`)}
+  const mx=Math.max(...wk),di=wk.indexOf(mx);if(mx>=2)L.push(`${WDS[di]}s are the trickiest: ${mx} of your ${n} urges and spend days. Maybe plan "${S.instead[0]}" for then.`);
+  if(u.length){const ok=u.filter(x=>x.out!=='bought'),sv=r2(ok.reduce((a,x)=>a+(x.price||0),0));L.push(`${ok.length} of ${u.length} pause${u.length===1?'':'s'} ended without buying${sv>0?`, so ${money(sv)} stayed yours`:''}.`)}
+  const bt=r2(S.returns.filter(r=>r.st==='back').reduce((a,r)=>a+r.price,0));if(bt>0)L.push(`${money(bt)} came back from returns.`);
+  const order=[1,2,3,4,5,6,0];
+  $('patterns').innerHTML=`<p class="lbl">Patterns</p><h2>When spending happens</h2><div class="wk" role="img" aria-label="Urges and spend days by weekday">${order.map(i=>`<div><i class="${wk[i]===mx&&mx>0?'on':''}" style="height:${mx?Math.max(4,wk[i]/mx*62):4}px"></i>${WDS[i].slice(0,3)}</div>`).join('')}</div><ul>${L.map(l=>`<li>${esc(l)}</li>`).join('')}</ul><p class="legend">Counts your pauses and the days that got away from you.</p>`}
+
+// ---- v0.3: the pause ----
+const PAUSE=90;let P=null,pzT=null;
+function openPause(){P={stage:'pause',name:'',price:'',end:Date.now()+PAUSE*1000,tried:[],done:false};renderPause();const d=$('pause');if(d.showModal)d.showModal();else d.setAttribute('open','');tick();clearInterval(pzT);pzT=setInterval(tick,250);setTimeout(()=>{const f=$('pzName');if(f)f.focus()},50)}
+function closePause(){clearInterval(pzT);const d=$('pause');if(d.open){if(d.close)d.close();else d.removeAttribute('open')}P=null}
+function tick(){if(!P||P.stage!=='pause')return;const left=Math.max(0,Math.ceil((P.end-Date.now())/1000)),el=$('pzT');if(!el)return;
+  el.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('pzArc').style.strokeDashoffset=(490*(1-left/PAUSE)).toFixed(1);
+  const ph=((PAUSE-left)%10);$('pzB').textContent=left===0?'Time’s up. How do you feel about it now?':ph<4?'Breathe in…':'…and out.';
+  if(left===0&&!P.done){P.done=true;$('pzBuy').hidden=false;$('pzNote').hidden=true}}
+function pzItem(){const raw=P.name.trim(),isUrl=/^https?:\/\//i.test(raw),g=isUrl?guess(raw):{host:'',name:''};return{link:isUrl?raw:'',host:g.host,name:isUrl?(g.name||g.host):raw,price:num(P.price)}}
+function pzHrs(){const e=$('pzHrs');if(!e)return;const pr=num(P.price);e.innerHTML=pr>0?(S.wage>0?`That's ${hours(pr)}.`:`That's ${Math.ceil(pr/S.daily)} no-spend day${Math.ceil(pr/S.daily)===1?'':'s'}. <button class="linkish" type="button" id="pzWage">Show it in hours of work</button>`):''}
+function renderPause(){const z=$('pz');
+  if(P.stage==='edit'){z.innerHTML=`<button class="x2" type="button" data-pz="close" aria-label="Close">✕</button><p class="kicker">Your list</p><h2 id="pzH">What helps instead?</h2><p class="sub">One idea per line. Things that take a few minutes and make you feel a bit better.</p><textarea id="pzList" aria-label="Instead ideas, one per line" style="margin-top:16px">${esc(S.instead.join('\n'))}</textarea><div class="pzacts"><button class="btn main" type="button" data-pz="saveList">Save my list</button><button class="btn" type="button" data-pz="back">Back</button></div>`;return}
+  if(P.stage==='bought'){const it=pzItem();z.innerHTML=`<button class="x2" type="button" data-pz="close" aria-label="Close">✕</button><p class="kicker">Your call</p><h2 id="pzH">That's okay.</h2><p class="sub">You paused and decided, and that counts. Want a safety net in case you change your mind?</p>
+    <div class="pzf three" style="margin-top:18px"><input class="full" id="pzRName" placeholder="What are you buying?" aria-label="What are you buying?" value="${esc(it.name)}"><input id="pzRPrice" inputmode="decimal" placeholder="Price" aria-label="Price" value="${it.price>0?it.price:''}"><label>Return by<input id="pzRBy" type="date" value="${addDays(today(),30)}"></label></div><p class="err" id="pzErr" role="alert"></p>
+    <div class="pzacts"><button class="btn pink" type="button" data-pz="track">Track the return window</button><button class="btn" type="button" data-pz="close">No thanks</button></div>`;return}
+  z.innerHTML=`<button class="x2" type="button" data-pz="close" aria-label="Close">✕</button><p class="kicker">Pause</p><h2 id="pzH">Give it 90 seconds.</h2><p class="sub">No lecture. The cart will still be there.</p>
+  <div class="ring" aria-hidden="true"><svg viewBox="0 0 168 168"><circle class="bg" cx="84" cy="84" r="78"/><circle class="fg" id="pzArc" cx="84" cy="84" r="78" stroke-dasharray="490" stroke-dashoffset="0"/></svg><div class="bub"></div><div class="t" id="pzT">1:30</div></div>
+  <p class="breath" id="pzB" aria-live="polite">Breathe in…</p>
+  <div class="pzf"><input id="pzName" placeholder="What's tempting you? Name or link" aria-label="What's tempting you? Name or link" autocomplete="off" value="${esc(P.name)}"><input id="pzPrice" inputmode="decimal" placeholder="Price" aria-label="Price" autocomplete="off" value="${esc(P.price)}"></div>
+  <p class="hrs" id="pzHrs"></p>
+  <h3 class="pzh">Try one of these instead</h3>
+  <div class="chips" style="margin-top:10px">${S.instead.map((x,i)=>`<button class="chip${P.tried.includes(i)?' tried':''}" type="button" data-try="${i}" aria-pressed="${P.tried.includes(i)}">${P.tried.includes(i)?'✓ ':''}${esc(x)}</button>`).join('')}</div>
+  <button class="linkish" type="button" data-pz="edit">Edit my list</button>
+  <div class="pzacts"><button class="btn pink" type="button" data-pz="wish">Put it on my wishlist</button><button class="btn" type="button" data-pz="skip">I don't need it</button><button class="btn" type="button" data-pz="buy" id="pzBuy" ${P.done?'':'hidden'}>I'm still buying it</button><p class="note" id="pzNote" ${P.done?'hidden':''}>When the timer ends, you can still buy it. Your call.</p></div><p class="err" id="pzErr" role="alert"></p>`;
+  pzHrs();tick()}
+function urge(out,it){S.urges.push({ts:Date.now(),name:it.name||'',price:it.price>0?it.price:0,out})}
+$('pause').addEventListener('input',e=>{if(!P)return;if(e.target.id==='pzName')P.name=e.target.value;if(e.target.id==='pzPrice'){P.price=e.target.value;pzHrs()}const x=$('pzErr');if(x)x.textContent=''});
+$('pause').addEventListener('close',()=>{if($('pause').open)return;clearInterval(pzT);P=null});
+$('pause').addEventListener('click',e=>{if(!P)return;
+  if(e.target===$('pause')){closePause();return}
+  const tr=e.target.closest('[data-try]');if(tr){const i=+tr.dataset.try;P.tried=P.tried.includes(i)?P.tried.filter(x=>x!==i):P.tried.concat(i);tr.classList.toggle('tried');tr.setAttribute('aria-pressed',P.tried.includes(i));tr.textContent=(P.tried.includes(i)?'✓ ':'')+S.instead[i];return}
+  if(e.target.id==='pzWage'){closePause();wageOpen=true;location.hash='#wishlist';render();setTimeout(()=>{const w=$('wageIn');if(w)w.focus()},60);return}
+  const b=e.target.closest('[data-pz]');if(!b)return;const a=b.dataset.pz;
+  if(a==='close'){closePause();return}
+  if(a==='edit'){P.stage='edit';renderPause();return}
+  if(a==='back'){P.stage='pause';renderPause();return}
+  if(a==='saveList'){const l=$('pzList').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,12);S.instead=l.length?l:INSTEAD.slice();P.tried=[];save();P.stage='pause';renderPause();return}
+  const it=pzItem();
+  if(a==='wish'){if(!it.name&&!it.link){$('pzErr').textContent='Name it or paste the link so it can go on your board.';return}if(!(it.price>0)){$('pzErr').textContent='Add the price so it counts toward your total.';return}
+    S.items.unshift({id:Date.now().toString(36),link:it.link,host:it.host,name:it.name,price:it.price,added:today()});urge('wish',it);save();closePause();render();toast(`On the board instead of in your cart.${S.wage>0?' '+hours(it.price)[0].toUpperCase()+hours(it.price).slice(1)+'.':''}`);return}
+  if(a==='skip'){urge('skip',it);if(it.price>0){S.kept.total=r2(S.kept.total+it.price);S.kept.count++}save();closePause();render();toast(it.price>0?`You walked away. ${money(it.price)} kept.`:'You walked away. Nice.');return}
+  if(a==='buy'){urge('bought',it);save();render();P.stage='bought';renderPause();return}
+  if(a==='track'){const n=$('pzRName').value.trim(),pr=num($('pzRPrice').value),by=$('pzRBy').value;if(!n){$('pzErr').textContent='What are you buying?';return}if(!(pr>0)){$('pzErr').textContent='Add the price so the refund can go into your pig.';return}if(!by){$('pzErr').textContent='Pick the last day you can return it.';return}
+    addReturn(n,pr,by);save();closePause();render();toast(`Tracking it. Return by ${fmtDate(by)}.`)}
+});
+document.addEventListener('click',e=>{if(e.target.closest('[data-urge]'))openPause()});
+$('wishlist').addEventListener('click',e=>{
+  if(e.target.closest('#wageBtn')){wageOpen=!wageOpen;renderWish();if(wageOpen)$('wageIn').focus();return}
+  if(e.target.id==='wageOff'){S.wage=0;wageOpen=false;save();render();return}
+  const rb=e.target.closest('[data-ret]');if(!rb)return;const r=S.returns.find(x=>x.id===rb.dataset.id);if(!r)return;const prev=Object.assign({},r);
+  if(rb.dataset.ret==='sent'){r.st='sent';r.sent=today();save();render();toast('Sent back. Tap "Refund’s in" when the money lands.',()=>Object.assign(r,prev))}
+  if(rb.dataset.ret==='kept'){r.st='kept';save();render();toast(`Keeping ${r.name}. That's fine too.`,()=>Object.assign(r,prev))}
+  if(rb.dataset.ret==='back'){const was=pigFull();r.st='back';r.back=today();r.g=S.start;save();render();toast(`${money(r.price)} refund is in the pig.`,()=>{Object.assign(r,prev);delete r.back;delete r.g});if(!was&&pigFull())pig.celebrate()}
+});
+$('wishlist').addEventListener('submit',e=>{
+  if(e.target.id==='wageForm'){e.preventDefault();const v=num($('wageIn').value);if(!(v>0)){$('wageErr').textContent='Type your take-home pay per hour, like 28.';return}S.wage=r2(v);wageOpen=false;save();render();toast('Prices now show in hours of work too.')}
+  if(e.target.id==='retForm'){e.preventDefault();const n=$('rName').value.trim(),pr=num($('rPrice').value),by=$('rBy').value;
+    if(!n){$('retErr').textContent='What did you buy?';return}if(!(pr>0)){$('retErr').textContent='Add the price so the refund can go into your pig.';return}if(!by){$('retErr').textContent='Pick the last day you can return it.';return}
+    addReturn(n,pr,by);save();render();toast(`Tracking ${n}. Return by ${fmtDate(by)}.`)}
+});
+
+function render(){renderPatterns();renderHome();renderWish();renderPig();renderBig()}
 
 function route(){const v=['home','wishlist','piggy'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
   for(const [k,t] of [['home','th'],['wishlist','tw'],['piggy','tp']]){$(k).hidden=k!==v;if(k===v)$(t).setAttribute('aria-current','page');else $(t).removeAttribute('aria-current')}
@@ -441,7 +597,7 @@ function logIt(kind,spentAmt){const d=logDay,wasFull=pigFull(),a=kind==='no'?S.d
   if(a>0){pig.drop(Math.min(10,Math.max(2,Math.round(a/5))));popText('+'+money(a))}
   save();logDay=dayChips().find(x=>!S.log[x])||logDay;render();
   if(!wasFull&&pigFull())pig.celebrate();
-  if(k==='spent')toast('No shame. The pig keeps what it has; the streak just restarts.');
+  if(k==='spent')toast("That's okay. The pig keeps everything it has, and the streak starts again tomorrow.");
   if(k==='rest')toast('Rest day logged. Your streak is safe.')}
 $('piggy').addEventListener('click',e=>{
   const ch=e.target.closest('[data-day]');if(ch){logDay=ch.dataset.day;partOpen=false;renderPig();return}

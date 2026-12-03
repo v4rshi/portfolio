@@ -12,6 +12,8 @@ const HEADERS = {
   Treats: ['date', 'id', 'name', 'price', 'link', 'shop'],
   Balance: ['date', 'balance', 'ts'],
   Moves: ['date', 'amount', 'goal_start', 'ts'],
+  Urges: ['date', 'time', 'name', 'price', 'outcome', 'ts'],
+  Returns: ['id', 'name', 'price', 'return_by', 'status', 'added', 'sent', 'refunded', 'goal_start'],
 };
 
 function doGet(e) {
@@ -93,6 +95,13 @@ function readState_() {
     share: s.share === '' || s.share == null ? 20 : Number(s.share), remind: String(s.remind || '20:30').replace(/^'/, ''),
     kept: { total: Number(s.kept_total) || 0, count: Number(s.kept_count) || 0 },
     updated: Number(s.updated) || 0, items, log, treats, moves,
+    wage: Number(s.wage) || 0,
+    instead: s.instead ? String(s.instead).split(' | ').filter(String) : undefined,
+    urges: rows_('Urges').map(r => ({ ts: Number(r[5]) || 0, name: String(r[2]), price: Number(r[3]) || 0, out: String(r[4]) })),
+    returns: rows_('Returns').map(r => ({
+      id: String(r[0]), name: String(r[1]), price: Number(r[2]) || 0, by: day_(r[3]), st: String(r[4] || 'open'),
+      added: r[5] ? day_(r[5]) : '', sent: r[6] ? day_(r[6]) : '', back: r[7] ? day_(r[7]) : '', g: r[8] ? day_(r[8]) : '',
+    })),
     big: { name: String(s.big_name || ''), target: Number(s.big_target) || 0, reward: String(s.big_reward || ''), history: rows_('Balance').map(r => ({ date: day_(r[0]), amount: Number(r[1]), ts: Number(r[2]) || 0 })) },
   };
 }
@@ -100,7 +109,12 @@ function readState_() {
 function writeState_(st) {
   const b = st.big || {};
   write_('Settings', [['daily', st.daily], ['days', st.days], ['start', st.start], ['updated', st.updated], ['big_name', text_(b.name)], ['big_target', b.target || 0], ['big_reward', text_(b.reward)],
-    ['share', st.share], ['remind', "'" + (st.remind || '20:30')], ['kept_total', (st.kept || {}).total || 0], ['kept_count', (st.kept || {}).count || 0]]);
+    ['share', st.share], ['remind', "'" + (st.remind || '20:30')], ['kept_total', (st.kept || {}).total || 0], ['kept_count', (st.kept || {}).count || 0],
+    ['wage', st.wage || 0], ['instead', text_((st.instead || []).join(' | '))]]);
+  const tz = Session.getScriptTimeZone();
+  write_('Urges', (st.urges || []).map(u => { const d = new Date(u.ts);
+    return [Utilities.formatDate(d, tz, 'yyyy-MM-dd'), "'" + Utilities.formatDate(d, tz, 'HH:mm'), text_(u.name), u.price || 0, u.out || '', u.ts]; }));
+  write_('Returns', (st.returns || []).map(r => [text_(r.id), text_(r.name), r.price, r.by || '', r.st || 'open', r.added || '', r.sent || '', r.back || '', r.g || '']));
   write_('Balance', (b.history || []).map(h => [h.date, h.amount, h.ts || '']));
   write_('Moves', (st.moves || []).map(m => [m.date, m.amount, m.g || '', m.ts || '']));
   write_('Wishlist', (st.items || []).map(i => [text_(i.id), text_(i.name), i.price, text_(i.link), text_(i.host), i.added || '']));
