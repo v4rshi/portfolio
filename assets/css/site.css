@@ -35,12 +35,12 @@ img { max-width: 100%; height: auto; }
   border-bottom: 1px solid var(--line);
 }
 .home-btn {
-  display: inline-flex; align-items: center; gap: 7px;
-  font-family: 'Epilogue', sans-serif; font-weight: 700; font-size: 14px;
-  padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--ink); color: var(--ink);
-  transition: all .15s ease;
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  padding: 6px 12px 6px 10px; border-radius: 999px; border: 1px solid var(--line);
+  color: var(--ink-soft); transition: all .15s ease;
 }
-.home-btn:hover { background: var(--ink); color: #fff; text-decoration: none; }
+.home-btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; text-decoration: none; }
 .accent { color: var(--accent); }
 .nav { display: flex; gap: 6px; flex-wrap: wrap; }
 .nav a {
