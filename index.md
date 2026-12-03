@@ -53,11 +53,11 @@ layout: default
   </a>
 
   <div class="project">
-    <a class="cover" href="https://www.instagram.com/no.filter.kaapi.klub" target="_blank" rel="noopener" aria-label="No Filter Kaapi Klub on Instagram"></a>
+    <a class="cover" href="kaapi_klub.html" aria-label="Read about No Filter Kaapi Klub"></a>
     <div class="thumb"><img src="images/kaapi_klub_logo.jpg" alt="No Filter Kaapi Klub logo" onerror="this.remove()"></div>
     <div class="body">
       <h3>No Filter Kaapi Klub</h3>
-      <p>My South Indian filter coffee (kaapi) club. Follow along on Instagram.</p>
+      <p>A home café I started in 2025, celebrating South Indian filter coffee (kaapi) and culture.</p>
       <div class="press">
         <span>As featured in</span>
         <a href="https://www.foodandwine.com/south-indian-filter-coffee-12022180" target="_blank" rel="noopener">Food &amp; Wine ↗</a>
