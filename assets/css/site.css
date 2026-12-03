@@ -171,6 +171,28 @@ div.project { position: relative; }
 }
 .cta { text-align: center; margin: 28px 0; }
 
+/* Feature card (e.g. the Mood Ring iPod) */
+.article .feature {
+  position: relative;
+  display: grid; grid-template-columns: 1fr 190px; gap: 28px; align-items: center;
+  margin: 8px 0 40px; padding: 28px 28px 28px 32px;
+  border: 1px solid var(--line); border-radius: var(--radius); background: #fff;
+  color: var(--ink); transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.article .feature:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(30,32,39,.10); border-color: #D4CDBE; text-decoration: none; }
+.feature p.feature-kicker { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+.article .feature h2 { margin: 0 0 10px; font-size: 26px; line-height: 1.15; }
+.feature p { color: var(--ink-soft); font-size: 15px; line-height: 1.6; margin: 0 0 14px; }
+.feature .tags { margin-bottom: 18px; }
+.feature .cover { position: absolute; inset: 0; z-index: 1; border-radius: var(--radius); }
+.feature .btn { position: relative; z-index: 2; }
+.article .feature img { width: 190px; margin: 0; border: 0; border-radius: 0; transform: rotate(4deg); }
+@media (max-width: 680px) {
+  .article .feature {
+  position: relative; grid-template-columns: 1fr; padding: 24px; }
+  .article .feature img { width: 150px; margin: 0 auto; order: -1; }
+}
+
 /* Chart lightbox */
 .lightbox {
   position: fixed; inset: 0; z-index: 50; display: none;

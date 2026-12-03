@@ -4,14 +4,23 @@
   <p class="meta">Varshi Srinivas · 9 min read</p>
 </header>
 
+<div class="feature">
+  <a class="cover" href="mood_ring.html" aria-label="Try the Mood Ring iPod"></a>
+  <div class="feature-text">
+    <p class="feature-kicker">Built from scratch · Try it</p>
+    <h2>I built a working iPod for my recommender</h2>
+    <p>V's Musical Mood Ring turns this project's recommendations into an iPod you can actually use. Spin the click wheel to pick a mood, press the centre button to see its songs, and play previews. I designed and coded the whole thing myself in plain HTML, CSS and JavaScript.</p>
+    <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">UX design</span></div>
+    <a class="btn primary" href="mood_ring.html">Try the iPod →</a>
+  </div>
+  <img src="images/spotify_project/mood_ring_ipod.jpg" alt="The Mood Ring iPod showing a list of moods">
+</div>
+
 #### Click below to see the Jupyter Notebooks for this project!
 - [Lyrics Extraction + Cleaning](https://github.com/v4rshi/portfolio/blob/master/notebooks/lyrics_extraction.ipynb)
 - [Sentiment Analysis](https://github.com/v4rshi/portfolio/blob/master/notebooks/sentiment_analysis.ipynb)
 - [Recommendation System](https://github.com/v4rshi/portfolio/blob/master/notebooks/recommender.ipynb)
 
-**Prototype Available**: Check out the mood-based recommendation system prototype by clicking below!
-
-<p class="cta"><a class="btn primary" href="mood_ring.html">Try V's Musical Mood Ring →</a></p>
 
 ---
 ## Project Overview
@@ -283,26 +292,23 @@ def calculate_weighted_popularity(release_date):
 
 This calculation helps balance between recommending popular songs and suggesting newer tracks that fit the user’s mood and filtering based on sentiment. 
 
-#### Interactive HTML Page
+### Interactive front end: the Mood Ring iPod
 
-- **Design**: 
-  - Created an intuitive HTML page where users can select an emotion from a list.
-  - Users are presented with a carousel of song recommendations featuring album art, a preview of the song, and links to listen on Spotify.
-- **Functionality**: 
-  - The page dynamically generates recommendations based on user sentiment input, enhancing the user experience with personalized music choices.
- 
-<div style="text-align: center;">
-    <img src="images/spotify_project/carousel.png?raw=true" width="300" class="zoom" alt="Zoomable Image"/>
-    <p>Example: The recommender presents one of five potential songs shown after selecting 'sadness', featuring 'Marea (we've lost dancing)' with album art and Spotify link.</p>
-</div>
+I wanted people to be able to *use* the recommender, not just read about it, so I designed and built a front end for it from scratch. The current version is a working iPod.
 
-### UX Considerations for Carousel Design
-- Focused on intuitive navigation and accessibility.
-- Ensured a visually appealing, engaging layout for users.
-- Provided clear feedback when users select an emotion or interact with the carousel.
-- Included album art, a direct link to the song on Spotify, and when available provided users an audio clip preview of the song. 
+- **Click wheel:** drag around the wheel to scroll, just like a real iPod. Under the hood it tracks the angle of your finger or cursor around the wheel's centre and moves one item for every 24° of rotation.
+- **Every input works:** the wheel's Menu, ⏮, ⏭ and ⏯ buttons, the centre button, trackpad scrolling, arrow keys and Enter, and tapping a mood directly on the screen.
+- **Two screens:** a scrollable mood list, and a "now playing" view with album art, song, artist, track count, a preview progress bar and a link to Spotify.
+- **Handles missing data:** Spotify no longer provides previews for many songs, so when one isn't available the screen says so and points to Spotify instead of failing silently.
+- **No frameworks:** plain HTML, CSS and JavaScript reading the recommender's output (`recommendations.json`), hosted on GitHub Pages and working on phone and desktop.
 
-<img src="images/mood_ring_final.gif?raw=true" width="1000" class="zoom" alt="Zoomable Image"/>
+<p class="cta"><a class="btn primary" href="mood_ring.html">Try the Mood Ring iPod →</a></p>
+
+#### Version 1: the carousel
+
+My first version was a dropdown with a carousel of song cards. It worked, but it felt busy and generic, which is what pushed me to redesign it as an iPod.
+
+<img src="images/mood_ring_final.gif?raw=true" width="1000" class="zoom" alt="The first version of the Mood Ring: a dropdown and carousel of song cards"/>
 
  ---
 
