@@ -145,7 +145,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
     <div class="pig">
       <div class="stage"><canvas id="pigCanvas" aria-label="Glass piggy bank filling with gold coins"></canvas><div id="pops" aria-hidden="true"></div></div>
       <div>
-        <div><span class="streak" id="streak">0-day streak</span><button class="snd" id="snd" type="button" aria-pressed="true">Sound on</button></div>
+        <div><span class="streak" id="streak">0-day streak</span><button class="snd" id="snd" type="button" aria-pressed="false">Sound off</button></div>
         <p class="big" id="saved">$0</p>
         <p class="lede" id="savedNote">in the pig</p>
         <div class="bar"><i id="barI"></i></div>
@@ -210,7 +210,7 @@ const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
 
 
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-class Sound{constructor(){this.on=true;this.ctx=null}
+class Sound{constructor(){this.on=false;this.ctx=null}
   init(){if(!this.ctx){const A=window.AudioContext||window.webkitAudioContext;if(A)this.ctx=new A()}if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume()}
   clink(){if(!this.on)return;try{this.init();if(!this.ctx)return;const c=this.ctx,n=c.currentTime,a=c.createOscillator(),b=c.createOscillator(),g=c.createGain(),j=.94+Math.random()*.14;a.type='sine';b.type='triangle';a.frequency.setValueAtTime(1950*j,n);a.frequency.exponentialRampToValueAtTime(2650*j,n+.04);b.frequency.setValueAtTime(3120*j,n);g.gain.setValueAtTime(.001,n);g.gain.linearRampToValueAtTime(.09,n+.008);g.gain.exponentialRampToValueAtTime(.0001,n+.24);a.connect(g);b.connect(g);g.connect(c.destination);a.start(n);b.start(n);a.stop(n+.25);b.stop(n+.25)}catch(e){}}
   fanfare(){if(!this.on)return;try{this.init();if(!this.ctx)return;[523.25,659.25,783.99,1046.5].forEach((f,i)=>{const c=this.ctx,n=c.currentTime+i*.09,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(f,n);g.gain.setValueAtTime(.001,n);g.gain.linearRampToValueAtTime(.14,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+.45);o.connect(g);g.connect(c.destination);o.start(n);o.stop(n+.46)})}catch(e){}}}
@@ -240,19 +240,14 @@ class Pig{
       if(f.y>=top){if(this.coins.length<this.target()){this.coins.push(this.coin());this.order()}this.bounce(.85);this.sound.clink();this.spark(f.x,top,4);this.falling.splice(i,1)}}
     for(let i=this.parts.length-1;i>=0;i--){const p=this.parts[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=180*dt;p.life-=p.dec*dt;if(p.life<=0)this.parts.splice(i,1)}}
   gold(c,x,y,r,sq,rot,tone,spin){c.save();c.translate(x,y);c.rotate(rot||0);
-    if(spin!==undefined){c.scale(Math.max(.18,Math.abs(Math.cos(spin))),1);sq=1}
-    const t=tone||1,th=r*.16*(1-sq*.6)+2;
-    c.fillStyle=`rgb(${150*t|0},${102*t|0},${10*t|0})`;c.beginPath();c.ellipse(0,th,r,r*sq,0,0,7);c.fill();
-    c.fillRect(-r,0,r*2,th);
-    const g=c.createRadialGradient(-r*.35,-r*sq*.45,r*.1,0,0,r*1.05);
-    g.addColorStop(0,`rgb(255,${Math.min(255,246*t)|0},${Math.min(255,190*t)|0})`);g.addColorStop(.45,`rgb(${Math.min(255,247*t)|0},${Math.min(255,201*t)|0},${70*t|0})`);g.addColorStop(1,`rgb(${196*t|0},${142*t|0},${18*t|0})`);
-    c.fillStyle=g;c.beginPath();c.ellipse(0,0,r,r*sq,0,0,7);c.fill();
-    c.lineWidth=1.2;c.strokeStyle='rgba(150,100,10,.55)';c.stroke();
-    c.strokeStyle='rgba(255,248,210,.55)';c.lineWidth=1.4;c.beginPath();c.ellipse(0,0,r*.78,r*.78*sq,0,0,7);c.stroke();
-    c.strokeStyle='rgba(160,110,15,.35)';c.lineWidth=1;c.beginPath();c.ellipse(0,r*.04*sq,r*.72,r*.72*sq,0,0,7);c.stroke();
+    if(spin!==undefined){c.scale(Math.max(.2,Math.abs(Math.cos(spin))),1);sq=.9}
+    const t=Math.max(.94,Math.min(1.04,tone||1)),th=r*.24*(1-sq*.45)+2,ry=r*sq,shade=(h,l)=>`hsl(${h} 92% ${(l*t).toFixed(1)}%)`;
+    c.fillStyle=shade(38,46);c.beginPath();c.ellipse(0,th,r,ry,0,0,7);c.fill();c.fillRect(-r,0,r*2,th);
+    c.fillStyle=shade(42,53);c.beginPath();c.ellipse(0,th*.45,r,ry,0,0,7);c.fill();c.fillRect(-r,0,r*2,th*.45);
+    c.fillStyle=shade(52,62);c.beginPath();c.ellipse(0,0,r,ry,0,0,7);c.fill();
+    c.strokeStyle=shade(46,52);c.lineWidth=Math.max(1.5,r*.09);c.beginPath();c.ellipse(0,0,r*.72,ry*.72,0,0,7);c.stroke();
     c.restore()}
   draw(){const c=this.c,W=this.cv.width,H=this.cv.height;c.clearRect(0,0,W,H);const k=Math.min(W/600,H/450);c.save();c.translate((W-600*k)/2,(H-450*k)/2);c.scale(k,k);
-    const sh=c.createRadialGradient(290,404,10,290,404,190);sh.addColorStop(0,'rgba(30,32,39,.16)');sh.addColorStop(1,'rgba(30,32,39,0)');c.fillStyle=sh;c.beginPath();c.ellipse(290,404,190,14,0,0,7);c.fill();
     for(const f of this.falling)if(f.delay<=0&&!f.inside)this.gold(c,f.x,f.y,f.r,1,0,1,f.a);
     c.save();c.translate(285,396+this.off);c.scale(this.sx,this.sy);c.translate(-285,-396);
     const glass='rgba(70,76,88,';
@@ -401,7 +396,7 @@ $('goalForm').addEventListener('submit',e=>{
   $('goalErr').textContent='';S.daily=d;S.days=n;save();render();toast('Goal updated.')
 });
 
-load();try{if(localStorage.getItem('bacon.sound')==='0'){pig.sound.on=false;$('snd').textContent='Sound off';$('snd').setAttribute('aria-pressed','false')}}catch(x){}route();render();
+load();try{if(localStorage.getItem('bacon.sound')==='1'){pig.sound.on=true;$('snd').textContent='Sound on';$('snd').setAttribute('aria-pressed','true')}}catch(x){}route();render();
 try{SY=JSON.parse(localStorage.getItem('bacon.sync'))}catch(e){}
 renderData();if(SY)syncNow();else setSync('Saved on this device only');
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SY)syncNow()});
