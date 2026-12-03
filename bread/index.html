@@ -99,6 +99,14 @@ dialog::backdrop{background:rgba(30,32,39,.45)}
 #lock{position:fixed;inset:0;background:var(--bg);z-index:10;display:grid;place-items:center;padding:24px}
 #lock form{width:min(320px,100%);text-align:center}#lock input{text-align:center;font-size:24px;letter-spacing:.3em;margin:20px 0 10px}
 .linkish{border:0;background:none;color:var(--soft);text-decoration:underline;cursor:pointer;font-size:13px;min-height:36px}
+.tabs{display:flex;gap:2px;margin-right:auto;margin-left:18px}
+.tabs a{color:var(--soft);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:999px;min-height:38px;display:flex;align-items:center}
+.tabs a[aria-current=page]{color:var(--ink);font-weight:600}.tabs a:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.learn{max-width:680px}.learn h1{margin-bottom:12px}.learn h2{font:800 22px/1.25 Epilogue,sans-serif;letter-spacing:-.02em;margin:34px 0 8px}
+.learn p,.learn li{font-size:16px}.learn ul{padding-left:20px;margin:8px 0}.learn li{margin:6px 0}.learn a{color:var(--acc)}
+.lede{font-size:18px!important;color:var(--soft);margin:0}
+.quiet{font-size:14px!important;color:var(--soft);background:#F7F7F8;border-radius:12px;padding:10px 14px;margin:18px 0 0}
+.help-list{border:1px solid var(--line);border-radius:16px;padding:6px 18px;margin-top:14px}.help-list p{margin:12px 0}
 @media(prefers-reduced-motion:reduce){.loaf .rise,.bar i,.timer .fg{transition:none}.pop{animation:none;opacity:0}}
 @media(max-width:720px){.next{grid-template-columns:1fr;gap:8px}.loaf{max-width:260px}.grid{grid-template-columns:1fr}.vs{grid-template-columns:1fr}.dz{padding:24px 18px 20px}.urge b{font-size:20px}.set .two{grid-template-columns:1fr}}
 </style>
@@ -118,9 +126,11 @@ dialog::backdrop{background:rgba(30,32,39,.45)}
 <div class="wrap" id="app">
   <header>
     <div class="brand">bread<b>.</b></div>
-    <div class="hdr"><button class="btn sm" id="lockBtn" type="button" hidden>Lock</button><button class="btn sm exit" id="exitBtn" type="button" title="Leave quickly (or press Esc twice)">Exit</button></div>
+    <nav class="tabs" aria-label="Sections"><a href="#today" id="tToday">Today</a><a href="#learn" id="tLearn">Learn</a></nav>
+    <div class="hdr"><button class="btn sm" id="lockBtn" type="button" hidden>Lock</button><button class="btn sm exit" id="exitBtn" type="button" title="Leave this page quickly (or press Esc twice)" hidden>Exit</button></div>
   </header>
 
+  <main id="paneToday">
   <section class="next">
     <div style="position:relative">
       <svg class="loaf" viewBox="0 0 300 220" role="img" aria-labelledby="loafT"><title id="loafT">A loaf that rises as you earn your next nice thing</title>
@@ -151,12 +161,55 @@ dialog::backdrop{background:rgba(30,32,39,.45)}
   </div>
 
   <details id="settings"><summary>Settings</summary><div class="set" id="setBox"></div></details>
-  <details class="help"><summary>Help</summary><div style="padding:4px 0 18px">
-    <p>If someone controls or watches your money, you're not alone, and it isn't your fault. Trained advocates can help you plan, including how to keep money safely.</p>
-    <p><b>National Domestic Violence Hotline</b> (US, free, confidential, 24/7): call <a href="tel:18007997233">1-800-799-7233</a>, text START to 88788, or chat at <a href="https://www.thehotline.org" target="_blank" rel="noopener noreferrer">thehotline.org</a>.</p>
-    <p>Financial safety planning guides from <a href="https://nnedv.org/content/financial-safety-planning/" target="_blank" rel="noopener noreferrer">NNEDV</a>.</p>
-    <p class="note">If you think your phone or computer is being watched, it's safer to call from a device the other person can't see.</p>
-  </div></details>
+
+  </main>
+
+  <main id="paneLearn" class="learn" hidden>
+    <p class="kicker">Learn</p>
+    <h1>Money and relationships</h1>
+    <p class="lede">Most of Bread is about impulse buys. This page is about something different: when another person uses money to control you. It's more common than most people think, it can happen to anyone at any income, and it is never your fault.</p>
+    <p class="quiet">Need to leave this page fast? Tap <b>Exit</b> at the top, or press Esc twice. It opens a weather search in this tab.</p>
+
+    <h2>What financial abuse can look like</h2>
+    <p>It often starts small and builds over time, so it can be hard to see from the inside. It might look like a partner who:</p>
+    <ul>
+      <li>decides how all the money is spent, or makes every financial decision alone</li>
+      <li>gives you an "allowance", or holds back money for basics</li>
+      <li>checks every receipt and account, or demands your passwords</li>
+      <li>takes your pay, or keeps your name off accounts and property</li>
+      <li>runs up debt in your name, or damages your credit</li>
+      <li>stops you working, or makes you late for or miss work</li>
+    </ul>
+
+    <h2>What coercive control means</h2>
+    <p>Coercive control is a pattern, not one bad moment. It's repeated behaviour that leaves you feeling controlled, dependent, cut off, humiliated or afraid. It can happen without any physical violence. Alongside money, it can look like:</p>
+    <ul>
+      <li>cutting you off from friends and family</li>
+      <li>watching your phone, messages or where you go</li>
+      <li>rules you have to follow, and punishments when you don't</li>
+      <li>putting you down until you doubt your own judgement</li>
+    </ul>
+
+    <h2>Shopping and feeling in control</h2>
+    <p>Buying small things can be one of the few ways to feel in charge when everything else feels out of your hands. That makes sense. Bread is here to help with the urge, without judgment, and every dollar you don't spend is still yours.</p>
+
+    <h2>If this sounds familiar</h2>
+    <p>You don't have to figure it out alone. Trained advocates listen without judgment, and they can help you plan safely at your own pace, including things like accounts in your own name, important documents and your credit. You don't have to decide anything to talk to them.</p>
+    <div class="help-list">
+      <p><b>National Domestic Violence Hotline</b><br>US, free, confidential, 24/7. Call <a href="tel:18007997233">1-800-799-7233</a>, text START to 88788, or chat at <a href="https://www.thehotline.org" target="_blank" rel="noopener noreferrer">thehotline.org</a>.</p>
+      <p><b>WomensLaw</b><br>Plain-language legal information, including on financial abuse, and an email helpline. <a href="https://www.womenslaw.org/about-abuse/forms-abuse/financial-abuse" target="_blank" rel="noopener noreferrer">womenslaw.org</a></p>
+      <p><b>NNEDV financial safety planning</b><br>Practical steps for staying financially safe, during and after a relationship. <a href="https://nnedv.org/content/financial-safety-planning/" target="_blank" rel="noopener noreferrer">nnedv.org</a></p>
+      <p>If you're in immediate danger, call 911.</p>
+    </div>
+
+    <h2>Keeping this private</h2>
+    <ul>
+      <li>If someone may check your phone or computer, use a device they can't get to, or a private browsing window.</li>
+      <li>Set a passcode in Settings on the Today tab. Bread locks whenever you leave the page.</li>
+      <li>Bread keeps everything on this device and sends nothing anywhere, but your browser history can still show you visited.</li>
+    </ul>
+  </main>
+
   <p class="foot">Saved only on this device. Nothing is sent anywhere.</p>
 </div>
 
@@ -206,7 +259,7 @@ function renderFund(){const f=S.fund,p=f.target>0?Math.min(1,f.total/f.target):0
   $('fund').innerHTML=fundEdit?`<form id="fundForm" novalidate><p class="lbl">Your fund</p><div class="set" style="padding:8px 0 0"><label>Name<input id="fName" value="${esc(f.name)}" autocomplete="off"></label><label>Target (optional)<input id="fTarget" inputmode="decimal" value="${f.target||''}" placeholder="10,000"></label><label>Total so far<input id="fTotal" inputmode="decimal" value="${f.total||''}" placeholder="0"></label><div style="display:flex;gap:8px"><button class="btn main" type="submit">Save</button><button class="btn" id="fCancel" type="button">Cancel</button></div><p class="err" id="fErr" role="alert"></p></div></form>`
   :`<div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><p class="lbl">Your fund</p><h2>${esc(f.name)}</h2></div><button class="btn sm" id="fEdit" type="button">Edit</button></div>
     <p class="big">${money(f.total)}</p>${f.target>0?`<div class="bar"><i style="width:${p*100}%"></i></div><div class="meta"><span>${Math.floor(p*100)}%</span><span>of ${money(f.target)}</span></div>`:''}
-    <p class="note">Money you didn't spend. Move it somewhere safe when you can.</p>`}
+    <p class="note">Money you didn't spend. Worth moving into savings when you can.</p>`}
 function renderWish(){$('wl').innerHTML=S.wish.length?S.wish.map((w,i)=>`<li><span class="n">${i===0?'<b>Now:</b> ':''}${esc(w.name)}</span><span class="p">${money(w.price)}</span>${i>0?`<button class="ico" type="button" data-up="${esc(w.id)}" aria-label="Make ${esc(w.name)} next" title="Make this next">↑</button>`:''}<button class="ico" type="button" data-del="${esc(w.id)}" aria-label="Remove ${esc(w.name)}" title="Remove">✕</button></li>`).join(''):'<li class="note" style="border:0">Nothing yet. Add something you\'d genuinely enjoy.</li>';
   if(S.got.length)$('wl').insertAdjacentHTML('beforeend',`<li class="note">Got, guilt-free: ${S.got.slice(-3).reverse().map(g=>esc(g.name)).join(', ')}</li>`)}
 function renderSettings(){if($('settings').open&&$('setBox').contains(document.activeElement))return;
@@ -256,9 +309,13 @@ $('forgotAsk').addEventListener('click',e=>{if(e.target.id==='wipe'){try{localSt
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')lock()});
 
 // quick exit
+function route(){const v=location.hash==='#learn'?'learn':'today';$('paneToday').hidden=v!=='today';$('paneLearn').hidden=v!=='learn';$('exitBtn').hidden=v!=='learn';
+  for(const [id,k] of [['tToday','today'],['tLearn','learn']]){if(k===v)$(id).setAttribute('aria-current','page');else $(id).removeAttribute('aria-current')}window.scrollTo(0,0)}
+for(const a of document.querySelectorAll('.tabs a'))a.addEventListener('click',e=>{e.preventDefault();location.replace(a.getAttribute('href'));route()});
+window.addEventListener('hashchange',route);
 function leave(){try{$('app').hidden=true}catch(e){}location.replace('https://www.google.com/search?q=weather+today')}
 $('exitBtn').addEventListener('click',leave);
-let lastEsc=0;document.addEventListener('keydown',e=>{if(e.key!=='Escape'||$('urgeD').open)return;const n=Date.now();if(n-lastEsc<800)leave();lastEsc=n});
+let lastEsc=0;document.addEventListener('keydown',e=>{if(e.key!=='Escape'||$('urgeD').open||$('paneLearn').hidden)return;const n=Date.now();if(n-lastEsc<800)leave();lastEsc=n});
 
 // the urge
 const WAIT=90;let U=null,uT=null;
@@ -295,7 +352,7 @@ $('urgeD').addEventListener('click',e=>{if(!U)return;if(e.target===$('urgeD')){c
     toast(it&&!was&&S.earned>=it.price?`Skipped. ${it.name} is baked. It's yours.`:`Skipped. ${money(fd)} to ${S.fund.name}.`);return}
   if(k==='buy'){markHabit(U.alt);S.urges.push({ts:Date.now(),name,price:p>0?p:0,out:'bought',alt:U.alt||''});save();closeUrge();render();toast("That's okay. You paused first, and that counts.")}});
 
-load();render();if(S.pin)lock();
+load();render();route();if(S.pin)lock();
 }
 </script>
 </body>
