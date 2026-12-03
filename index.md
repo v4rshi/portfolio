@@ -42,7 +42,7 @@ layout: default
 
 <div class="projects">
   <a class="project" href="https://v4rshi.github.io/travel_guide/">
-    <div class="thumb"><img src="images/travel_guide.png" alt="Travel guide" onerror="this.remove()"></div>
+    <div class="thumb"><img src="images/travel_guide.jpg" alt="Travel guide" onerror="this.remove()"></div>
     <div class="body">
       <h3>Travel Guide</h3>
       <p>My map of favourite eats, coffee, shops and things to do in the cities I've explored.</p>
