@@ -35,6 +35,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .daisy .pt{transition:opacity .5s,fill .5s}
 .daisy #daisyG{transform-box:view-box;transform-origin:150px 300px;transition:transform 1.2s cubic-bezier(.3,0,.3,1),opacity 1.2s ease-in}
 .daisy.pick #daisyG{transform:translateY(-70px) rotate(-14deg);opacity:0}
+.daisy.grew{animation:grew .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes grew{0%{transform:scale(1)}35%{transform:scale(1.06)}100%{transform:scale(1)}}
 .meadow{margin:0 0 16px;position:relative;overflow:hidden}
 .mtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .field{display:block;width:calc(100% + 44px);margin:14px -22px 0;height:clamp(140px,22vw,226px)}
@@ -125,7 +127,7 @@ dialog::backdrop{background:rgba(30,32,39,.45)}
 .lede{font-size:18px!important;color:var(--soft);margin:0}
 .quiet{font-size:14px!important;color:var(--soft);background:#F7F7F8;border-radius:12px;padding:10px 14px;margin:18px 0 0}
 .help-list{border:1px solid var(--line);border-radius:16px;padding:6px 18px;margin-top:14px}.help-list p{margin:12px 0}
-@media(prefers-reduced-motion:reduce){.bar i,.timer .fg,.daisy .pt,.daisy #daisyG{transition:none!important}.pop,.seed,.field .a.new,.field .a.go{animation:none!important}.field .a.go{opacity:0}.seed{display:none}}
+@media(prefers-reduced-motion:reduce){.bar i,.timer .fg,.daisy .pt,.daisy #daisyG{transition:none!important}.daisy.grew{animation:none!important}.pop,.seed,.field .a.new,.field .a.go{animation:none!important}.field .a.go{opacity:0}.seed{display:none}}
 @media(max-width:720px){.next{grid-template-columns:1fr;gap:8px}.daisy{max-width:240px}.grid{grid-template-columns:1fr}.vs{grid-template-columns:1fr}.dz{padding:24px 18px 20px}.urge b{font-size:20px}.set .two{grid-template-columns:1fr}}
 </style>
 </head>
@@ -266,18 +268,22 @@ $('toastUndo').addEventListener('click',()=>{if(undoFn){undoFn();save();render()
 
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const PETALS=16,DX=150,DY=118;
-function renderDaisy(p){const k=Math.min(PETALS,Math.floor(p*PETALS+1e-9));
+let lastP=null;
+function renderDaisy(p){const k=Math.min(PETALS,Math.floor(p*PETALS+1e-9)),fr=p*PETALS-k;
   const pts=Array.from({length:PETALS},(_,i)=>{const deg=i*360/PETALS,on=i<k;
-    return `<ellipse class="pt" cx="${DX}" cy="${DY-48}" rx="13" ry="34" transform="rotate(${deg} ${DX} ${DY})" fill="${on?'#fff':'#FCFBF9'}" stroke="${on?'#CFCAC2':'#E7E5E4'}" stroke-width="1.5" ${on?'':'stroke-dasharray="3 4"'}/>`}).join('');
+    const base=`<ellipse class="pt" cx="${DX}" cy="${DY-48}" rx="13" ry="34" transform="rotate(${deg} ${DX} ${DY})" fill="${on?'#fff':'#FCFBF9'}" stroke="${on?'#CFCAC2':'#E7E5E4'}" stroke-width="1.5" ${on?'':'stroke-dasharray="3 4"'}/>`;
+    if(i!==k||fr<.02||k>=PETALS)return base;const g=Math.max(.18,fr),ry=34*g,rx=13*Math.min(1,.55+g*.45);
+    return base+`<ellipse class="pt grow" cx="${DX}" cy="${(DY-14-ry).toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" transform="rotate(${deg} ${DX} ${DY})" fill="#fff" stroke="#CFCAC2" stroke-width="1.5"/>`}).join('');
   $('daisyG').innerHTML=`<path d="M${DX} ${DY+20} C${DX-6} 190 ${DX+8} 240 ${DX} 306" fill="none" stroke="#65A30D" stroke-width="5" stroke-linecap="round"/>
   <path d="M${DX} 268 C${DX-30} 250 ${DX-62} 248 ${DX-84} 262 C${DX-60} 280 ${DX-28} 282 ${DX} 268z" fill="#84CC16"/>
   <path d="M${DX+1} 236 C${DX+30} 218 ${DX+60} 216 ${DX+82} 230 C${DX+58} 248 ${DX+28} 250 ${DX+1} 236z" fill="#65A30D"/>
   ${pts}<circle cx="${DX}" cy="${DY}" r="24" fill="#FACC15"/><circle cx="${DX}" cy="${DY}" r="24" fill="none" stroke="#EAB308" stroke-width="2" stroke-dasharray="2 3"/><circle cx="${DX-6}" cy="${DY-6}" r="6" fill="#FDE68A" opacity=".8"/>`;
-  $('daisy').classList.remove('pick')}
+  $('daisy').classList.remove('pick');
+  if(lastP!==null&&p>lastP+1e-6&&!RM){const g=$('daisy');g.classList.remove('grew');void g.getBoundingClientRect();g.classList.add('grew')}lastP=p}
 const miniDaisy=on=>on?'<svg width="20" height="20" viewBox="-10 -10 20 20" aria-hidden="true">'+Array.from({length:8},(_,i)=>`<ellipse cy="-5.5" rx="2.4" ry="4.2" transform="rotate(${i*45})" fill="#fff" stroke="#D6D3D1"/>`).join('')+'<circle r="3.2" fill="#FACC15"/></svg>'
   :'<svg width="20" height="20" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0 9V1" stroke="#65A30D" stroke-width="1.6"/><ellipse cy="-2" rx="4" ry="5.5" fill="#A3C962"/><path d="M-1.5 -6.5q1.5 -2 3 0" fill="#fff"/></svg>';
 function renderNext(){const it=cur(),p=it?Math.min(1,S.earned/it.price):0;renderDaisy(it?p:0);
-  if(!it){$('nextBox').innerHTML=`<p class="kicker">Blooming next</p><h1>What would you love?</h1><p class="sub" style="margin-top:10px">Add something to your wishlist and it becomes a daisy. Small habits, and things you decide not to buy, grow its petals. When it's in full bloom, pick it and it's yours, guilt-free.</p>${S.earned>0?`<p class="note">${money(S.earned)} already earned and waiting.</p>`:''}`;return}
+  if(!it){$('nextBox').innerHTML=`<p class="kicker">Blooming next</p><h1>What would you love?</h1><p class="sub" style="margin-top:10px">Add something to your wishlist and it becomes a daisy. Small habits, and things you decide not to buy, grow its petals. When it's in full bloom, pick it and it's yours, guilt-free.</p>${S.earned>0?`<p class="note"><b>${money(S.earned)} earned and waiting.</b> Your daisy starts growing as soon as you add something below.</p>`:''}`;return}
   $('nextBox').innerHTML=`<p class="kicker">Blooming next</p><h1>${esc(it.name)}</h1><p class="price">${money(it.price)}</p>
     <div class="bar"><i style="width:${p*100}%"></i></div><div class="meta"><span>${money(Math.min(S.earned,it.price))} earned</span><span>${pct(S.earned,it)}%</span></div>
     ${p>=1?`<div class="ready"><span>In full bloom. Pick it, then go get it, guilt-free.</span><button class="btn acc sm" id="gotIt" type="button">Pick it</button></div>`:`<p class="note">${money(it.price-S.earned)} to go. That's about ${Math.ceil((it.price-S.earned)/S.habitVal)} small things.</p>`}`}
@@ -306,9 +312,10 @@ function renderFund(){const f=S.fund,n=slotsN(),all=slots(),count=Math.min(n,Mat
     <svg class="field" viewBox="0 56 800 180" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${count} of ${n} dandelions planted"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7FEE7"/><stop offset="1" stop-color="#E2F5C4"/></linearGradient></defs>
       <path d="M0 92 C160 70 300 98 420 84 S680 66 800 88 V236 H0z" fill="url(#gr)"/>
       ${(()=>{let list=planted.map(fl=>flowerSVG(fl,shown>=0&&fl.i>=shown?' new':''));
+        const rem=f.total/fv()-count;if(count<n&&rem>.04){const sp=all[count],h=Math.max(5,sp.h*rem);list.push(`<g class="f" transform="translate(${sp.x.toFixed(1)} ${sp.y.toFixed(1)}) scale(${sp.s.toFixed(2)})"><g class="a sprout"><path d="M0 0 V${(-h).toFixed(1)}" stroke="#84CC16" stroke-width="2.4" stroke-linecap="round"/><path d="M0 ${(-h*.45).toFixed(1)} q-6 -3 -8 -8 q6 1 8 6z" fill="#84CC16"/><path d="M0 ${(-h*.65).toFixed(1)} q6 -3 8 -8 q-6 1 -8 6z" fill="#65A30D"/></g></g>`)}
         if(leaving&&!RM){const go=all.slice(leaving.to,leaving.from);list=list.concat(go.map((fl,k)=>flowerSVG(fl,' go',`--d:${(k*.12).toFixed(2)}s`,true)))}
         leaving=null;return list.join('')})()}</svg>
-    <div class="mstats"><p class="big">${money(f.total)}</p><p class="meta" style="margin:0"><span>${count} of ${n} dandelions${f.target>0?` · ${Math.floor(p*100)}% of ${money(f.target)}`:''}</span></p></div>
+    <div class="mstats"><p class="big">${money(f.total)}</p><p class="meta" style="margin:0"><span>${count} of ${n} dandelions${count<n&&f.total/fv()-count>.04?` · next one ${Math.round((f.total/fv()-count)*100)}% grown`:''}${f.target>0?` · ${Math.floor(p*100)}% of ${money(f.target)}`:''}</span></p></div>
     <p class="note">Each dandelion is ${money(fv())} you didn't spend. ${f.target>0?'':'Set a goal to choose how big your meadow is. '}Worth moving into savings when you can.${dr>0?` ${money(dr)} blew away as wishes this month, and that's okay.`:''}</p>
     <div class="drift" id="drift" aria-hidden="true"></div>`;
   shown=count}
