@@ -36,6 +36,40 @@
   window.addEventListener('resize', tuck);
   window.addEventListener('load', tuck);
 
+  // Write each object's label around it, following a rounded outline of the object.
+  var NS = 'http://www.w3.org/2000/svg', uid = 0;
+  function drawRing(obj) {
+    var tag = obj.querySelector('.tag');
+    if (!tag) return;
+    var w = obj.offsetWidth, h = obj.offsetHeight;
+    if (!w || !h) return;
+    var pad = Math.max(8, Math.min(14, Math.min(w, h) * 0.12));
+    var W = w + pad * 2, H = h + pad * 2, r = Math.min(W, H) * 0.32;
+    var svg = obj.querySelector('.ring');
+    if (!svg) {
+      svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'ring'); svg.setAttribute('aria-hidden', 'true');
+      var id = 'ring' + (++uid);
+      svg.innerHTML = '<path id="' + id + '" fill="none"/><text><textPath href="#' + id + '"></textPath></text>';
+      obj.appendChild(svg);
+    }
+    svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.style.left = -pad + 'px'; svg.style.top = -pad + 'px';
+    // clockwise from the top-left corner, so the words along the top read normally
+    svg.querySelector('path').setAttribute('d', 'M' + r + ',0 H' + (W - r) + ' A' + r + ',' + r + ' 0 0 1 ' + W + ',' + r +
+      ' V' + (H - r) + ' A' + r + ',' + r + ' 0 0 1 ' + (W - r) + ',' + H + ' H' + r + ' A' + r + ',' + r + ' 0 0 1 0,' + (H - r) +
+      ' V' + r + ' A' + r + ',' + r + ' 0 0 1 ' + r + ',0 Z');
+    var tp = svg.querySelector('textPath'), label = tag.textContent.trim() + ' \u2022 ';
+    tp.textContent = label;
+    var one = svg.querySelector('text').getComputedTextLength() || label.length * 7;
+    var per = 2 * (W + H) - (8 - 2 * Math.PI) * r;
+    var n = Math.max(1, Math.round(per / one));
+    tp.textContent = new Array(n + 1).join(label);
+    // stretch the spacing so the words meet neatly where the loop closes
+    if (n * one > per * 0.6) { tp.setAttribute('textLength', per - 2); tp.setAttribute('lengthAdjust', 'spacing'); }
+    else { tp.removeAttribute('textLength'); }
+  }
+  function drawRings() { table.querySelectorAll('.obj').forEach(drawRing); }
+
   function setBag(bag, open) {
     var items = table.querySelectorAll('.spill[data-bag="' + bag.dataset.bagToggle + '"]');
     bag.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -47,8 +81,12 @@
     });
     var tag = bag.querySelector('.tag');
     if (tag) { tag.dataset.label = tag.dataset.label || tag.textContent; tag.textContent = open ? 'click to pack up' : tag.dataset.label; }
+    drawRing(bag);
   }
   table.querySelectorAll('.bag').forEach(function (bag) { setBag(bag, false); });
+  drawRings();
+  window.addEventListener('resize', drawRings);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawRings);
 
   function openCard(obj) {
     if (!card || !card.showModal) return;
@@ -77,9 +115,4 @@
     if (e.target === card || e.target.closest('.story-x')) card.close();
   });
 
-  var link = document.getElementById('shortLink');
-  if (link) link.addEventListener('click', function (e) {
-    e.preventDefault();
-    document.getElementById('short-version').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-  });
 })();

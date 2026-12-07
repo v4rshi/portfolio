@@ -8,37 +8,37 @@ title: About me
   <p class="meta">Data, product, food, fashion and all things creative</p>
 </header>
 
-<p class="table-hint">Click anything on my table to get to know me. In a hurry? <a href="#short-version" id="shortLink">Read the short version</a>.</p>
+<p class="table-hint">Click anything on my table to get to know me.</p>
 
 <!-- THE TABLE. Each object opens the story with the matching id below (data-story="work" opens id="story-work").
-     --x/--y place it on a computer, --mx/--my on a phone (percent of the table), --w/--mw is its size, --r its tilt.
+     --x/--y place it on a computer, --mx/--my on a phone, --w/--mw is its size, --r its tilt.
+     Sizes are true to life (computer table = 150 x 100 cm, phone table = 90 x 140 cm): width % = real width in cm ÷ table width in cm.
      Things with data-bag sit inside that bag until you click it; edit their data-title / data-note to change the card text. -->
 <div class="tabletop" id="tabletop">
-  <button class="obj" data-story="work" style="--x:4%;--y:18%;--w:30%;--r:-4deg;--mx:3%;--my:2%;--mw:58%"><img src="images/about/macbook.webp" alt="" width="900" height="641"><span class="tag">what I do</span></button>
-  <button class="obj" data-story="writing" style="--x:37%;--y:8%;--w:11.5%;--r:8deg;--mx:66%;--my:3%;--mw:24%"><img src="images/about/journal.webp" alt="" width="613" height="900"><span class="tag">writing</span></button>
-  <button class="obj" data-story="art" style="--x:14%;--y:53%;--w:14%;--r:86deg;--mx:8%;--my:24%;--mw:28%"><img src="images/about/folio.webp" alt="" width="651" height="900"><span class="tag">art</span></button>
-  <button class="obj" data-story="fashion" style="--x:50%;--y:5%;--w:15%;--r:-6deg;--mx:60%;--my:25%;--mw:34%"><img src="images/about/hoodie.webp" alt="" width="665" height="900"><span class="tag">fashion</span></button>
-  <button class="obj" data-story="kaapi" style="--x:37%;--y:42%;--w:8%;--r:0deg;--mx:42%;--my:29%;--mw:17%"><img src="images/about/davara.webp" alt="" width="520" height="496"><span class="tag">kaapi klub</span></button>
-  <button class="obj" data-story="kitchen" style="--x:86%;--y:6%;--w:11%;--r:82deg;--mx:74%;--my:46%;--mw:20%"><img src="images/about/le-creuset.webp" alt="" width="697" height="900"><span class="tag">kitchen</span></button>
-  <button class="obj" data-story="photos" style="--x:50%;--y:45%;--w:7%;--r:14deg;--mx:44%;--my:44%;--mw:15%"><img src="images/about/camera.webp" alt="" width="283" height="520"><span class="tag">photos</span></button>
-  <button class="obj" data-story="travel" style="--x:26%;--y:79%;--w:5%;--r:-78deg;--mx:20%;--my:47%;--mw:10%"><img src="images/about/boarding-pass.webp" alt="" width="211" height="520"><span class="tag">travel</span></button>
-  <button class="obj" data-story="reading" style="--x:28%;--y:2%;--w:4.5%;--r:72deg;--mx:82%;--my:89%;--mw:10%"><img src="images/about/library-card.webp" alt="" width="332" height="520"><span class="tag">reading</span></button>
-  <button class="obj" data-story="listening" style="--x:2.5%;--y:62%;--w:3.8%;--r:-9deg;--mx:4%;--my:47%;--mw:9%"><img src="images/about/ipod.webp" alt="" width="220" height="520"><span class="tag">what I'm listening to</span></button>
-  <button class="obj bag" data-bag-toggle="handbag" data-story="handbag" style="--x:64%;--y:36%;--w:20%;--r:-10deg;--mx:30%;--my:57%;--mw:40%"><img src="images/about/handbag.webp" alt="" width="734" height="900"><span class="tag">what's in my bag</span></button>
-  <button class="obj spill" data-bag="handbag" data-title="Diptyque Olène" data-note="Always in my bag." style="--x:84%;--y:52%;--w:5.5%;--r:30deg;--mx:72%;--my:62%;--mw:11%"><img src="images/about/perfume.webp" alt="" width="307" height="520"><span class="tag">Diptyque Olène</span></button>
-  <button class="obj spill" data-bag="handbag" data-title="Eadem" data-note="Always in my bag." style="--x:66%;--y:79%;--w:2%;--r:70deg;--mx:28%;--my:92%;--mw:4%"><img src="images/about/eadem.webp" alt="" width="118" height="520"><span class="tag">Eadem</span></button>
-  <button class="obj spill" data-bag="handbag" data-title="Nonfiction Gaiac Flower hand cream" data-note="Always in my bag." style="--x:72%;--y:83%;--w:2.6%;--r:-55deg;--mx:52%;--my:90%;--mw:5%"><img src="images/about/hand-cream.webp" alt="" width="174" height="520"><span class="tag">Nonfiction Gaiac Flower hand cream</span></button>
-  <button class="obj spill" data-bag="handbag" data-title="Noshinku bergamot sanitizer" data-note="Always in my bag." style="--x:88%;--y:68%;--w:4.3%;--r:12deg;--mx:82%;--my:73%;--mw:9%"><img src="images/about/sanitizer.webp" alt="" width="341" height="520"><span class="tag">Noshinku bergamot sanitizer</span></button>
-  <button class="obj spill" data-bag="handbag" data-title="AirPods" data-note="Always in my bag." style="--x:80%;--y:78%;--w:3.6%;--r:-20deg;--mx:70%;--my:81%;--mw:8%"><img src="images/about/airpods.webp" alt="" width="390" height="520"><span class="tag">AirPods</span></button>
-  <button class="obj bag" data-bag-toggle="makeup" data-story="makeup" style="--x:40%;--y:64%;--w:8.5%;--r:84deg;--mx:3%;--my:64%;--mw:17%"><img src="images/about/makeup-bag.webp" alt="" width="294" height="520"><span class="tag">makeup bag</span></button>
-  <button class="obj spill" data-bag="makeup" data-title="Too Faced Born This Way concealer" data-note="In my makeup bag." style="--x:50%;--y:70%;--w:2.6%;--r:-40deg;--mx:4%;--my:82%;--mw:5%"><img src="images/about/concealer.webp" alt="" width="158" height="520"><span class="tag">Too Faced Born This Way concealer</span></button>
-  <button class="obj spill" data-bag="makeup" data-title="e.l.f. lip oil" data-note="In my makeup bag." style="--x:52%;--y:82%;--w:2.6%;--r:65deg;--mx:17%;--my:84%;--mw:5%"><img src="images/about/lip-oil.webp" alt="" width="189" height="520"><span class="tag">e.l.f. lip oil</span></button>
+  <button class="obj" data-story="fashion" style="--x:2%;--y:12.11%;--w:37.33%;--r:-3deg;--mx:2.22%;--my:20.79%;--mw:62.22%"><img src="images/about/hoodie.webp" alt="" width="665" height="900"><span class="tag">fashion</span></button>
+  <button class="obj" data-story="work" style="--x:42.53%;--y:11.17%;--w:20.27%;--r:-3deg;--mx:7.56%;--my:2.98%;--mw:33.78%"><img src="images/about/macbook.webp" alt="" width="900" height="641"><span class="tag">what I do</span></button>
+  <button class="obj" data-story="writing" style="--x:65%;--y:9.46%;--w:8.67%;--r:7deg;--mx:47.22%;--my:3.18%;--mw:14.44%"><img src="images/about/journal.webp" alt="" width="613" height="900"><span class="tag">writing</span></button>
+  <button class="obj" data-story="art" style="--x:45.33%;--y:36.41%;--w:16%;--r:89deg;--mx:67.78%;--my:18.86%;--mw:26.67%"><img src="images/about/folio.webp" alt="" width="651" height="900"><span class="tag">art</span></button>
+  <button class="obj" data-story="kaapi" style="--x:65.67%;--y:40.75%;--w:7.33%;--r:0deg;--mx:82.78%;--my:41.25%;--mw:12.22%"><img src="images/about/davara.webp" alt="" width="520" height="496"><span class="tag">kaapi klub</span></button>
+  <button class="obj" data-story="kitchen" style="--x:79%;--y:2.86%;--w:16.67%;--r:90deg;--mx:67.22%;--my:-0.1%;--mw:27.78%"><img src="images/about/le-creuset.webp" alt="" width="697" height="900"><span class="tag">kitchen</span></button>
+  <button class="obj" data-story="photos" style="--x:44.53%;--y:71.12%;--w:4.27%;--r:92deg;--mx:77.56%;--my:50.09%;--mw:7.11%"><img src="images/about/camera.webp" alt="" width="283" height="520"><span class="tag">photos</span></button>
+  <button class="obj" data-story="travel" style="--x:41.93%;--y:81.9%;--w:5.47%;--r:86deg;--mx:73.22%;--my:57.07%;--mw:9.11%"><img src="images/about/boarding-pass.webp" alt="" width="211" height="520"><span class="tag">travel</span></button>
+  <button class="obj" data-story="reading" style="--x:73.53%;--y:85.77%;--w:3.6%;--r:12deg;--mx:90.33%;--my:70.55%;--mw:6%"><img src="images/about/library-card.webp" alt="" width="332" height="520"><span class="tag">reading</span></button>
+  <button class="obj" data-story="listening" style="--x:39.4%;--y:4.51%;--w:2.53%;--r:-11deg;--mx:69%;--my:40.36%;--mw:4.22%"><img src="images/about/ipod.webp" alt="" width="220" height="520"><span class="tag">what I'm listening to</span></button>
+  <button class="obj bag" data-bag-toggle="handbag" data-story="handbag" style="--x:74.33%;--y:40.45%;--w:18%;--r:-7deg;--mx:12.78%;--my:71.75%;--mw:30%"><img src="images/about/handbag.webp" alt="" width="734" height="900"><span class="tag">what's in my bag</span></button>
+  <button class="obj spill" data-bag="handbag" data-title="Diptyque Olène" data-note="Always in my bag." style="--x:92.33%;--y:65.07%;--w:4.67%;--r:16deg;--mx:46.11%;--my:80.05%;--mw:7.78%"><img src="images/about/perfume.webp" alt="" width="307" height="520"><span class="tag">Diptyque Olène</span></button>
+  <button class="obj spill" data-bag="handbag" data-title="Eadem" data-note="Always in my bag." style="--x:95%;--y:82.39%;--w:2%;--r:72deg;--mx:11.67%;--my:91.71%;--mw:3.33%"><img src="images/about/eadem.webp" alt="" width="118" height="520"><span class="tag">Eadem</span></button>
+  <button class="obj spill" data-bag="handbag" data-title="Nonfiction Gaiac Flower hand cream" data-note="Always in my bag." style="--x:82.67%;--y:88.02%;--w:2.67%;--r:-62deg;--mx:27.78%;--my:91.44%;--mw:4.44%"><img src="images/about/hand-cream.webp" alt="" width="174" height="520"><span class="tag">Nonfiction Gaiac Flower hand cream</span></button>
+  <button class="obj spill" data-bag="handbag" data-title="Noshinku bergamot sanitizer" data-note="Always in my bag." style="--x:86.43%;--y:81.42%;--w:3.13%;--r:-8deg;--mx:54.06%;--my:90.3%;--mw:5.22%"><img src="images/about/sanitizer.webp" alt="" width="341" height="520"><span class="tag">Noshinku bergamot sanitizer</span></button>
+  <button class="obj spill" data-bag="handbag" data-title="AirPods" data-note="Always in my bag." style="--x:79.17%;--y:78%;--w:3%;--r:10deg;--mx:39.72%;--my:93.57%;--mw:5%"><img src="images/about/airpods.webp" alt="" width="390" height="520"><span class="tag">AirPods</span></button>
+  <button class="obj bag" data-bag-toggle="makeup" data-story="makeup" style="--x:56%;--y:69.39%;--w:8%;--r:88deg;--mx:67.78%;--my:73.13%;--mw:13.33%"><img src="images/about/makeup-bag.webp" alt="" width="294" height="520"><span class="tag">makeup bag</span></button>
+  <button class="obj spill" data-bag="makeup" data-title="Too Faced Born This Way concealer" data-note="In my makeup bag." style="--x:67.07%;--y:72.39%;--w:1.87%;--r:18deg;--mx:88.44%;--my:84.57%;--mw:3.11%"><img src="images/about/concealer.webp" alt="" width="158" height="520"><span class="tag">Too Faced Born This Way concealer</span></button>
+  <button class="obj spill" data-bag="makeup" data-title="e.l.f. lip oil" data-note="In my makeup bag." style="--x:61.13%;--y:88.42%;--w:1.73%;--r:-12deg;--mx:76.33%;--my:89.59%;--mw:2.89%"><img src="images/about/lip-oil.webp" alt="" width="189" height="520"><span class="tag">e.l.f. lip oil</span></button>
 </div>
 
-<!-- THE SHORT VERSION. Everything on the table, as plain text. Clicking an object on the table shows its section in a card.
+<!-- THE STORIES. Hidden on the page; clicking an object on the table shows its section in a card.
      Edit the words here: replace any "Coming soon" line when you're ready. -->
-<section class="short-version" id="short-version">
-  <h2>The short version</h2>
+<section class="short-version" id="short-version" hidden>
 
   <section class="story" id="story-intro">
     <h3>A little about me</h3>
