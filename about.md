@@ -4,7 +4,7 @@ title: About me
 
 <header class="post-header">
   <p class="kicker">About me</p>
-  <h1 class="about-hello">hi! i'm varshi :)</h1>
+  <h1 class="about-hello"><a href="https://open.spotify.com/track/54NKQs61TmuhHAqnhrHXa7?si=9fcc554ebad14755" target="_blank" rel="noopener" title="Play on Spotify">hi, it's me back again</a></h1>
   <p class="meta">Data, product, food, fashion and all things creative</p>
 </header>
 
