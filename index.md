@@ -5,7 +5,10 @@ layout: default
 <section class="hero">
   <img src="images/circle_headshot.png" alt="Varshi Srinivas">
   <div>
-    <h1 class="greet type" data-type="hi! i'm varshi :)" aria-label="hi! i'm varshi :)"><span class="ghost" aria-hidden="true">hi! i'm varshi :)</span><span class="live" aria-hidden="true"><span class="typed">hi! i'm varshi :)</span><span class="caret"></span></span></h1>
+    <div class="greet-row">
+      <h1 class="greet type" data-type="hi! i'm varshi :)"><a href="about.html" aria-label="hi! i'm varshi :) About me"><span class="ghost" aria-hidden="true">hi! i'm varshi :)</span><span class="live" aria-hidden="true"><span class="typed">hi! i'm varshi :)</span><span class="caret"></span></span></a></h1>
+      <a class="clickme" href="about.html" tabindex="-1" aria-hidden="true"><svg class="arrow" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M60 10c-14-7-31-4-44 9-3 3-6 7-8 12"/><path d="M5 34l2-13M5 34l12-5"/></svg><img src="images/click_me.png" alt="" width="96" height="92"></a>
+    </div>
     <p>I'm a data professional drawn to product, with most of my experience in retail analytics, from asset protection to marketing. I'm most interested in where data meets food, fashion and all things creative, and I like building things I'd actually use, like my <a href="https://v4rshi.github.io/travel_guide/" target="_blank" rel="noopener">travel guide</a>. Away from the laptop I'm <a href="https://www.instagram.com/cafemonkii/" target="_blank" rel="noopener">experimenting in the kitchen</a>, and I built <a href="https://www.instagram.com/no.filter.kaapi.klub" target="_blank" rel="noopener">No Filter Kaapi Klub</a>, a community around my love of coffee and my South Indian culture.</p>
     <p class="looking"><strong>Looking for:</strong> product-focused data and analytics roles.</p>
     <div class="links">
