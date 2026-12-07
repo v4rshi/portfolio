@@ -276,3 +276,79 @@ div.project { position: relative; }
 }
 #projects { scroll-margin-top: 88px; }
 @media (prefers-reduced-motion: reduce) { .is-home .topbar, .is-home.scrolled .topbar { transition: none; } }
+
+/* ---------- About: the tabletop ---------- */
+.table-hint { text-align: center; color: var(--ink-soft); font-size: 15px; margin: -8px 0 8px; }
+.table-hint a { color: var(--ink); }
+.tabletop {
+  position: relative;
+  width: min(1120px, calc(100vw - 48px));
+  margin: 8px calc(50% - min(560px, 50vw - 24px)) 24px;
+  aspect-ratio: 16 / 10;
+  background: #fff;
+}
+/* The button holds the shadow; the picture inside it does the tilting,
+   so the light falls the same way on every object. */
+.tabletop .obj {
+  position: absolute; left: var(--x); top: var(--y); width: var(--w);
+  padding: 0; border: 0; background: none; cursor: pointer; z-index: 1;
+  filter: drop-shadow(0 1px 1.5px rgba(30,32,39,.16)) drop-shadow(0 10px 14px rgba(30,32,39,.13));
+  transition: filter .25s ease, transform .55s cubic-bezier(.2,.9,.3,1.15), opacity .35s ease;
+}
+.tabletop .obj img, .article .tabletop .obj img { display: block; width: 100%; height: auto; margin: 0; border: 0; border-radius: 0; transform: rotate(var(--r)); transition: transform .25s ease; }
+.article .story-card img, .article .bag-items img { border: 0; border-radius: 0; }
+.tabletop .obj:hover, .tabletop .obj:focus-visible { z-index: 6; filter: drop-shadow(0 3px 4px rgba(30,32,39,.12)) drop-shadow(0 22px 24px rgba(30,32,39,.17)); }
+.tabletop .obj:hover img, .tabletop .obj:focus-visible img { transform: translateY(-7px) rotate(var(--r)) scale(1.03); }
+.tabletop .obj:focus-visible { outline: none; }
+.tabletop .obj:focus-visible img { outline: 2px dashed #9ACD32; outline-offset: 6px; }
+.tabletop .tag {
+  position: absolute; left: 50%; top: 100%; white-space: nowrap; pointer-events: none;
+  transform: translate(-50%, 6px);
+  font-family: 'Homemade Apple', cursive; font-size: 15px; line-height: 1.6; color: var(--ink);
+  background: rgba(255,255,255,.92); padding: 0 8px; border-radius: 6px; opacity: 0; transition: opacity .2s ease;
+}
+.tabletop .obj:hover .tag, .tabletop .obj:focus-visible .tag { opacity: 1; }
+/* Things inside a bag: tucked into it (JS works out where) until the bag is opened. */
+.tabletop .obj.bag { z-index: 3; }
+.tabletop .spill { z-index: 2; opacity: 0; pointer-events: none; visibility: hidden;
+  transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(.25);
+  transition: filter .25s ease, transform .55s cubic-bezier(.2,.9,.3,1.15), opacity .35s ease, visibility 0s linear .55s; }
+.tabletop .spill.out { opacity: 1; pointer-events: auto; visibility: visible; transform: none;
+  transition: filter .25s ease, transform .6s cubic-bezier(.2,.9,.3,1.15) var(--d, 0s), opacity .3s ease var(--d, 0s), visibility 0s; }
+.tabletop .obj.bag[aria-expanded="true"] .tag { opacity: 1; }
+
+/* Story card */
+.story-card {
+  border: 0; border-radius: 22px; padding: 28px 28px 26px; width: min(520px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px); color: var(--ink); box-shadow: 0 24px 70px rgba(30,32,39,.25);
+}
+.story-card::backdrop { background: rgba(30,32,39,.35); }
+.story-card .story-x {
+  position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--line); background: #fff; color: var(--ink-soft); cursor: pointer;
+}
+.story-card .story-hero { display: block; height: 120px; width: auto; max-width: 70%; margin: 0 auto 10px; object-fit: contain;
+  filter: drop-shadow(0 8px 12px rgba(30,32,39,.15)); }
+.story-card h3 { font-family: 'Epilogue', sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -.02em; margin: 6px 0 8px; text-align: center; }
+.story-card p { margin: 0 0 12px; }
+.story-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px !important; }
+.story-card .story-links { justify-content: center; }
+.bag-items { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+.bag-items li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; font-size: 14px; margin: 0; }
+.bag-items img { height: 84px; width: auto; filter: drop-shadow(0 6px 8px rgba(30,32,39,.14)); }
+.bag-items span { display: flex; flex-direction: column; gap: 2px; }
+.bag-items em { color: var(--ink-soft); }
+
+/* The short version */
+.short-version { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 24px; }
+.short-version > h2 { margin-top: 0; }
+.short-version .story h3 { font-family: 'Epilogue', sans-serif; font-weight: 700; font-size: 20px; margin: 28px 0 6px; }
+.short-version .bag-items img { height: 64px; }
+
+/* Phones: a taller table with its own scattered layout */
+@media (max-width: 760px) {
+  .tabletop { width: auto; margin: 8px -8px 24px; aspect-ratio: 3 / 5; }
+  .tabletop .obj { left: var(--mx); top: var(--my); width: var(--mw); }
+  .tabletop .tag { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .tabletop .obj, .tabletop .obj img, .tabletop .tag, .tabletop .spill, .tabletop .spill.out { transition: none; } }
