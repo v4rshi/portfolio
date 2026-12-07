@@ -68,14 +68,13 @@ main.article { max-width: var(--measure); margin: 0 auto; padding-top: 48px; pad
   padding: 72px 0 56px; border-bottom: 1px solid var(--line);
 }
 .hero img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; }
-.hero .greet { display: inline-block; cursor: default; }
-.hero .hello { font-family: 'Homemade Apple', cursive; font-weight: 400; font-size: 24px; letter-spacing: 0; color: var(--ink); margin: 0; line-height: 1.5; transition: color .25s ease; }
 .hero h1 {
   font-family: 'Homemade Apple', cursive; font-weight: 400; color: var(--ink);
   font-size: clamp(32px, 5.4vw, 56px); line-height: 1.45; letter-spacing: 0; margin: 4px 0 18px;
   position: relative; transition: color .25s ease;
 }
-.hero .greet:hover .hello, .hero .greet:hover h1 { color: var(--pink); }
+.hero h1.greet { display: inline-block; cursor: default; padding-right: .3em; }
+.hero h1.greet:hover { color: var(--pink); }
 .hero .type { position: relative; }
 .hero .type .ghost { visibility: hidden; }
 .hero .type .live { position: absolute; inset: 0; }
