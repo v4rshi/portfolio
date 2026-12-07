@@ -280,11 +280,11 @@ div.project { position: relative; }
 /* ---------- About: my things, in neat rows ---------- */
 .table-hint { text-align: center; color: var(--ink-soft); font-size: 15px; margin: -8px 0 8px; }
 .tiles {
-  display: grid; grid-template-columns: repeat(6, 1fr); gap: 34px 28px;
+  display: flex; flex-wrap: wrap; justify-content: center; --cols: 6; --gap: 28px; gap: 34px var(--gap);
   width: min(1040px, calc(100vw - 48px)); margin: 28px calc(50% - min(520px, 50vw - 24px)) 40px;
 }
 .tiles .obj {
-  display: block; text-decoration: none; position: relative; aspect-ratio: 1 / 1.08; min-width: 0; padding: 0; border: 0; background: none;
+  display: block; text-decoration: none; position: relative; flex: none; width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); aspect-ratio: 1 / 1.08; min-width: 0; padding: 0; border: 0; background: none;
   cursor: pointer; font: inherit; color: var(--ink);
 }
 .tiles .obj img, .article .tiles .obj img {
@@ -352,9 +352,9 @@ div.project { position: relative; }
 .short-version .bag-items img { height: 64px; }
 
 /* Tablets and phones: fewer columns */
-@media (max-width: 900px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 900px) { .tiles { --cols: 4; } }
 @media (max-width: 560px) {
-  .tiles { width: auto; margin: 16px 0 28px; grid-template-columns: repeat(3, 1fr); gap: 22px 14px; }
+  .tiles { width: auto; margin: 16px 0 28px; --cols: 3; --gap: 14px; gap: 22px var(--gap); }
   .tiles .tag { font-size: 11px; }
   .splay { width: auto; margin: 12px 0 28px; aspect-ratio: var(--mar, 3 / 4); }
   .splay .obj { left: var(--mx); top: var(--my); width: var(--mw); }

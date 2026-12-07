@@ -23,7 +23,8 @@ title: About me
   <button class="obj" data-story="photos" style="--r:-8deg;--ox:5px;--oy:5px;--s:0.94"><img src="images/about/camera-flat.webp" alt="" width="520" height="283"><span class="tag">photos</span></button>
   <button class="obj" data-story="travel" style="--r:6deg;--ox:-4px;--oy:-3px;--s:1"><img src="images/about/boarding-pass-flat.webp" alt="" width="520" height="211"><span class="tag">travel</span></button>
   <button class="obj" data-story="reading" style="--r:-5deg;--ox:3px;--oy:7px;--s:0.9"><img src="images/about/library-card-flat.webp" alt="" width="520" height="332"><span class="tag">reading</span></button>
-  <button class="obj" data-story="listening" style="--r:9deg;--ox:-3px;--oy:-2px;--s:0.9"><img src="images/about/ipod.webp" alt="" width="220" height="520"><span class="tag">music</span></button>
+  <button class="obj" data-story="listening" style="--r:9deg;--ox:-3px;--oy:-2px;--s:0.9"><img src="images/about/ipod.webp" alt="" width="220" height="520"><span class="tag">a playlist about me</span></button>
+  <button class="obj" data-story="playlist" style="--r:-7deg;--ox:2px;--oy:5px;--s:.82"><img src="images/about/airpods-flat.webp" alt="" width="520" height="390"><span class="tag">a playlist about me</span></button>
   <a class="obj" href="handbag.html" style="--r:-6deg;--ox:-3px;--oy:-5px;--s:1.02"><img src="images/about/handbag.webp" alt="" width="734" height="900"><span class="tag">what's in my bag</span></a>
   <a class="obj" href="makeup-bag.html" style="--r:7deg;--ox:4px;--oy:6px;--s:.94"><img src="images/about/makeup-bag-flat.webp" alt="" width="520" height="294"><span class="tag">makeup bag</span></a>
 </div>
@@ -44,10 +45,10 @@ title: About me
   </section>
 
   <section class="story" id="story-listening">
-    <h3>What I'm listening to</h3>
-    <p>Yes, I actually owned this red iPod. I also turned my own Spotify listening into a data project: a mood ring that reads the feeling in the songs I play.</p>
-    <p><em>Coming soon: a playlist about me.</em></p>
-    <p class="story-links"><a class="btn" href="mood_ring.html">Try the mood ring</a> <a class="btn" href="sentiment_analysis.html">How I built it</a></p>
+    <h3>A playlist about me</h3>
+    <p>Yes, I actually owned this red iPod.</p>
+    <p><em>Coming soon: a Spotify playlist about me.</em></p>
+    <!-- When the playlist is ready, add: <p class="story-links"><a class="btn" href="YOUR SPOTIFY LINK" target="_blank" rel="noopener">Listen on Spotify ↗</a></p> -->
   </section>
 
   <section class="story" id="story-photos">
@@ -60,6 +61,13 @@ title: About me
     <h3>Travel</h3>
     <p>Always ready for the next trip.</p>
     <p class="story-links"><a class="btn" href="https://v4rshi.github.io/travel_guide/" target="_blank" rel="noopener">My travel guide ↗</a></p>
+  </section>
+
+  <section class="story" id="story-playlist">
+    <h3>A playlist about me</h3>
+    <p><em>Coming soon on Spotify.</em></p>
+    <!-- When it's ready, swap the line above for:
+    <p class="story-links"><a class="btn" href="YOUR SPOTIFY LINK" target="_blank" rel="noopener">Listen on Spotify ↗</a></p> -->
   </section>
 
   <section class="story" id="story-reading">
