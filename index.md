@@ -3,7 +3,6 @@ layout: default
 ---
 
 <section class="hero">
-  <img src="images/circle_headshot.png" alt="Varshi Srinivas">
   <div>
     <div class="greet-row">
       <h1 class="greet type" data-type="hi! i'm varshi :)"><a href="about.html" aria-label="hi! i'm varshi :) About me"><span class="ghost" aria-hidden="true">hi! i'm varshi :)</span><span class="live" aria-hidden="true"><span class="typed">hi! i'm varshi :)</span><span class="caret"></span></span></a></h1>
