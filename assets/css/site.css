@@ -284,28 +284,44 @@ div.project { position: relative; }
   width: min(1040px, calc(100vw - 48px)); margin: 28px calc(50% - min(520px, 50vw - 24px)) 40px;
 }
 .tiles .obj {
-  position: relative; aspect-ratio: 1 / 1.08; min-width: 0; padding: 0; border: 0; background: none;
+  display: block; text-decoration: none; position: relative; aspect-ratio: 1 / 1.08; min-width: 0; padding: 0; border: 0; background: none;
   cursor: pointer; font: inherit; color: var(--ink);
 }
 .tiles .obj img, .article .tiles .obj img {
   position: absolute; left: 8%; top: 4%; width: 84%; height: 76%; max-width: none;
   margin: 0; border: 0; border-radius: 0; object-fit: contain;
   filter: drop-shadow(0 2px 2px rgba(30,32,39,.14)) drop-shadow(0 12px 14px rgba(30,32,39,.12));
+  transform: translate(var(--ox, 0), var(--oy, 0)) rotate(var(--r, 0deg)) scale(var(--s, 1));
   transition: transform .3s cubic-bezier(.2,.9,.3,1.2);
 }
 .article .story-card img, .article .bag-items img { border: 0; border-radius: 0; }
 .tiles .tag {
   position: absolute; left: 0; right: 0; bottom: 0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   font-family: 'Homemade Apple', cursive; font-size: 13px; line-height: 1.6; color: var(--ink);
-  background: none; border: 0; border-radius: 0; padding: 0; transition: color .2s ease;
+  background: none; border: 0; border-radius: 0; padding: 0; opacity: 0; transform: translateY(-4px); transition: opacity .2s ease, transform .2s ease;
 }
-.tiles .obj:hover img, .tiles .obj:focus-visible img { transform: translateY(-6px) scale(1.05); }
-.tiles .obj:hover .tag, .tiles .obj:focus-visible .tag, .tiles .obj.bag[aria-expanded="true"] .tag { color: #5d8a12; }
+.tiles .obj:hover img, .tiles .obj:focus-visible img { transform: translate(var(--ox, 0), calc(var(--oy, 0px) - 6px)) rotate(var(--r, 0deg)) scale(calc(var(--s, 1) * 1.05)); }
+.tiles .obj:hover .tag, .tiles .obj:focus-visible .tag { opacity: 1; transform: none; }
 .tiles .obj:focus-visible { outline: 2px dashed #9ACD32; outline-offset: 6px; border-radius: 12px; }
-/* Things inside a bag: hidden until the bag is clicked, then they pop out right after it. */
-.tiles .spill { display: none; }
-.tiles .spill.out { display: block; animation: tile-pop .45s cubic-bezier(.2,.9,.3,1.25) both; animation-delay: var(--d, 0s); }
-@keyframes tile-pop { from { opacity: 0; transform: scale(.6) translateY(10px); } to { opacity: 1; transform: none; } }
+/* A bag's own page: everything tipped out across the table */
+.splay { position: relative; width: min(1040px, calc(100vw - 48px)); margin: 20px calc(50% - min(520px, 50vw - 24px)) 40px; aspect-ratio: var(--ar, 16 / 10); }
+.splay .obj {
+  position: absolute; left: var(--x); top: var(--y); width: var(--w); padding: 0; border: 0; background: none; cursor: pointer; font: inherit;
+  filter: drop-shadow(0 2px 2px rgba(30,32,39,.15)) drop-shadow(0 14px 16px rgba(30,32,39,.13));
+}
+.splay .obj img, .article .splay .obj img { display: block; width: 100%; height: auto; margin: 0; border: 0; border-radius: 0; transform: rotate(var(--r)); transition: transform .3s cubic-bezier(.2,.9,.3,1.2); }
+.splay .obj:hover, .splay .obj:focus-visible { z-index: 5; }
+.splay .obj:hover img, .splay .obj:focus-visible img { transform: translateY(-6px) rotate(var(--r)) scale(1.04); }
+.splay .obj:focus-visible { outline: none; }
+.splay .obj:focus-visible img { outline: 2px dashed #9ACD32; outline-offset: 6px; }
+.splay .tag {
+  position: absolute; left: 50%; top: 100%; transform: translate(-50%, 4px); white-space: nowrap; pointer-events: none;
+  font-family: 'Homemade Apple', cursive; font-size: 13px; line-height: 1.6; color: var(--ink);
+  background: none; border: 0; border-radius: 0; padding: 0; opacity: 0; transition: opacity .2s ease;
+}
+.splay .obj:hover .tag, .splay .obj:focus-visible .tag { opacity: 1; }
+.about-header .kicker a { color: inherit; text-decoration: none; }
+.about-header .kicker a:hover { color: #5d8a12; }
 
 /* Story card */
 .story-card {
@@ -340,5 +356,8 @@ div.project { position: relative; }
 @media (max-width: 560px) {
   .tiles { width: auto; margin: 16px 0 28px; grid-template-columns: repeat(3, 1fr); gap: 22px 14px; }
   .tiles .tag { font-size: 11px; }
+  .splay { width: auto; margin: 12px 0 28px; aspect-ratio: var(--mar, 3 / 4); }
+  .splay .obj { left: var(--mx); top: var(--my); width: var(--mw); }
+  .splay .tag { font-size: 11px; }
 }
-@media (prefers-reduced-motion: reduce) { .tiles .obj img, .tiles .spill.out { transition: none; animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tiles .obj img, .tiles .tag, .splay .obj img { transition: none; } }
