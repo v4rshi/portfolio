@@ -11,19 +11,19 @@ title: About me
 <p class="table-hint">Click anything to get to know me.</p>
 
 <!-- MY THINGS. Each one opens the story with the matching id below (data-story="work" opens id="story-work").
-     They sit in rows in the order listed here. --r is the tilt, --ox/--oy nudge it off-centre, --s makes it a bit bigger or smaller.
+     They sit in rows in the order listed here: work first, then the fun stuff. --r is the tilt, --ox/--oy nudge it off-centre, --s makes it a bit bigger or smaller.
      The two bags link to their own pages: handbag.md and makeup-bag.md. -->
 <div class="tiles" id="tabletop">
-  <button class="obj" data-story="fashion" style="--r:-5deg;--ox:-4px;--oy:6px;--s:1"><img src="images/about/hoodie.webp" alt="" width="665" height="900"><span class="tag">fashion</span></button>
   <button class="obj" data-story="work" style="--r:4deg;--ox:6px;--oy:-4px;--s:0.96"><img src="images/about/macbook.webp" alt="" width="900" height="641"><span class="tag">what I do</span></button>
-  <button class="obj" data-story="writing" style="--r:-7deg;--ox:-2px;--oy:8px;--s:0.92"><img src="images/about/journal.webp" alt="" width="613" height="900"><span class="tag">writing</span></button>
-  <button class="obj" data-story="art" style="--r:5deg;--ox:4px;--oy:0px;--s:0.98"><img src="images/about/folio-flat.webp" alt="" width="900" height="651"><span class="tag">art</span></button>
-  <button class="obj" data-story="kitchen" style="--r:-3deg;--ox:-6px;--oy:4px;--s:1.02"><img src="images/about/le-creuset-flat.webp" alt="" width="900" height="697"><span class="tag">kitchen</span></button>
   <button class="obj" data-story="kaapi" style="--r:8deg;--ox:3px;--oy:-6px;--s:0.86"><img src="images/about/davara.webp" alt="" width="520" height="496"><span class="tag">kaapi klub</span></button>
-  <button class="obj" data-story="photos" style="--r:-8deg;--ox:5px;--oy:5px;--s:0.94"><img src="images/about/camera-flat.webp" alt="" width="520" height="283"><span class="tag">photos</span></button>
+  <button class="obj" data-story="writing" style="--r:-7deg;--ox:-2px;--oy:8px;--s:0.92"><img src="images/about/journal.webp" alt="" width="613" height="900"><span class="tag">writing</span></button>
   <button class="obj" data-story="travel" style="--r:6deg;--ox:-4px;--oy:-3px;--s:1"><img src="images/about/boarding-pass-flat.webp" alt="" width="520" height="211"><span class="tag">travel</span></button>
+  <button class="obj" data-story="art" style="--r:5deg;--ox:4px;--oy:0px;--s:0.98"><img src="images/about/folio-flat.webp" alt="" width="900" height="651"><span class="tag">art</span></button>
   <button class="obj" data-story="reading" style="--r:-5deg;--ox:3px;--oy:7px;--s:0.9"><img src="images/about/library-card-flat.webp" alt="" width="520" height="332"><span class="tag">reading</span></button>
+  <button class="obj" data-story="photos" style="--r:-8deg;--ox:5px;--oy:5px;--s:0.94"><img src="images/about/camera-flat.webp" alt="" width="520" height="283"><span class="tag">photos</span></button>
   <button class="obj" data-story="listening" style="--r:9deg;--ox:-3px;--oy:-2px;--s:0.9"><img src="images/about/ipod.webp" alt="" width="220" height="520"><span class="tag">a playlist about me</span></button>
+  <button class="obj" data-story="kitchen" style="--r:-3deg;--ox:-6px;--oy:4px;--s:1.02"><img src="images/about/le-creuset-flat.webp" alt="" width="900" height="697"><span class="tag">kitchen</span></button>
+  <button class="obj" data-story="fashion" style="--r:-5deg;--ox:-4px;--oy:6px;--s:1"><img src="images/about/hoodie.webp" alt="" width="665" height="900"><span class="tag">fashion</span></button>
   <a class="obj" href="handbag.html" style="--r:-6deg;--ox:-3px;--oy:-5px;--s:1.02"><img src="images/about/handbag.webp" alt="" width="734" height="900"><span class="tag">what's in my bag</span></a>
   <a class="obj" href="makeup-bag.html" style="--r:7deg;--ox:4px;--oy:6px;--s:.94"><img src="images/about/makeup-bag-flat.webp" alt="" width="520" height="294"><span class="tag">makeup bag</span></a>
 </div>
