@@ -27,7 +27,8 @@
       // getBoundingClientRect includes the current transform, so measure without it.
       var w = it.offsetWidth, h = it.offsetHeight;
       var ix = it.offsetLeft + w / 2, iy = it.offsetTop + h / 2;
-      var bx = bag.offsetLeft + bag.offsetWidth / 2, by = bag.offsetTop + bag.offsetHeight * 0.6;
+      // the bag's opening: just below the top of the bag body
+      var bx = bag.offsetLeft + bag.offsetWidth / 2, by = bag.offsetTop + bag.offsetHeight * 0.5;
       it.style.setProperty('--tx', (bx - ix) + 'px'); it.style.setProperty('--ty', (by - iy) + 'px');
     });
   }

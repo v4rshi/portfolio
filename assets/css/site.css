@@ -305,11 +305,12 @@ div.project { position: relative; }
   position: absolute; left: 50%; top: 100%; white-space: nowrap; pointer-events: none;
   transform: translate(-50%, 6px);
   font-family: 'Homemade Apple', cursive; font-size: 15px; line-height: 1.6; color: var(--ink);
-  background: rgba(255,255,255,.92); padding: 0 8px; border-radius: 6px; opacity: 0; transition: opacity .2s ease;
+  background: none; padding: 0; opacity: 0; transition: opacity .2s ease;
 }
 .tabletop .obj:hover .tag, .tabletop .obj:focus-visible .tag { opacity: 1; }
 /* Things inside a bag: tucked into it (JS works out where) until the bag is opened. */
 .tabletop .obj.bag { z-index: 3; }
+.tabletop .spill.out { z-index: 4; }
 .tabletop .spill { z-index: 2; opacity: 0; pointer-events: none; visibility: hidden;
   transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(.25);
   transition: filter .25s ease, transform .55s cubic-bezier(.2,.9,.3,1.15), opacity .35s ease, visibility 0s linear .55s; }
