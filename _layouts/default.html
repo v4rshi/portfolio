@@ -55,6 +55,18 @@
     })();
   </script>
   <script>
+    // Home page only: keep the top bar out of the way until you scroll past the hero buttons.
+    (function () {
+      var links = document.querySelector('.hero .links');
+      if (!links || !('IntersectionObserver' in window)) return;
+      document.body.classList.add('is-home');
+      new IntersectionObserver(function (entries) {
+        var e = entries[0];
+        document.body.classList.toggle('scrolled', !e.isIntersecting && e.boundingClientRect.top < 0);
+      }).observe(links);
+    })();
+  </script>
+  <script>
     // Click any chart marked .zoom to enlarge it; click again (or the backdrop) to close.
     document.addEventListener('DOMContentLoaded', function () {
       var box = document.createElement('div');

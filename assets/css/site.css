@@ -263,3 +263,16 @@ div.project { position: relative; }
 .post-header h1.about-hello a { color: var(--ink); text-decoration: none; border: 0; transition: color .25s ease; }
 .post-header h1.about-hello a:hover { color: #9ACD32; text-decoration: none; }
 .post-header.about-header { text-align: center; }
+
+/* ---------- Home: top bar appears once you scroll past the hero ---------- */
+.is-home .topbar {
+  position: fixed; left: 0; right: 0;
+  transform: translateY(-100%); opacity: 0; visibility: hidden;
+  transition: transform .3s ease, opacity .3s ease, visibility 0s linear .3s;
+}
+.is-home.scrolled .topbar {
+  transform: none; opacity: 1; visibility: visible;
+  transition: transform .3s ease, opacity .3s ease, visibility 0s;
+}
+#projects { scroll-margin-top: 88px; }
+@media (prefers-reduced-motion: reduce) { .is-home .topbar, .is-home.scrolled .topbar { transition: none; } }

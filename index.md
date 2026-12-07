@@ -13,6 +13,7 @@ layout: default
       <a class="btn primary" href="#projects">See projects</a>
       <a class="btn" href="about.html">About me</a>
       <a class="btn" href="https://drive.google.com/file/d/1aEIsk6zhlVCYyd0n1k4lEcuNgkFKHmJc/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/sriniv37/" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="btn" href="https://github.com/v4rshi" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="btn" href="mailto:battler_haft_0h@icloud.com">Email</a>
     </div>
