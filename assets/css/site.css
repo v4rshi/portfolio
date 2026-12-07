@@ -80,8 +80,8 @@ main.article { max-width: var(--measure); margin: 0 auto; padding-top: 48px; pad
 .hero h1.greet:hover, .hero .greet-row:has(.clickme:hover) h1.greet { color: var(--pink); }
 .hero h1.greet a:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; border-radius: 6px; }
 .clickme { display: flex; align-items: center; gap: 2px; color: var(--ink); text-decoration: none; border: 0; transform: rotate(4deg); transition: transform .25s ease, color .25s ease; }
-.clickme .arrow { width: 52px; height: 36px; flex: none; }
-.hero .clickme img { width: 96px; height: auto; display: block; border-radius: 0; object-fit: contain; }
+.clickme .arrow { width: 30px; height: 21px; flex: none; }
+.hero .clickme img { width: 52px; height: auto; display: block; border-radius: 0; object-fit: contain; }
 .clickme:hover, .greet-row:has(h1.greet:hover) .clickme { transform: rotate(-2deg) scale(1.05); color: var(--pink); }
 @media (prefers-reduced-motion: reduce) { .clickme { transition: none; } }
 .hero .type { position: relative; }
@@ -251,8 +251,8 @@ div.project { position: relative; }
   .nav a { padding: 5px 9px; font-size: 10px; }
   .hero { grid-template-columns: 1fr; gap: 20px; padding: 40px 0; text-align: left; }
   .hero img { width: 120px; height: 120px; }
-  .clickme .arrow { width: 34px; height: 24px; }
-  .hero .clickme img { width: 64px; height: auto; }
+  .clickme .arrow { width: 24px; height: 17px; }
+  .hero .clickme img { width: 40px; height: auto; }
   .projects { grid-template-columns: 1fr; }
   main.article { padding-top: 32px; }
 }
