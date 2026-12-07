@@ -24,7 +24,6 @@ title: About me
   <button class="obj" data-story="travel" style="--r:6deg;--ox:-4px;--oy:-3px;--s:1"><img src="images/about/boarding-pass-flat.webp" alt="" width="520" height="211"><span class="tag">travel</span></button>
   <button class="obj" data-story="reading" style="--r:-5deg;--ox:3px;--oy:7px;--s:0.9"><img src="images/about/library-card-flat.webp" alt="" width="520" height="332"><span class="tag">reading</span></button>
   <button class="obj" data-story="listening" style="--r:9deg;--ox:-3px;--oy:-2px;--s:0.9"><img src="images/about/ipod.webp" alt="" width="220" height="520"><span class="tag">a playlist about me</span></button>
-  <button class="obj" data-story="playlist" style="--r:-7deg;--ox:2px;--oy:5px;--s:.82"><img src="images/about/airpods-flat.webp" alt="" width="520" height="390"><span class="tag">a playlist about me</span></button>
   <a class="obj" href="handbag.html" style="--r:-6deg;--ox:-3px;--oy:-5px;--s:1.02"><img src="images/about/handbag.webp" alt="" width="734" height="900"><span class="tag">what's in my bag</span></a>
   <a class="obj" href="makeup-bag.html" style="--r:7deg;--ox:4px;--oy:6px;--s:.94"><img src="images/about/makeup-bag-flat.webp" alt="" width="520" height="294"><span class="tag">makeup bag</span></a>
 </div>
@@ -63,12 +62,6 @@ title: About me
     <p class="story-links"><a class="btn" href="https://v4rshi.github.io/travel_guide/" target="_blank" rel="noopener">My travel guide ↗</a></p>
   </section>
 
-  <section class="story" id="story-playlist">
-    <h3>A playlist about me</h3>
-    <p><em>Coming soon on Spotify.</em></p>
-    <!-- When it's ready, swap the line above for:
-    <p class="story-links"><a class="btn" href="YOUR SPOTIFY LINK" target="_blank" rel="noopener">Listen on Spotify ↗</a></p> -->
-  </section>
 
   <section class="story" id="story-reading">
     <h3>Reading</h3>
@@ -99,7 +92,6 @@ title: About me
       <li><img src="images/about/eadem.webp" alt="" width="118" height="520" loading="lazy"><span><b>Eadem</b></span></li>
       <li><img src="images/about/hand-cream.webp" alt="" width="174" height="520" loading="lazy"><span><b>Nonfiction Gaiac Flower hand cream</b></span></li>
       <li><img src="images/about/sanitizer.webp" alt="" width="341" height="520" loading="lazy"><span><b>Noshinku bergamot sanitizer</b></span></li>
-      <li><img src="images/about/airpods.webp" alt="" width="390" height="520" loading="lazy"><span><b>AirPods</b></span></li>
     </ul>
   </section>
 
