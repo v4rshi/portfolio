@@ -12,7 +12,7 @@ title: About me
 
 ## A little about me
 
-*Coming soon: who I am, where I'm from and what I care about.*
+<p>I'm most interested in where data meets food, fashion and all things creative, and I like building things I'd actually use, like my <a href="https://v4rshi.github.io/travel_guide/" target="_blank" rel="noopener">travel guide</a>. Away from the laptop I'm <a href="https://www.instagram.com/cafemonkii/" target="_blank" rel="noopener">experimenting in the kitchen</a>, and I built <a href="https://www.instagram.com/no.filter.kaapi.klub" target="_blank" rel="noopener">No Filter Kaapi Klub</a>, a community around my love of coffee and my South Indian culture.</p>
 
 ## What I do
 
@@ -20,7 +20,7 @@ I'm a data professional drawn to product, with most of my experience in retail a
 
 ## Off the clock
 
-*Coming soon: the kitchen, No Filter Kaapi Klub, travel and whatever I'm obsessed with this month.*
+*Coming soon: travel, favourite recipes and whatever I'm obsessed with this month.*
 
 ## Say hi
 

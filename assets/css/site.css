@@ -74,7 +74,7 @@ main.article { max-width: var(--measure); margin: 0 auto; padding-top: 48px; pad
   font-size: clamp(32px, 5.4vw, 56px); line-height: 1.45; letter-spacing: 0; margin: 4px 0 18px;
   position: relative; transition: color .25s ease;
 }
-.hero .greet-row { display: inline-block; position: relative; margin: 4px 0 18px; }
+.hero .greet-row { display: block; width: fit-content; position: relative; margin: 4px auto 18px; }
 .hero h1.greet { display: inline-block; padding-right: .3em; margin: 0; }
 .hero h1.greet a { color: inherit; text-decoration: none; border: 0; }
 .hero h1.greet:hover, .hero .greet-row:has(.clickme:hover) h1.greet { color: var(--pink); }
@@ -107,9 +107,6 @@ main.article { max-width: var(--measure); margin: 0 auto; padding-top: 48px; pad
 .hero p a:hover { text-decoration: none; color: var(--accent); }
 .links { display: flex; gap: 8px; flex-wrap: wrap; }
 .hero .links { justify-content: center; }
-.hero p.about-btn { margin: -6px auto 24px; }
-.hero p.about-btn a { border-bottom: 1px solid var(--line); color: var(--ink); }
-.hero p.about-btn a:hover { border-color: var(--pink); color: var(--pink); }
 .btn {
   display: inline-flex; align-items: center; gap: 6px;
   font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
