@@ -16,7 +16,7 @@ title: About me
 
 ## What I do
 
-*Coming soon: my work in data and analytics, and what draws me to product.*
+I'm a data professional drawn to product, with most of my experience in retail analytics, from asset protection to marketing.
 
 ## Off the clock
 

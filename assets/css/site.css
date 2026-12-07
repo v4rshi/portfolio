@@ -65,7 +65,7 @@ main.article { max-width: var(--measure); margin: 0 auto; padding-top: 48px; pad
 
 /* ---------- Home: hero ---------- */
 .hero {
-  display: block;
+  display: block; text-align: center;
   padding: 72px 0 56px; border-bottom: 1px solid var(--line);
 }
 .hero img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; }
@@ -74,13 +74,13 @@ main.article { max-width: var(--measure); margin: 0 auto; padding-top: 48px; pad
   font-size: clamp(32px, 5.4vw, 56px); line-height: 1.45; letter-spacing: 0; margin: 4px 0 18px;
   position: relative; transition: color .25s ease;
 }
-.hero .greet-row { display: flex; align-items: flex-start; gap: 2px; flex-wrap: wrap; margin: 4px 0 18px; }
+.hero .greet-row { display: inline-block; position: relative; margin: 4px 0 18px; }
 .hero h1.greet { display: inline-block; padding-right: .3em; margin: 0; }
 .hero h1.greet a { color: inherit; text-decoration: none; border: 0; }
 .hero h1.greet:hover, .hero .greet-row:has(.clickme:hover) h1.greet { color: var(--pink); }
 .hero h1.greet a:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; border-radius: 6px; }
 .clickme { display: flex; align-items: center; gap: 2px; color: var(--ink); text-decoration: none; border: 0; transform: rotate(4deg); transition: transform .25s ease, color .25s ease; }
-.clickme { margin-top: -14px; }
+.hero .clickme { position: absolute; left: 100%; top: -10px; margin-left: -4px; }
 .clickme .arrow { width: 22px; height: 15px; flex: none; align-self: flex-end; }
 .hero .clickme img { width: 38px; height: auto; display: block; border-radius: 0; object-fit: contain; }
 .clickme:hover, .greet-row:has(h1.greet:hover) .clickme { transform: rotate(-2deg) scale(1.05); color: var(--pink); }
@@ -97,7 +97,7 @@ main.article { max-width: var(--measure); margin: 0 auto; padding-top: 48px; pad
 .hero .hello .caret { width: .1em; }
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes fade { to { opacity: 0; } }
-.hero p { color: var(--ink-soft); max-width: 560px; margin: 0 0 20px; }
+.hero p { color: var(--ink-soft); max-width: 560px; margin: 0 auto 20px; }
 .hero p a { color: var(--ink); border-bottom: 1px solid var(--accent); }
 .hero p.looking {
   display: inline-block; font-size: 14px; color: var(--ink); margin: -4px 0 22px;
@@ -106,6 +106,10 @@ main.article { max-width: var(--measure); margin: 0 auto; padding-top: 48px; pad
 .hero p.looking strong { font-weight: 600; color: var(--accent); }
 .hero p a:hover { text-decoration: none; color: var(--accent); }
 .links { display: flex; gap: 8px; flex-wrap: wrap; }
+.hero .links { justify-content: center; }
+.hero p.about-btn { margin: -6px auto 24px; }
+.hero p.about-btn a { border-bottom: 1px solid var(--line); color: var(--ink); }
+.hero p.about-btn a:hover { border-color: var(--pink); color: var(--pink); }
 .btn {
   display: inline-flex; align-items: center; gap: 6px;
   font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
