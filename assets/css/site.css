@@ -353,4 +353,4 @@ div.project { position: relative; }
   .tabletop .obj { left: var(--mx); top: var(--my); width: var(--mw); }
 }
 @media (prefers-reduced-motion: reduce) { .tabletop .obj, .tabletop .obj img, .tabletop .ring, .tabletop .spill, .tabletop .spill.out { transition: none; } }
-@media (hover: none) { .tabletop .ring { display: none; } }
+@media (hover: none) and (pointer: coarse) { .tabletop .ring { display: none; } }
