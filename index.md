@@ -5,8 +5,10 @@ layout: default
 <section class="hero">
   <img src="images/circle_headshot.png" alt="Varshi Srinivas">
   <div>
+    <div class="greet">
     <p class="hello type" data-type="hi, I'm" aria-label="hi, I'm"><span class="ghost" aria-hidden="true">hi, I'm</span><span class="live" aria-hidden="true"><span class="typed">hi, I'm</span><span class="caret"></span></span></p>
     <h1 class="type" data-type="Varshi Srinivas" aria-label="Varshi Srinivas"><span class="ghost" aria-hidden="true">Varshi Srinivas</span><span class="live" aria-hidden="true"><span class="typed">Varshi Srinivas</span><span class="caret"></span></span></h1>
+    </div>
     <p>I'm a data professional drawn to product, with most of my experience in retail analytics, from asset protection to marketing. I'm most interested in where data meets food, fashion and all things creative, and I like building things I'd actually use, like my <a href="https://v4rshi.github.io/travel_guide/" target="_blank" rel="noopener">travel guide</a>. Away from the laptop I'm <a href="https://www.instagram.com/cafemonkii/" target="_blank" rel="noopener">experimenting in the kitchen</a>, and I built <a href="https://www.instagram.com/no.filter.kaapi.klub" target="_blank" rel="noopener">No Filter Kaapi Klub</a>, a community around my love of coffee and my South Indian culture.</p>
     <p class="looking"><strong>Looking for:</strong> product-focused data and analytics roles.</p>
     <div class="links">
