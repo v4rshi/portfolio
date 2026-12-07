@@ -261,4 +261,4 @@ div.project { position: relative; }
 /* ---------- About ---------- */
 .post-header h1.about-hello { font-family: 'Homemade Apple', cursive; font-weight: 400; letter-spacing: 0; line-height: 1.45; }
 .post-header h1.about-hello a { color: var(--ink); text-decoration: none; border: 0; transition: color .25s ease; }
-.post-header h1.about-hello a:hover { color: var(--pink); text-decoration: none; }
+.post-header h1.about-hello a:hover { color: #9ACD32; text-decoration: none; }
