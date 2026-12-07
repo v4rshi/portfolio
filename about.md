@@ -10,29 +10,29 @@ title: About me
 
 <p class="table-hint">Click anything to get to know me.</p>
 
-<!-- THE TILES. Each tile opens the story with the matching id below (data-story="work" opens id="story-work").
-     Tile size: t-2x3 = 2 wide, 3 tall; t-2x2; t-2x1; t-1x2; no class = 1 x 1. --r is the little tilt.
-     Tiles with data-bag stay hidden until you click their bag; edit data-title / data-note to change the card text. -->
+<!-- MY THINGS. Each one opens the story with the matching id below (data-story="work" opens id="story-work").
+     They sit in neat rows, all the same size, in the order listed here.
+     Things with data-bag stay hidden until you click their bag; edit data-title / data-note to change the card text. -->
 <div class="tiles" id="tabletop">
-  <button class="obj t-2x3" data-story="fashion" style="--r:-3deg"><img src="images/about/hoodie.webp" alt="" width="665" height="900"><span class="tag">fashion</span></button>
-  <button class="obj t-2x2" data-story="work" style="--r:-4deg"><img src="images/about/macbook.webp" alt="" width="900" height="641"><span class="tag">what I do</span></button>
-  <button class="obj t-2x2" data-story="kitchen" style="--r:6deg"><img src="images/about/le-creuset-flat.webp" alt="" width="900" height="697"><span class="tag">kitchen</span></button>
-  <button class="obj" data-story="kaapi" style="--r:0deg"><img src="images/about/davara.webp" alt="" width="520" height="496"><span class="tag">kaapi klub</span></button>
-  <button class="obj" data-story="photos" style="--r:-6deg"><img src="images/about/camera-flat.webp" alt="" width="520" height="283"><span class="tag">photos</span></button>
-  <button class="obj t-2x1" data-story="art" style="--r:-2deg"><img src="images/about/folio-flat.webp" alt="" width="900" height="651"><span class="tag">art</span></button>
-  <button class="obj t-1x2" data-story="writing" style="--r:5deg"><img src="images/about/journal.webp" alt="" width="613" height="900"><span class="tag">writing</span></button>
-  <button class="obj t-2x2 bag" data-bag-toggle="handbag" data-story="handbag" style="--r:-5deg"><img src="images/about/handbag.webp" alt="" width="734" height="900"><span class="tag">what's in my bag</span></button>
-  <button class="obj spill" data-bag="handbag" data-title="Diptyque Olène" data-note="Always in my bag." style="--r:8deg"><img src="images/about/perfume.webp" alt="" width="307" height="520"><span class="tag">perfume</span></button>
-  <button class="obj spill" data-bag="handbag" data-title="AirPods" data-note="Always in my bag." style="--r:-8deg"><img src="images/about/airpods.webp" alt="" width="390" height="520"><span class="tag">AirPods</span></button>
-  <button class="obj spill" data-bag="handbag" data-title="Noshinku bergamot sanitizer" data-note="Always in my bag." style="--r:6deg"><img src="images/about/sanitizer.webp" alt="" width="341" height="520"><span class="tag">sanitizer</span></button>
-  <button class="obj spill" data-bag="handbag" data-title="Nonfiction Gaiac Flower hand cream" data-note="Always in my bag." style="--r:-35deg"><img src="images/about/hand-cream.webp" alt="" width="174" height="520"><span class="tag">hand cream</span></button>
-  <button class="obj spill" data-bag="handbag" data-title="Eadem" data-note="Always in my bag." style="--r:30deg"><img src="images/about/eadem.webp" alt="" width="118" height="520"><span class="tag">Eadem</span></button>
-  <button class="obj t-2x1" data-story="travel" style="--r:-4deg"><img src="images/about/boarding-pass-flat.webp" alt="" width="520" height="211"><span class="tag">travel</span></button>
-  <button class="obj" data-story="listening" style="--r:-7deg"><img src="images/about/ipod.webp" alt="" width="220" height="520"><span class="tag">music</span></button>
-  <button class="obj" data-story="reading" style="--r:8deg"><img src="images/about/library-card.webp" alt="" width="332" height="520"><span class="tag">reading</span></button>
-  <button class="obj t-2x1 bag" data-bag-toggle="makeup" data-story="makeup" style="--r:3deg"><img src="images/about/makeup-bag-flat.webp" alt="" width="520" height="294"><span class="tag">makeup bag</span></button>
-  <button class="obj spill" data-bag="makeup" data-title="Too Faced Born This Way concealer" data-note="In my makeup bag." style="--r:-12deg"><img src="images/about/concealer.webp" alt="" width="158" height="520"><span class="tag">concealer</span></button>
-  <button class="obj spill" data-bag="makeup" data-title="e.l.f. lip oil" data-note="In my makeup bag." style="--r:14deg"><img src="images/about/lip-oil.webp" alt="" width="189" height="520"><span class="tag">lip oil</span></button>
+  <button class="obj" data-story="fashion"><img src="images/about/hoodie.webp" alt="" width="665" height="900"><span class="tag">fashion</span></button>
+  <button class="obj" data-story="work"><img src="images/about/macbook.webp" alt="" width="900" height="641"><span class="tag">what I do</span></button>
+  <button class="obj" data-story="writing"><img src="images/about/journal.webp" alt="" width="613" height="900"><span class="tag">writing</span></button>
+  <button class="obj" data-story="art"><img src="images/about/folio-flat.webp" alt="" width="900" height="651"><span class="tag">art</span></button>
+  <button class="obj" data-story="kitchen"><img src="images/about/le-creuset-flat.webp" alt="" width="900" height="697"><span class="tag">kitchen</span></button>
+  <button class="obj" data-story="kaapi"><img src="images/about/davara.webp" alt="" width="520" height="496"><span class="tag">kaapi klub</span></button>
+  <button class="obj" data-story="photos"><img src="images/about/camera-flat.webp" alt="" width="520" height="283"><span class="tag">photos</span></button>
+  <button class="obj" data-story="travel"><img src="images/about/boarding-pass-flat.webp" alt="" width="520" height="211"><span class="tag">travel</span></button>
+  <button class="obj" data-story="reading"><img src="images/about/library-card-flat.webp" alt="" width="520" height="332"><span class="tag">reading</span></button>
+  <button class="obj" data-story="listening"><img src="images/about/ipod.webp" alt="" width="220" height="520"><span class="tag">music</span></button>
+  <button class="obj bag" data-bag-toggle="handbag" data-story="handbag"><img src="images/about/handbag.webp" alt="" width="734" height="900"><span class="tag">what's in my bag</span></button>
+  <button class="obj spill" data-bag="handbag" data-title="Diptyque Olène" data-note="Always in my bag."><img src="images/about/perfume.webp" alt="" width="307" height="520"><span class="tag">perfume</span></button>
+  <button class="obj spill" data-bag="handbag" data-title="AirPods" data-note="Always in my bag."><img src="images/about/airpods-flat.webp" alt="" width="520" height="390"><span class="tag">AirPods</span></button>
+  <button class="obj spill" data-bag="handbag" data-title="Noshinku bergamot sanitizer" data-note="Always in my bag."><img src="images/about/sanitizer.webp" alt="" width="341" height="520"><span class="tag">sanitizer</span></button>
+  <button class="obj spill" data-bag="handbag" data-title="Nonfiction Gaiac Flower hand cream" data-note="Always in my bag."><img src="images/about/hand-cream.webp" alt="" width="174" height="520"><span class="tag">hand cream</span></button>
+  <button class="obj spill" data-bag="handbag" data-title="Eadem" data-note="Always in my bag."><img src="images/about/eadem.webp" alt="" width="118" height="520"><span class="tag">Eadem</span></button>
+  <button class="obj bag" data-bag-toggle="makeup" data-story="makeup"><img src="images/about/makeup-bag-flat.webp" alt="" width="520" height="294"><span class="tag">makeup bag</span></button>
+  <button class="obj spill" data-bag="makeup" data-title="Too Faced Born This Way concealer" data-note="In my makeup bag."><img src="images/about/concealer.webp" alt="" width="158" height="520"><span class="tag">concealer</span></button>
+  <button class="obj spill" data-bag="makeup" data-title="e.l.f. lip oil" data-note="In my makeup bag."><img src="images/about/lip-oil.webp" alt="" width="189" height="520"><span class="tag">lip oil</span></button>
 </div>
 
 <!-- THE STORIES. Hidden on the page; clicking an object on the table shows its section in a card.
