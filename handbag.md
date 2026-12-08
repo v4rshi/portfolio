@@ -16,7 +16,7 @@ title: What's in my bag
   <button class="obj" data-title="Nonfiction Gaiac Flower hand cream" data-note="Always in my bag." style="--x:42%;--y:30%;--w:6%;--r:16deg;--mx:44%;--my:32%;--mw:13%"><img src="images/about/hand-cream.webp" alt="" width="174" height="520"><span class="tag">Nonfiction hand cream</span></button>
   <button class="obj" data-title="Noshinku bergamot sanitizer" data-note="Always in my bag." style="--x:58%;--y:14%;--w:9%;--r:-7deg;--mx:66%;--my:8%;--mw:20%"><img src="images/about/sanitizer.webp" alt="" width="341" height="520"><span class="tag">Noshinku sanitizer</span></button>
   <button class="obj" data-title="Eadem" data-note="Always in my bag." style="--x:80%;--y:20%;--w:4%;--r:-84deg;--mx:24%;--my:64%;--mw:8%"><img src="images/about/eadem.webp" alt="" width="118" height="520"><span class="tag">Eadem</span></button>
-  <button class="obj" data-title="AirPods" data-note="What I'm listening to." data-href="https://open.spotify.com/playlist/4XMNP8gsmiPb4BaQsh7j4q" data-label="A playlist about me on Spotify ↗" style="--x:54%;--y:58%;--w:9%;--r:11deg;--mx:64%;--my:62%;--mw:22%"><img src="images/about/airpods-flat.webp" alt="" width="520" height="390"><span class="tag">AirPods</span></button>
+  <button class="obj" data-title="AirPods" data-note="What I'm listening to." data-href="https://open.spotify.com/playlist/4XMNP8gsmiPb4BaQsh7j4q" data-label="A get to know me playlist ↗" style="--x:54%;--y:58%;--w:9%;--r:11deg;--mx:64%;--my:62%;--mw:22%"><img src="images/about/airpods-flat.webp" alt="" width="520" height="390"><span class="tag">AirPods</span></button>
 </div>
 
 <dialog class="story-card" id="storyCard" aria-labelledby="storyCardTitle">

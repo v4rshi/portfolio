@@ -327,18 +327,20 @@ div.project { position: relative; }
 .playlist-embed { max-width: 720px; margin: 20px auto 8px; }
 .playlist-embed iframe, .article .playlist-embed iframe { display: block; width: 100%; height: 352px; border: 0; border-radius: 12px; box-shadow: none; background: none; }
 h2.challenge-title, .article h2.challenge-title { text-align: center; font-family: 'Homemade Apple', cursive; font-weight: 400; font-size: 24px; letter-spacing: 0; line-height: 1.6; margin: 48px 0 24px; }
-.song-challenge { list-style: none; padding: 0; margin: 0 0 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 32px; }
-.song-challenge li { margin: 0; text-align: center; line-height: 1.4; color: var(--ink); }
-.song-challenge .day { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #5d8a12; margin-bottom: 4px; }
-.song-challenge .prompt { display: block; font-size: 14px; color: var(--ink-soft); }
-.song-challenge .song { display: block; margin-top: 8px; font-size: 15px; }
-.song-challenge .song b { display: block; font-weight: 700; }
-.song-challenge .artist { display: block; font-size: 13px; color: var(--ink-soft); }
+.song-challenge { list-style: none; padding: 0; margin: 0 auto 48px; max-width: 760px; }
+.song-challenge li { display: grid; grid-template-columns: 64px 1fr auto; align-items: baseline; gap: 16px; margin: 0; padding: 11px 0; border-bottom: 1px solid var(--line); line-height: 1.4; }
+.song-challenge .day { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #5d8a12; white-space: nowrap; }
+.song-challenge .prompt { font-size: 15px; color: var(--ink-soft); }
+.song-challenge .song { font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none; text-align: right; }
+.song-challenge .song:hover { color: #5d8a12; text-decoration: underline; }
+.song-challenge .artist { font-weight: 400; color: var(--ink-soft); }
 @media (max-width: 560px) {
   .playlist-embed { margin-top: 12px; }
   .playlist-embed iframe, .article .playlist-embed iframe { height: 152px; }
   h2.challenge-title, .article h2.challenge-title { font-size: 18px; margin: 36px 0 18px; }
-  .song-challenge { grid-template-columns: 1fr; gap: 24px; max-width: 320px; margin-left: auto; margin-right: auto; }
+  .song-challenge li { grid-template-columns: 52px 1fr; gap: 2px 12px; padding: 12px 0; }
+  .song-challenge .prompt { font-size: 14px; }
+  .song-challenge .song { grid-column: 2; text-align: left; font-size: 14px; }
 }
 
 /* Story card */

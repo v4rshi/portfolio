@@ -21,7 +21,7 @@ title: About me
   <button class="obj" data-story="art" style="--r:5deg;--ox:4px;--oy:0px;--s:0.98"><img src="images/about/folio-flat.webp" alt="" width="900" height="651"><span class="tag">art</span></button>
   <button class="obj" data-story="reading" style="--r:-5deg;--ox:3px;--oy:7px;--s:0.9"><img src="images/about/library-card-flat.webp" alt="" width="520" height="332"><span class="tag">reading</span></button>
   <button class="obj" data-story="photos" style="--r:-8deg;--ox:5px;--oy:5px;--s:0.94"><img src="images/about/camera-flat.webp" alt="" width="520" height="283"><span class="tag">photos</span></button>
-  <a class="obj" href="playlist.html" style="--r:9deg;--ox:-3px;--oy:-2px;--s:0.9"><img src="images/about/ipod.webp" alt="" width="220" height="520"><span class="tag">a playlist about me</span></a>
+  <a class="obj" href="playlist.html" style="--r:9deg;--ox:-3px;--oy:-2px;--s:0.9"><img src="images/about/ipod.webp" alt="" width="220" height="520"><span class="tag">a get to know me playlist</span></a>
   <button class="obj" data-story="kitchen" style="--r:-3deg;--ox:-6px;--oy:4px;--s:1.02"><img src="images/about/le-creuset-flat.webp" alt="" width="900" height="697"><span class="tag">kitchen</span></button>
   <button class="obj" data-story="fashion" style="--r:-5deg;--ox:-4px;--oy:6px;--s:1"><img src="images/about/hoodie.webp" alt="" width="665" height="900"><span class="tag">fashion</span></button>
   <a class="obj" href="handbag.html" style="--r:-6deg;--ox:-3px;--oy:-5px;--s:1.02"><img src="images/about/handbag.webp" alt="" width="734" height="900"><span class="tag">what's in my bag</span></a>
