@@ -9,21 +9,21 @@ title: About me
   <div class="ring-title">
     <p class="kicker">About me</p>
     <h1 class="about-hello"><a href="https://open.spotify.com/track/54NKQs61TmuhHAqnhrHXa7?si=9fcc554ebad14755" target="_blank" rel="noopener" title="Play on Spotify">hi, it's me back again</a></h1>
-    <p class="ring-sub">click around to get to know me :)</p>
+    <p class="ring-sub">click around to get to know me :)<span class="drag-hint"> or drag things around</span></p>
   </div>
-  <button class="obj" data-story="who" style="--r:-6deg;--ox:2px;--oy:3px;--s:1;--cx:70%;--cy:17%;--cw:9.5%"><img src="images/about/varshi-instax.webp" alt="Varshi in front of the Conservatory of Flowers in Golden Gate Park" width="571" height="900"><span class="tag">who is varshi</span></button>
-  <button class="obj" data-story="work" style="--r:4deg;--ox:6px;--oy:-4px;--s:0.96;--cx:50%;--cy:14%;--cw:17%"><img src="images/about/macbook.webp" alt="" width="900" height="641"><span class="tag">resume &amp; work</span></button>
-  <button class="obj" data-story="kaapi" style="--r:8deg;--ox:3px;--oy:-6px;--s:0.86;--cx:44%;--cy:87%;--cw:7%"><img src="images/about/davara.webp" alt="" width="520" height="496"><span class="tag">kaapi klub</span></button>
-  <button class="obj" data-story="writing" style="--r:-7deg;--ox:-2px;--oy:8px;--s:0.92;--cx:14%;--cy:23%;--cw:8.5%"><img src="images/about/journal.webp" alt="" width="613" height="900"><span class="tag">writing</span></button>
-  <button class="obj" data-story="travel" style="--r:6deg;--ox:-4px;--oy:-3px;--s:1;--cx:58%;--cy:88%;--cw:12%"><img src="images/about/boarding-pass-flat.webp" alt="" width="520" height="211"><span class="tag">travel</span></button>
-  <button class="obj" data-story="art" style="--r:5deg;--ox:4px;--oy:0px;--s:0.98;--cx:31%;--cy:15%;--cw:11%"><img src="images/about/folio-flat.webp" alt="" width="900" height="651"><span class="tag">art</span></button>
-  <button class="obj" data-story="reading" style="--r:-5deg;--ox:3px;--oy:7px;--s:0.9;--cx:8%;--cy:50%;--cw:7.5%"><img src="images/about/library-card-flat.webp" alt="" width="520" height="332"><span class="tag">reading</span></button>
-  <button class="obj" data-story="photos" style="--r:-8deg;--ox:5px;--oy:5px;--s:0.94;--cx:29%;--cy:85%;--cw:10%"><img src="images/about/camera-flat.webp" alt="" width="520" height="283"><span class="tag">photos</span></button>
-  <a class="obj" href="playlist.html" style="--r:9deg;--ox:-3px;--oy:-2px;--s:0.9;--cx:91%;--cy:52%;--cw:4.2%"><img src="images/about/ipod.webp" alt="" width="220" height="520"><span class="tag">a get to know me playlist</span></a>
-  <button class="obj" data-story="kitchen" style="--r:-3deg;--ox:-6px;--oy:4px;--s:1.02;--cx:87%;--cy:26%;--cw:12.5%"><img src="images/about/le-creuset-flat.webp" alt="" width="900" height="697"><span class="tag">kitchen</span></button>
-  <button class="obj" data-story="fashion" style="--r:-5deg;--ox:-4px;--oy:6px;--s:1;--cx:14%;--cy:76%;--cw:12%"><img src="images/about/hoodie.webp" alt="" width="665" height="900"><span class="tag">fashion</span></button>
-  <a class="obj" href="handbag.html" style="--r:-6deg;--ox:-3px;--oy:-5px;--s:1.02;--cx:85%;--cy:78%;--cw:12%"><img src="images/about/handbag.webp" alt="" width="734" height="900"><span class="tag">what's in my bag</span></a>
-  <a class="obj" href="makeup-bag.html" style="--r:7deg;--ox:4px;--oy:6px;--s:.94;--cx:71%;--cy:71%;--cw:8.5%"><img src="images/about/makeup-bag-flat.webp" alt="" width="520" height="294"><span class="tag">makeup bag</span></a>
+  <button class="obj" data-story="who" style="--r:-6deg;--ox:2px;--oy:3px;--s:1;--cx:44%;--cy:16%;--cw:9%"><img src="images/about/varshi-instax.webp" alt="Varshi in front of the Conservatory of Flowers in Golden Gate Park" width="571" height="900"><span class="tag">who is varshi</span></button>
+  <button class="obj" data-story="work" style="--r:4deg;--ox:6px;--oy:-4px;--s:0.96;--cx:58%;--cy:15%;--cw:16%"><img src="images/about/macbook.webp" alt="" width="900" height="641"><span class="tag">resume &amp; work</span></button>
+  <button class="obj" data-story="kaapi" style="--r:8deg;--ox:3px;--oy:-6px;--s:0.86;--cx:32%;--cy:22%;--cw:6.5%"><img src="images/about/davara.webp" alt="" width="520" height="496"><span class="tag">kaapi klub</span></button>
+  <button class="obj" data-story="writing" style="--r:-7deg;--ox:-2px;--oy:8px;--s:0.92;--cx:21%;--cy:38%;--cw:8%"><img src="images/about/journal.webp" alt="" width="613" height="900"><span class="tag">writing</span></button>
+  <button class="obj" data-story="travel" style="--r:6deg;--ox:-4px;--oy:-3px;--s:1;--cx:74%;--cy:26%;--cw:11.5%"><img src="images/about/boarding-pass-flat.webp" alt="" width="520" height="211"><span class="tag">travel</span></button>
+  <button class="obj" data-story="art" style="--r:5deg;--ox:4px;--oy:0px;--s:0.98;--cx:19%;--cy:60%;--cw:10%"><img src="images/about/folio-flat.webp" alt="" width="900" height="651"><span class="tag">art</span></button>
+  <button class="obj" data-story="reading" style="--r:-5deg;--ox:3px;--oy:7px;--s:0.9;--cx:27%;--cy:80%;--cw:7%"><img src="images/about/library-card-flat.webp" alt="" width="520" height="332"><span class="tag">reading</span></button>
+  <button class="obj" data-story="photos" style="--r:-8deg;--ox:5px;--oy:5px;--s:0.94;--cx:40%;--cy:84%;--cw:9%"><img src="images/about/camera-flat.webp" alt="" width="520" height="283"><span class="tag">photos</span></button>
+  <a class="obj" href="playlist.html" style="--r:9deg;--ox:-3px;--oy:-2px;--s:0.9;--cx:82%;--cy:63%;--cw:4%"><img src="images/about/ipod.webp" alt="" width="220" height="520"><span class="tag">a get to know me playlist</span></a>
+  <button class="obj" data-story="kitchen" style="--r:-3deg;--ox:-6px;--oy:4px;--s:1.02;--cx:80%;--cy:43%;--cw:11%"><img src="images/about/le-creuset-flat.webp" alt="" width="900" height="697"><span class="tag">kitchen</span></button>
+  <button class="obj" data-story="fashion" style="--r:-5deg;--ox:-4px;--oy:6px;--s:1;--cx:53%;--cy:82%;--cw:10.5%"><img src="images/about/hoodie.webp" alt="" width="665" height="900"><span class="tag">fashion</span></button>
+  <a class="obj" href="handbag.html" style="--r:-6deg;--ox:-3px;--oy:-5px;--s:1.02;--cx:66%;--cy:80%;--cw:11%"><img src="images/about/handbag.webp" alt="" width="734" height="900"><span class="tag">what's in my bag</span></a>
+  <a class="obj" href="makeup-bag.html" style="--r:7deg;--ox:4px;--oy:6px;--s:.94;--cx:79%;--cy:76%;--cw:8%"><img src="images/about/makeup-bag-flat.webp" alt="" width="520" height="294"><span class="tag">makeup bag</span></a>
 </div>
 
 <!-- THE STORIES. Hidden on the page; clicking an object on the table shows its section in a card.

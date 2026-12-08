@@ -52,6 +52,41 @@
     if (obj.classList.contains('bag')) { setBag(obj, obj.getAttribute('aria-expanded') !== 'true'); return; }
     openCard(obj);
   });
+  // On a computer, things in the ring can be picked up and moved around. A drag doesn't count as a click.
+  var desk = window.matchMedia('(min-width: 901px) and (pointer: fine)');
+  var held = null, sx = 0, sy = 0, sl = 0, st = 0, moved = false, justDragged = false, top = 10;
+  function setupDrag() {
+    var on = desk.matches && grid.classList.contains('ring');
+    grid.classList.toggle('can-drag', on);
+    if (!on) grid.querySelectorAll('.obj').forEach(function (o) { o.style.left = ''; o.style.top = ''; o.style.zIndex = ''; });
+  }
+  setupDrag();
+  if (desk.addEventListener) desk.addEventListener('change', setupDrag);
+  grid.addEventListener('pointerdown', function (e) {
+    if (!grid.classList.contains('can-drag') || e.button !== 0) return;
+    var obj = e.target.closest('.obj'); if (!obj) return;
+    held = obj; moved = false; sx = e.clientX; sy = e.clientY;
+    sl = parseFloat(getComputedStyle(obj).left); st = parseFloat(getComputedStyle(obj).top);
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!held) return;
+    var dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!moved && Math.abs(dx) + Math.abs(dy) < 6) return;
+    if (!moved) { moved = true; held.classList.add('dragging'); held.style.zIndex = ++top; try { held.setPointerCapture(e.pointerId); } catch (err) {} }
+    var W = grid.clientWidth, H = grid.clientHeight;
+    var x = Math.max(2, Math.min(98, (sl + dx) / W * 100)), y = Math.max(2, Math.min(98, (st + dy) / H * 100));
+    held.style.left = x + '%'; held.style.top = y + '%';
+  });
+  window.addEventListener('pointerup', function () {
+    if (!held) return;
+    held.classList.remove('dragging');
+    if (moved) { justDragged = true; setTimeout(function () { justDragged = false; }, 0); }
+    held = null;
+  });
+  // swallow the click that follows a drag (so moving the iPod doesn't open the playlist)
+  grid.addEventListener('click', function (e) { if (justDragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+  grid.addEventListener('dragstart', function (e) { if (grid.classList.contains('can-drag')) e.preventDefault(); });
+
   if (card) card.addEventListener('click', function (e) {
     if (e.target === card || e.target.closest('.story-x')) card.close();
   });
