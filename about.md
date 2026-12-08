@@ -2,15 +2,18 @@
 title: About me
 ---
 
-<!-- MY THINGS. On a computer they sit in a loose ring around the title: --cx/--cy is each one's centre and --cw its width (percent of the area).
-     On phones they stack in rows in the order listed here. --r is the tilt, --ox/--oy nudge it, --s makes it a bit bigger or smaller.
-     Each one opens the story with the matching id below (data-story="work" opens id="story-work"). The bags, the iPod and the green folder (resume.md) link to their own pages. -->
-<div class="tiles ring" id="tabletop">
-  <div class="ring-title">
-    <p class="kicker">About me</p>
-    <h1 class="about-hello"><a href="https://open.spotify.com/track/54NKQs61TmuhHAqnhrHXa7?si=9fcc554ebad14755" target="_blank" rel="noopener" title="Play on Spotify">hi, it's me back again</a></h1>
-    <p class="ring-sub">click around to get to know me :)<span class="drag-hint"> or drag things around</span></p>
-  </div>
+<header class="post-header about-header">
+  <p class="kicker">About me</p>
+  <h1 class="about-hello"><a href="https://open.spotify.com/track/54NKQs61TmuhHAqnhrHXa7?si=9fcc554ebad14755" target="_blank" rel="noopener" title="Play on Spotify">hi, it's me back again</a></h1>
+  <p class="meta">Data, product, food, fashion and all things creative</p>
+</header>
+
+<p class="table-hint">Click anything to get to know me.</p>
+
+<!-- MY THINGS. They sit in rows in the order listed here. --r is the tilt, --ox/--oy nudge it off-centre, --s makes it a bit bigger or smaller.
+     (--cx/--cy/--cw are left over from the ring layout and do nothing now.)
+     Each one opens the story with the matching id below (data-story="work" opens id="story-work"). The bags, the iPod and the green folder link to their own pages. -->
+<div class="tiles" id="tabletop">
   <button class="obj" data-story="who" style="--r:-6deg;--ox:2px;--oy:3px;--s:1;--cx:56.7%;--cy:13.7%;--cw:7.6%"><img src="images/about/varshi-instax.webp" alt="Varshi in front of the Conservatory of Flowers in Golden Gate Park" width="571" height="900"><span class="tag">who is varshi</span></button>
   <button class="obj" data-story="work" style="--r:4deg;--ox:6px;--oy:-4px;--s:0.96;--cx:69.7%;--cy:19.0%;--cw:12.5%"><img src="images/about/macbook-upright.webp" alt="" width="900" height="641"><span class="tag">what I do</span></button>
   <a class="obj file" href="resume.html" style="--r:-3deg;--ox:0px;--oy:0px;--s:1;--cx:30.4%;--cy:19.0%;--cw:11.5%"><img src="images/about/resume-folder.webp" alt="" width="600" height="507"><span class="tag">v_srini_resume</span></a>
