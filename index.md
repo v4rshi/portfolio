@@ -3,6 +3,15 @@ layout: default
 ---
 
 <section class="hero">
+  <!-- A few things from my About page, scattered around the greeting. Each one links to About.
+       --l/--t/--rt place it (from the left, top or right), --w is its width, --r its tilt. -->
+  <div class="hero-things" aria-hidden="true">
+    <a href="about.html" tabindex="-1" style="--l:1%;--t:16%;--w:150px;--r:-8deg"><img src="images/about/macbook.webp" alt="" width="900" height="641"></a>
+    <a href="about.html" tabindex="-1" style="--l:10%;--t:64%;--w:104px;--r:10deg"><img src="images/about/camera-flat.webp" alt="" width="520" height="283"></a>
+    <a href="about.html" tabindex="-1" style="--rt:2%;--t:12%;--w:128px;--r:7deg"><img src="images/about/le-creuset-flat.webp" alt="" width="900" height="697"></a>
+    <a href="about.html" tabindex="-1" style="--rt:13%;--t:58%;--w:70px;--r:-7deg"><img src="images/about/varshi-instax.webp" alt="" width="571" height="900"></a>
+    <a href="about.html" tabindex="-1" style="--rt:1%;--t:66%;--w:40px;--r:12deg"><img src="images/about/ipod.webp" alt="" width="220" height="520"></a>
+  </div>
   <div>
     <div class="greet-row">
       <h1 class="greet type" data-type="hi! i'm varshi :)"><a href="about.html" aria-label="hi! i'm varshi :) About me"><span class="ghost" aria-hidden="true">hi! i'm varshi :)</span><span class="live" aria-hidden="true"><span class="typed">hi! i'm varshi :)</span><span class="caret"></span></span></a></h1>
@@ -10,11 +19,8 @@ layout: default
     </div>
     <p class="looking"><strong>Looking for:</strong> product-focused data and analytics roles.</p>
     <div class="links">
-      <a class="btn primary" href="#projects">See projects</a>
-      <a class="btn" href="about.html">About me</a>
-      <a class="btn" href="https://drive.google.com/file/d/1aEIsk6zhlVCYyd0n1k4lEcuNgkFKHmJc/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a>
+      <a class="btn primary" href="https://drive.google.com/file/d/1aEIsk6zhlVCYyd0n1k4lEcuNgkFKHmJc/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a>
       <a class="btn" href="https://www.linkedin.com/in/sriniv37/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn" href="https://github.com/v4rshi" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="btn" href="mailto:battler_haft_0h@icloud.com">Email</a>
     </div>
   </div>

@@ -69,6 +69,12 @@ main.article { max-width: var(--measure); margin: 0 auto; padding-top: 48px; pad
   padding: 72px 0 56px; border-bottom: 1px solid var(--line);
 }
 .hero img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; }
+.hero { position: relative; }
+.hero-things a { position: absolute; left: var(--l, auto); right: var(--rt, auto); top: var(--t); width: var(--w); display: block; border: 0;
+  filter: drop-shadow(0 2px 2px rgba(30,32,39,.14)) drop-shadow(0 12px 14px rgba(30,32,39,.12)); }
+.hero .hero-things img { display: block; width: 100%; height: auto; border-radius: 0; object-fit: contain; transform: rotate(var(--r)); transition: transform .3s cubic-bezier(.2,.9,.3,1.2); }
+.hero-things a:hover img { transform: translateY(-5px) rotate(var(--r)) scale(1.05); }
+@media (max-width: 960px) { .hero-things { display: none; } }
 .hero h1 {
   font-family: 'Homemade Apple', cursive; font-weight: 400; color: var(--ink);
   font-size: clamp(32px, 5.4vw, 56px); line-height: 1.45; letter-spacing: 0; margin: 4px 0 18px;
