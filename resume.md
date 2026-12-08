@@ -4,8 +4,8 @@ title: Resume
 
 <header class="post-header about-header">
   <p class="kicker"><a href="about.html">← Back to my things</a></p>
-  <h1 class="about-hello">v_srini_resume</h1>
-  <p class="meta">Varshini Srinivas · San Francisco, CA · U.S. Permanent Resident</p>
+  <h1>Varshini Srinivas</h1>
+  <p class="meta">San Francisco, CA · U.S. Permanent Resident</p>
   <!-- The PDF lives on Google Drive. To swap in a new version, replace the file ID (1L0lXP4CzsaWg8WXSFv3UTY4DLOyUq3vn) in the link below. -->
   <p class="story-links resume-actions">
     <a class="btn primary" href="https://drive.google.com/uc?export=download&amp;id=1L0lXP4CzsaWg8WXSFv3UTY4DLOyUq3vn">Download PDF ↓</a>
