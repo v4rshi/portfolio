@@ -3,15 +3,10 @@ layout: default
 ---
 
 <section class="hero">
-  <!-- A few things from my About page, scattered around the greeting. Each one links to About.
-       --l/--t/--rt place it (from the left, top or right), --w is its width, --r its tilt. -->
+  <!-- My polaroid beside the greeting (computers only; hidden on phones). It links to About.
+       --l/--t place it, --w is its width, --r its tilt. -->
   <div class="hero-things" aria-hidden="true">
-    <a href="about.html" tabindex="-1" style="--l:5%;--t:8%;--w:140px;--r:-7deg"><img src="images/about/macbook.webp" alt="" width="900" height="641"></a>
-    <a href="about.html" tabindex="-1" style="--l:20%;--t:50%;--w:76px;--r:6deg"><img src="images/about/davara.webp" alt="" width="520" height="496"></a>
-    <a href="about.html" tabindex="-1" style="--l:7%;--t:62%;--w:104px;--r:9deg"><img src="images/about/camera-flat.webp" alt="" width="520" height="283"></a>
-    <a href="about.html" tabindex="-1" style="--rt:5%;--t:6%;--w:124px;--r:7deg"><img src="images/about/le-creuset-flat.webp" alt="" width="900" height="697"></a>
-    <a href="about.html" tabindex="-1" style="--rt:20%;--t:54%;--w:64px;--r:-7deg"><img src="images/about/varshi-instax.webp" alt="" width="571" height="900"></a>
-    <a href="about.html" tabindex="-1" style="--rt:8%;--t:58%;--w:40px;--r:11deg"><img src="images/about/ipod.webp" alt="" width="220" height="520"></a>
+    <a href="about.html" tabindex="-1" style="--l:6%;--t:14%;--w:132px;--r:-6deg"><img src="images/about/varshi-instax.webp" alt="" width="571" height="900"></a>
   </div>
   <div>
     <div class="greet-row">
