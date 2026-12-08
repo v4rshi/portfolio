@@ -15,7 +15,7 @@ layout: default
     </div>
     <p class="looking"><strong>Looking for:</strong> product-focused data and analytics roles.</p>
     <div class="links">
-      <a class="btn primary" href="https://drive.google.com/file/d/1aEIsk6zhlVCYyd0n1k4lEcuNgkFKHmJc/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a>
+      <a class="btn primary" href="resume.html">Resume</a>
       <a class="btn" href="https://www.linkedin.com/in/sriniv37/" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="btn" href="mailto:v4rshi@v4rshi.anonaddy.me">Email</a>
     </div>
