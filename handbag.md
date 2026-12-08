@@ -5,7 +5,7 @@ title: What's in my bag
 <header class="post-header about-header">
   <p class="kicker"><a href="about.html">← Back to my things</a></p>
   <h1 class="about-hello">what's in my bag</h1>
-  <p class="meta">The things that go everywhere with me</p>
+  <p class="meta">The things that go everywhere with me<span class="drag-hint"> · drag things around</span></p>
 </header>
 
 <!-- THE HANDBAG. The AirPods card links to my Spotify playlist (data-href).

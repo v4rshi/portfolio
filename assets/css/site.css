@@ -454,3 +454,10 @@ div.project { position: relative; }
 .resume-body .skills dt { font-weight: 700; font-size: 14px; }
 .resume-body .skills dd { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink); }
 @media (max-width: 560px) { .resume-body .skills { grid-template-columns: 1fr; gap: 2px; } .resume-body .skills dd { margin-bottom: 10px; } .resume-body .when { white-space: normal; } }
+
+/* Bag pages: products can be dragged around on a computer too */
+.drag-on .drag-hint { display: inline; }
+.splay.can-drag .obj { cursor: grab; touch-action: none; }
+.splay.can-drag .obj img { -webkit-user-drag: none; user-select: none; }
+.splay .obj.dragging { cursor: grabbing; z-index: 50; }
+.splay .obj.dragging img { transform: translateY(-8px) rotate(var(--r)) scale(1.06); transition: none; }

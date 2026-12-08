@@ -5,7 +5,7 @@ title: Makeup bag
 <header class="post-header about-header">
   <p class="kicker"><a href="about.html">← Back to my things</a></p>
   <h1 class="about-hello">in my makeup bag</h1>
-  <p class="meta">The little bag inside my bag</p>
+  <p class="meta">The little bag inside my bag<span class="drag-hint"> · drag things around</span></p>
 </header>
 
 <!-- THE MAKEUP BAG.

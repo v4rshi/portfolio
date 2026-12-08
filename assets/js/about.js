@@ -52,12 +52,13 @@
     if (obj.classList.contains('bag')) { setBag(obj, obj.getAttribute('aria-expanded') !== 'true'); return; }
     openCard(obj);
   });
-  // On a computer, things in the ring can be picked up and moved around. A drag doesn't count as a click.
+  // On a computer, things in the ring (and on the bag pages) can be picked up and moved around. A drag doesn't count as a click.
   var desk = window.matchMedia('(min-width: 901px) and (pointer: fine)');
   var held = null, sx = 0, sy = 0, sl = 0, st = 0, moved = false, justDragged = false, top = 10;
   function setupDrag() {
-    var on = desk.matches && grid.classList.contains('ring');
+    var on = desk.matches && (grid.classList.contains('ring') || grid.classList.contains('splay'));
     grid.classList.toggle('can-drag', on);
+    document.documentElement.classList.toggle('drag-on', on);
     if (!on) grid.querySelectorAll('.obj').forEach(function (o) { o.style.left = ''; o.style.top = ''; o.style.zIndex = ''; });
   }
   setupDrag();
