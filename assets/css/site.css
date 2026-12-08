@@ -280,7 +280,7 @@ div.project { position: relative; }
 /* ---------- About: my things, in neat rows ---------- */
 .table-hint { text-align: center; color: var(--ink-soft); font-size: 15px; margin: -8px 0 8px; }
 .tiles {
-  display: flex; flex-wrap: wrap; justify-content: center; --cols: 6; --gap: 28px; gap: 34px var(--gap);
+  display: flex; flex-wrap: wrap; justify-content: center; --cols: 7; --gap: 28px; gap: 34px var(--gap);
   width: min(1040px, calc(100vw - 48px)); margin: 28px calc(50% - min(520px, 50vw - 24px)) 40px;
 }
 .tiles .obj {
@@ -303,12 +303,6 @@ div.project { position: relative; }
 .tiles .obj:hover img, .tiles .obj:focus-visible img { transform: translate(var(--ox, 0), calc(var(--oy, 0px) - 6px)) rotate(var(--r, 0deg)) scale(calc(var(--s, 1) * 1.05)); }
 .tiles .obj:hover .tag, .tiles .obj:focus-visible .tag { opacity: 1; transform: none; }
 .tiles .obj:focus-visible { outline: 2px dashed #9ACD32; outline-offset: 6px; border-radius: 12px; }
-/* "who is varshi": the instax photo, front and centre above everything else */
-.tiles .obj.who { flex: 0 0 100%; width: 100%; aspect-ratio: auto; height: 360px; margin-bottom: 6px; }
-.tiles .obj.who img, .article .tiles .obj.who img { left: 50%; top: 0; width: 220px; height: 300px; margin-left: -110px; }
-.tiles .obj.who:hover img, .tiles .obj.who:focus-visible img { transform: translateY(-6px) rotate(var(--r)) scale(1.04); }
-.tiles .obj.who .tag { opacity: 1; transform: none; font-size: 18px; bottom: 0; }
-.tiles .obj.who:hover .tag { color: #5d8a12; }
 .story-card .story-hero[src*="instax"] { height: 240px; transform: rotate(-3deg); }
 
 /* A bag's own page: everything tipped out across the table */
@@ -386,9 +380,6 @@ div.project { position: relative; }
 @media (max-width: 560px) {
   .tiles { width: auto; margin: 16px 0 28px; --cols: 3; --gap: 14px; gap: 22px var(--gap); }
   .tiles .tag { font-size: 11px; }
-  .tiles .obj.who { height: 300px; }
-  .tiles .obj.who img, .article .tiles .obj.who img { width: 180px; height: 250px; margin-left: -90px; }
-  .tiles .obj.who .tag { font-size: 15px; }
   .splay { width: auto; margin: 12px 0 28px; aspect-ratio: var(--mar, 3 / 4); }
   .splay .obj { left: var(--mx); top: var(--my); width: var(--mw); }
   .splay .tag { font-size: 11px; }

@@ -14,7 +14,7 @@ title: About me
      They sit in rows in the order listed here: work first, then the fun stuff. --r is the tilt, --ox/--oy nudge it off-centre, --s makes it a bit bigger or smaller.
      The two bags link to their own pages (handbag.md, makeup-bag.md), and the iPod links to playlist.md. -->
 <div class="tiles" id="tabletop">
-  <button class="obj who" data-story="who" style="--r:-4deg"><img src="images/about/varshi-instax.webp" alt="Varshi in front of the Conservatory of Flowers in Golden Gate Park" width="571" height="900"><span class="tag">who is varshi</span></button>
+  <button class="obj" data-story="who" style="--r:-6deg;--ox:2px;--oy:3px;--s:1"><img src="images/about/varshi-instax.webp" alt="Varshi in front of the Conservatory of Flowers in Golden Gate Park" width="571" height="900"><span class="tag">who is varshi</span></button>
   <button class="obj" data-story="work" style="--r:4deg;--ox:6px;--oy:-4px;--s:0.96"><img src="images/about/macbook.webp" alt="" width="900" height="641"><span class="tag">what I do</span></button>
   <button class="obj" data-story="kaapi" style="--r:8deg;--ox:3px;--oy:-6px;--s:0.86"><img src="images/about/davara.webp" alt="" width="520" height="496"><span class="tag">kaapi klub</span></button>
   <button class="obj" data-story="writing" style="--r:-7deg;--ox:-2px;--oy:8px;--s:0.92"><img src="images/about/journal.webp" alt="" width="613" height="900"><span class="tag">writing</span></button>
