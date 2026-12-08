@@ -17,7 +17,7 @@ layout: default
     <div class="links">
       <a class="btn primary" href="https://drive.google.com/file/d/1aEIsk6zhlVCYyd0n1k4lEcuNgkFKHmJc/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a>
       <a class="btn" href="https://www.linkedin.com/in/sriniv37/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn" href="mailto:battler_haft_0h@icloud.com">Email</a>
+      <a class="btn" href="mailto:v4rshi@v4rshi.anonaddy.me">Email</a>
     </div>
   </div>
 </section>

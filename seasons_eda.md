@@ -246,6 +246,6 @@ I’m diving into sentiment analysis on song lyrics using LLMs to uncover emotio
 
 ---
 
-### Thanks for reading! Feel free to share your thoughts or feedback at battler_haft_0h@icloud.com!
+### Thanks for reading! Feel free to share your thoughts or feedback at v4rshi@v4rshi.anonaddy.me!
 
 ---

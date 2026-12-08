@@ -29,4 +29,4 @@ Built with Jekyll and hosted on GitHub Pages. The layout is in `_layouts/default
 
 ## Contact
 
-[LinkedIn](https://www.linkedin.com/in/sriniv37/) · [Email](mailto:battler_haft_0h@icloud.com)
+[LinkedIn](https://www.linkedin.com/in/sriniv37/) · [Email](mailto:v4rshi@v4rshi.anonaddy.me)

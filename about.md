@@ -121,7 +121,7 @@ title: About me
 
   <section class="story" id="story-hi">
     <h3>Say hi</h3>
-    <p>Find me on <a href="https://www.linkedin.com/in/sriniv37/" target="_blank" rel="noopener">LinkedIn</a> or <a href="https://github.com/v4rshi" target="_blank" rel="noopener">GitHub</a>, or <a href="mailto:battler_haft_0h@icloud.com">send me an email</a>.</p>
+    <p>Find me on <a href="https://www.linkedin.com/in/sriniv37/" target="_blank" rel="noopener">LinkedIn</a> or <a href="https://github.com/v4rshi" target="_blank" rel="noopener">GitHub</a>, or <a href="mailto:v4rshi@v4rshi.anonaddy.me">send me an email</a>.</p>
   </section>
 </section>
 
