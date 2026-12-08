@@ -12,7 +12,7 @@ title: About me
     <p class="ring-sub">click around to get to know me :)<span class="drag-hint"> or drag things around</span></p>
   </div>
   <button class="obj" data-story="who" style="--r:-6deg;--ox:2px;--oy:3px;--s:1;--cx:56.7%;--cy:13.7%;--cw:7.6%"><img src="images/about/varshi-instax.webp" alt="Varshi in front of the Conservatory of Flowers in Golden Gate Park" width="571" height="900"><span class="tag">who is varshi</span></button>
-  <button class="obj" data-story="work" style="--r:4deg;--ox:6px;--oy:-4px;--s:0.96;--cx:69.7%;--cy:19.0%;--cw:12.5%"><img src="images/about/macbook.webp" alt="" width="900" height="641"><span class="tag">what I do</span></button>
+  <button class="obj" data-story="work" style="--r:4deg;--ox:6px;--oy:-4px;--s:0.96;--cx:69.7%;--cy:19.0%;--cw:12.5%"><img src="images/about/macbook-upright.webp" alt="" width="900" height="641"><span class="tag">what I do</span></button>
   <a class="obj file" href="resume.html" style="--r:-3deg;--ox:0px;--oy:0px;--s:1;--cx:30.4%;--cy:19.0%;--cw:11.5%"><img src="images/about/resume-folder.webp" alt="" width="600" height="507"><span class="tag">v_srini_resume</span></a>
   <button class="obj" data-story="kaapi" style="--r:8deg;--ox:3px;--oy:-6px;--s:0.86;--cx:43.3%;--cy:13.6%;--cw:10.8%"><img src="images/about/davara.webp" alt="" width="520" height="496"><span class="tag">kaapi klub</span></button>
   <button class="obj" data-story="writing" style="--r:-7deg;--ox:-2px;--oy:8px;--s:0.92;--cx:19.2%;--cy:30.8%;--cw:8.2%"><img src="images/about/journal.webp" alt="" width="613" height="900"><span class="tag">writing</span></button>
