@@ -6,11 +6,12 @@ layout: default
   <!-- A few things from my About page, scattered around the greeting. Each one links to About.
        --l/--t/--rt place it (from the left, top or right), --w is its width, --r its tilt. -->
   <div class="hero-things" aria-hidden="true">
-    <a href="about.html" tabindex="-1" style="--l:1%;--t:16%;--w:150px;--r:-8deg"><img src="images/about/macbook.webp" alt="" width="900" height="641"></a>
-    <a href="about.html" tabindex="-1" style="--l:10%;--t:64%;--w:104px;--r:10deg"><img src="images/about/camera-flat.webp" alt="" width="520" height="283"></a>
-    <a href="about.html" tabindex="-1" style="--rt:2%;--t:12%;--w:128px;--r:7deg"><img src="images/about/le-creuset-flat.webp" alt="" width="900" height="697"></a>
-    <a href="about.html" tabindex="-1" style="--rt:13%;--t:58%;--w:70px;--r:-7deg"><img src="images/about/varshi-instax.webp" alt="" width="571" height="900"></a>
-    <a href="about.html" tabindex="-1" style="--rt:1%;--t:66%;--w:40px;--r:12deg"><img src="images/about/ipod.webp" alt="" width="220" height="520"></a>
+    <a href="about.html" tabindex="-1" style="--l:5%;--t:8%;--w:140px;--r:-7deg"><img src="images/about/macbook.webp" alt="" width="900" height="641"></a>
+    <a href="about.html" tabindex="-1" style="--l:21%;--t:40%;--w:76px;--r:6deg"><img src="images/about/davara.webp" alt="" width="520" height="496"></a>
+    <a href="about.html" tabindex="-1" style="--l:7%;--t:62%;--w:104px;--r:9deg"><img src="images/about/camera-flat.webp" alt="" width="520" height="283"></a>
+    <a href="about.html" tabindex="-1" style="--rt:5%;--t:6%;--w:124px;--r:7deg"><img src="images/about/le-creuset-flat.webp" alt="" width="900" height="697"></a>
+    <a href="about.html" tabindex="-1" style="--rt:21%;--t:36%;--w:64px;--r:-7deg"><img src="images/about/varshi-instax.webp" alt="" width="571" height="900"></a>
+    <a href="about.html" tabindex="-1" style="--rt:8%;--t:58%;--w:40px;--r:11deg"><img src="images/about/ipod.webp" alt="" width="220" height="520"></a>
   </div>
   <div>
     <div class="greet-row">
