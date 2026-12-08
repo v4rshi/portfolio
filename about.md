@@ -35,9 +35,8 @@ title: About me
 
   <section class="story" id="story-who">
     <h3>Who is Varshi?</h3>
-    <p>Hi! I'm Varshi, a data professional drawn to product, based in San Francisco. I started in data science consulting with manufacturing teams, and most of my experience since has been in retail analytics, from asset protection to marketing. I like turning messy data into decisions people actually use.</p>
-    <p>I'm most interested in where data meets food, fashion and all things creative, and I like building things I'd actually use, like my <a href="https://v4rshi.github.io/travel_guide/" target="_blank" rel="noopener">travel guide</a> and a <a href="mood_ring.html">Spotify mood ring</a>. Away from the laptop I'm <a href="https://www.instagram.com/cafemonkii/" target="_blank" rel="noopener">experimenting in the kitchen</a>, and I started <a href="https://www.instagram.com/no.filter.kaapi.klub" target="_blank" rel="noopener">No Filter Kaapi Klub</a>, a community around coffee and my South Indian culture.</p>
-    <p class="story-links"><a class="btn" href="./#projects">See my projects</a> <a class="btn" href="https://drive.google.com/file/d/1aEIsk6zhlVCYyd0n1k4lEcuNgkFKHmJc/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a> <a class="btn" href="https://www.linkedin.com/in/sriniv37/" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+    <p>Hi! I'm Varshi. I'm happiest making things: cooking, art, photos, coffee for friends, and little websites like this one. I love anything where food, fashion and creativity meet.</p>
+    <!-- Add a bit more about you here: where you're from, where you live, what you're into right now, a fun fact. -->
   </section>
 
   <section class="story" id="story-intro">
@@ -47,7 +46,7 @@ title: About me
 
   <section class="story" id="story-work">
     <h3>What I do</h3>
-    <p>I'm a data professional drawn to product, with most of my experience in retail analytics, from asset protection to marketing.</p>
+    <p>I'm a data professional drawn to product. I started in data science consulting with manufacturing teams, and most of my experience since has been in retail analytics, from asset protection to marketing. I like turning messy data into decisions people actually use.</p>
     <p class="story-links"><a class="btn" href="./#projects">See my projects</a> <a class="btn" href="https://drive.google.com/file/d/1aEIsk6zhlVCYyd0n1k4lEcuNgkFKHmJc/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a> <a class="btn" href="https://github.com/v4rshi" target="_blank" rel="noopener">GitHub ↗</a> <a class="btn" href="https://www.linkedin.com/in/sriniv37/" target="_blank" rel="noopener">LinkedIn ↗</a></p>
   </section>
 
