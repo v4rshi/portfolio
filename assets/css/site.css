@@ -463,3 +463,8 @@ div.project { position: relative; }
 .splay .obj.dragging img { transform: translateY(-8px) rotate(var(--r)) scale(1.06); transition: none; }
 .tiles.ring .obj.file .tag { margin-top: 1px; }
 .tiles .obj.file:hover .tag { padding: 0 4px; }
+/* Phones/tablets: keep the folder's filename tucked right under the folder */
+@media (max-width: 900px) {
+  .tiles .obj.file img, .article .tiles .obj.file img { height: 70%; object-position: center bottom; }
+  .tiles .obj.file .tag { top: 75%; bottom: auto; margin-top: 0; }
+}
