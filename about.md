@@ -14,6 +14,7 @@ title: About me
      They sit in rows in the order listed here: work first, then the fun stuff. --r is the tilt, --ox/--oy nudge it off-centre, --s makes it a bit bigger or smaller.
      The two bags link to their own pages (handbag.md, makeup-bag.md), and the iPod links to playlist.md. -->
 <div class="tiles" id="tabletop">
+  <button class="obj who" data-story="who" style="--r:-4deg"><img src="images/about/varshi-instax.webp" alt="Varshi in front of the Conservatory of Flowers in Golden Gate Park" width="571" height="900"><span class="tag">who is varshi</span></button>
   <button class="obj" data-story="work" style="--r:4deg;--ox:6px;--oy:-4px;--s:0.96"><img src="images/about/macbook.webp" alt="" width="900" height="641"><span class="tag">what I do</span></button>
   <button class="obj" data-story="kaapi" style="--r:8deg;--ox:3px;--oy:-6px;--s:0.86"><img src="images/about/davara.webp" alt="" width="520" height="496"><span class="tag">kaapi klub</span></button>
   <button class="obj" data-story="writing" style="--r:-7deg;--ox:-2px;--oy:8px;--s:0.92"><img src="images/about/journal.webp" alt="" width="613" height="900"><span class="tag">writing</span></button>
@@ -31,6 +32,13 @@ title: About me
 <!-- THE STORIES. Hidden on the page; clicking an object on the table shows its section in a card.
      Edit the words here: replace any "Coming soon" line when you're ready. -->
 <section class="short-version" id="short-version" hidden>
+
+  <section class="story" id="story-who">
+    <h3>Who is Varshi?</h3>
+    <p>Hi! I'm Varshi, a data professional drawn to product, based in San Francisco. I started in data science consulting with manufacturing teams, and most of my experience since has been in retail analytics, from asset protection to marketing. I like turning messy data into decisions people actually use.</p>
+    <p>I'm most interested in where data meets food, fashion and all things creative, and I like building things I'd actually use, like my <a href="https://v4rshi.github.io/travel_guide/" target="_blank" rel="noopener">travel guide</a> and a <a href="mood_ring.html">Spotify mood ring</a>. Away from the laptop I'm <a href="https://www.instagram.com/cafemonkii/" target="_blank" rel="noopener">experimenting in the kitchen</a>, and I started <a href="https://www.instagram.com/no.filter.kaapi.klub" target="_blank" rel="noopener">No Filter Kaapi Klub</a>, a community around coffee and my South Indian culture.</p>
+    <p class="story-links"><a class="btn" href="./#projects">See my projects</a> <a class="btn" href="https://drive.google.com/file/d/1aEIsk6zhlVCYyd0n1k4lEcuNgkFKHmJc/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a> <a class="btn" href="https://www.linkedin.com/in/sriniv37/" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+  </section>
 
   <section class="story" id="story-intro">
     <h3>A little about me</h3>
