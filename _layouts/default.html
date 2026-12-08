@@ -88,5 +88,26 @@
       });
     });
   </script>
+  <div class="email-toast" id="emailToast" role="status" aria-live="polite" hidden></div>
+  <script>
+  // Email links: clicking copies the address (and shows it) instead of only opening a mail app.
+  (function () {
+    var toast = document.getElementById('emailToast'), timer;
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="mailto:"]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      var addr = a.getAttribute('href').slice(7).split('?')[0];
+      if (!navigator.clipboard) return; // no clipboard: fall back to opening the mail app
+      e.preventDefault();
+      navigator.clipboard.writeText(addr).then(function () {
+        toast.innerHTML = '<span>Copied <b></b></span> <a href="mailto:' + addr + '">Open mail app</a>';
+        toast.querySelector('b').textContent = addr;
+        toast.hidden = false; toast.classList.add('on');
+        clearTimeout(timer); timer = setTimeout(function () { toast.classList.remove('on'); setTimeout(function () { toast.hidden = true; }, 250); }, 4000);
+      }, function () { window.location.href = a.href; });
+    });
+    toast.addEventListener('click', function (e) { if (e.target.closest('a')) { e.stopPropagation(); } }, true);
+  })();
+  </script>
 </body>
 </html>

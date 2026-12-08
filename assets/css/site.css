@@ -423,3 +423,12 @@ div.project { position: relative; }
   .tiles.ring .obj.dragging img { transform: translateY(-8px) rotate(var(--r, 0deg)) scale(1.06); transition: none; }
   .tiles.ring.can-drag .drag-hint { display: inline; }
 }
+
+/* "Copied" note shown when someone clicks an email link */
+.email-toast { position: fixed; left: 50%; bottom: 24px; z-index: 100; transform: translate(-50%, 12px); opacity: 0;
+  display: flex; gap: 12px; align-items: center; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: #fff;
+  font-size: 14px; box-shadow: 0 10px 30px rgba(30,32,39,.25); transition: opacity .25s ease, transform .25s ease; white-space: nowrap; max-width: calc(100vw - 24px); }
+.email-toast.on { opacity: 1; transform: translate(-50%, 0); }
+.email-toast b { font-weight: 600; }
+.email-toast a { color: #9ACD32; text-decoration: underline; border: 0; }
+@media (max-width: 480px) { .email-toast { font-size: 12px; gap: 8px; } }
