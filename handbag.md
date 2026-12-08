@@ -24,4 +24,4 @@ title: What's in my bag
   <div id="storyCardBody"></div>
 </dialog>
 
-<script src="assets/js/about.js" defer></script>
+<script src="assets/js/about.js?v={{ site.time | date: '%s' }}" defer></script>
