@@ -6,10 +6,9 @@ title: Resume
   <p class="kicker"><a href="about.html">← Back to my things</a></p>
   <h1 class="about-hello">v_srini_resume</h1>
   <p class="meta">Varshini Srinivas · San Francisco, CA · U.S. Permanent Resident</p>
-  <!-- The PDF lives on Google Drive. To swap in a new version, replace the file ID (1L0lXP4CzsaWg8WXSFv3UTY4DLOyUq3vn) in both links below. -->
+  <!-- The PDF lives on Google Drive. To swap in a new version, replace the file ID (1L0lXP4CzsaWg8WXSFv3UTY4DLOyUq3vn) in the link below. -->
   <p class="story-links resume-actions">
     <a class="btn primary" href="https://drive.google.com/uc?export=download&amp;id=1L0lXP4CzsaWg8WXSFv3UTY4DLOyUq3vn">Download PDF ↓</a>
-    <a class="btn" href="https://drive.google.com/file/d/1L0lXP4CzsaWg8WXSFv3UTY4DLOyUq3vn/view?usp=drive_link" target="_blank" rel="noopener">View on Google Drive ↗</a>
   </p>
 </header>
 

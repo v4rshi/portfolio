@@ -3,7 +3,7 @@ title: No Filter Kaapi Klub
 ---
 
 <header class="post-header">
-  <p class="kicker">Community · Small business · Since 2025</p>
+  <p class="kicker">Community · Small business · Since 2024</p>
   <h1>No Filter Kaapi Klub</h1>
   <p class="meta">Varshi Srinivas · Founder</p>
 </header>
@@ -29,7 +29,7 @@ And yes, the name's a pun. We serve filter kaapi with no filter: no pretences, n
 
 ## In the press
 
-Since we started in 2025, No Filter Kaapi Klub has been featured in **Food & Wine** and **Eater SF**.
+Since we started in 2024, No Filter Kaapi Klub has been featured in **Food & Wine** and **Eater SF**.
 
 <div class="press-cards">
   <a class="press-card" href="https://www.foodandwine.com/south-indian-filter-coffee-12022180" target="_blank" rel="noopener">

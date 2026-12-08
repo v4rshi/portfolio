@@ -61,7 +61,7 @@ layout: default
     <div class="thumb"><img src="images/kaapi_klub_logo.jpg" alt="No Filter Kaapi Klub logo" onerror="this.remove()"></div>
     <div class="body">
       <h3>No Filter Kaapi Klub</h3>
-      <p>A home café I started in 2025, celebrating South Indian filter coffee (kaapi) and culture.</p>
+      <p>A home café I started in 2024, celebrating South Indian filter coffee (kaapi) and culture.</p>
       <div class="press">
         <span>As featured in</span>
         <a href="https://www.foodandwine.com/south-indian-filter-coffee-12022180" target="_blank" rel="noopener">Food &amp; Wine ↗</a>

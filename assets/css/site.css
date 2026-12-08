@@ -394,7 +394,7 @@ div.project { position: relative; }
 
 /* Computers: photo and greeting side by side, centred as one group, text lined up on the left */
 @media (min-width: 961px) {
-  .hero { display: flex; align-items: center; justify-content: center; gap: 64px; }
+  .hero { display: flex; align-items: center; justify-content: center; gap: 56px; padding-right: 70px; }
   .hero-things { flex: none; }
   .hero-things a { position: static; width: 190px; }
   .hero > div:last-child { text-align: left; }
@@ -412,7 +412,7 @@ div.project { position: relative; }
 .ring-sub { margin: 6px 0 0; font-size: 15px; color: var(--ink-soft); letter-spacing: .02em; }
 .drag-hint { display: none; }
 @media (min-width: 901px) {
-  .tiles.ring { display: block; position: relative; aspect-ratio: 16 / 9; width: min(1120px, calc(100vw - 48px)); margin: 8px calc(50% - min(560px, 50vw - 24px)) 40px; }
+  .tiles.ring { display: block; position: relative; aspect-ratio: 16 / 10; width: min(1120px, calc(100vw - 48px)); margin: 8px calc(50% - min(560px, 50vw - 24px)) 40px; }
   .tiles.ring .ring-title { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 46%; margin: 0; }
   .tiles.ring .obj { position: absolute; left: var(--cx); top: var(--cy); width: var(--cw); aspect-ratio: auto; transform: translate(-50%, -50%); }
   .tiles.ring .obj img, .article .tiles.ring .obj img { position: static; display: block; width: 100%; height: auto; }
