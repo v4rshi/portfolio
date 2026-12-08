@@ -391,3 +391,14 @@ div.project { position: relative; }
   .splay .tag { font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) { .tiles .obj img, .tiles .tag, .splay .obj img { transition: none; } }
+
+/* Computers: photo and greeting side by side, centred as one group, text lined up on the left */
+@media (min-width: 961px) {
+  .hero { display: flex; align-items: center; justify-content: center; gap: 64px; }
+  .hero-things { flex: none; }
+  .hero-things a { position: static; width: 190px; }
+  .hero > div:last-child { text-align: left; }
+  .hero .greet-row { margin: 0 0 18px; }
+  .hero p.looking { margin-left: 0; }
+  .hero .links { justify-content: flex-start; }
+}

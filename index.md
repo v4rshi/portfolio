@@ -4,9 +4,9 @@ layout: default
 
 <section class="hero">
   <!-- My polaroid beside the greeting (computers only; hidden on phones). It links to About.
-       --l/--t place it, --w is its width, --r its tilt. -->
+       --r is its tilt. -->
   <div class="hero-things" aria-hidden="true">
-    <a href="about.html" tabindex="-1" style="--l:6%;--t:14%;--w:132px;--r:-6deg"><img src="images/about/varshi-instax.webp" alt="" width="571" height="900"></a>
+    <a href="about.html" tabindex="-1" style="--r:-5deg"><img src="images/about/varshi-instax.webp" alt="" width="571" height="900"></a>
   </div>
   <div>
     <div class="greet-row">
