@@ -48,7 +48,7 @@ layout: default
 
 <div class="projects">
   <a class="project" href="https://v4rshi.github.io/travel_guide/">
-    <div class="thumb"><img src="images/travel_guide.jpg" alt="Curated Worldwide" onerror="this.remove()"></div>
+    <div class="thumb"><img src="images/travel_guide.gif" alt="Curated Worldwide" onerror="this.remove()"></div>
     <div class="body">
       <h3>Curated Worldwide</h3>
       <p>A living guide to the places and experiences I genuinely love, inspired by city guides written by people who care. It grows slowly, and it's for you to use.</p>
@@ -58,7 +58,7 @@ layout: default
 
   <div class="project">
     <a class="cover" href="kaapi_klub.html" aria-label="Read about No Filter Kaapi Klub"></a>
-    <div class="thumb"><img src="images/kaapi_klub_logo.jpg" alt="No Filter Kaapi Klub logo" onerror="this.remove()"></div>
+    <div class="thumb"><video src="images/kaapi_klub.mp4" poster="images/kaapi_klub_poster.jpg" autoplay muted loop playsinline aria-label="No Filter Kaapi Klub"></video></div>
     <div class="body">
       <h3>No Filter Kaapi Klub</h3>
       <p>A home café I started in 2024, celebrating South Indian filter coffee (kaapi) and culture.</p>
