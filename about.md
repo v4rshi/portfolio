@@ -42,7 +42,7 @@ title: About me
 
   <section class="story" id="story-intro">
     <h3>A little about me</h3>
-    <p>I'm most interested in where data meets food, fashion and all things creative, and I like building things I'd actually use, like my <a href="https://v4rshi.github.io/travel_guide/" target="_blank" rel="noopener">travel guide</a>. Away from the laptop I'm <a href="https://www.instagram.com/cafemonkii/" target="_blank" rel="noopener">experimenting in the kitchen</a>, and I built <a href="https://www.instagram.com/no.filter.kaapi.klub" target="_blank" rel="noopener">No Filter Kaapi Klub</a>, a community around my love of coffee and my South Indian culture.</p>
+    <p>I'm most interested in where data meets food, fashion and all things creative, and I like building things I'd actually use, like <a href="https://v4rshi.github.io/travel_guide/" target="_blank" rel="noopener">Curated Worldwide</a>, my travel guide,. Away from the laptop I'm <a href="https://www.instagram.com/cafemonkii/" target="_blank" rel="noopener">experimenting in the kitchen</a>, and I built <a href="https://www.instagram.com/no.filter.kaapi.klub" target="_blank" rel="noopener">No Filter Kaapi Klub</a>, a community around my love of coffee and my South Indian culture.</p>
   </section>
 
   <section class="story" id="story-work">
@@ -67,7 +67,7 @@ title: About me
   <section class="story" id="story-travel">
     <h3>Travel</h3>
     <p>Always ready for the next trip.</p>
-    <p class="story-links"><a class="btn" href="https://v4rshi.github.io/travel_guide/" target="_blank" rel="noopener">My travel guide ↗</a></p>
+    <p class="story-links"><a class="btn" href="https://v4rshi.github.io/travel_guide/" target="_blank" rel="noopener">Curated Worldwide ↗</a></p>
   </section>
 
 

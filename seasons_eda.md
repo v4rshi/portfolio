@@ -25,7 +25,7 @@ By doing this analysis, I hope to reveal how my music choices reflect my life ex
 
 ---
 
-## Findings and Visualizations: 
+## Findings and Visualizations
 <p class="note">Tip: click any chart to enlarge it.</p>
 
 ### 1. Top Artist of All Time: 
@@ -241,7 +241,7 @@ Privacy and data security are critical, especially when using emotional data. AI
 
 ---
 
-## C'est Fin! Now for Next Steps:
+## C'est Fin! Now for Next Steps
 I’m diving into sentiment analysis on song lyrics using LLMs to uncover emotional patterns in titles and lyrics. Stay tuned!
 
 ---

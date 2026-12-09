@@ -48,10 +48,10 @@ layout: default
 
 <div class="projects">
   <a class="project" href="https://v4rshi.github.io/travel_guide/">
-    <div class="thumb"><img src="images/travel_guide.jpg" alt="Travel guide" onerror="this.remove()"></div>
+    <div class="thumb"><img src="images/travel_guide.jpg" alt="Curated Worldwide" onerror="this.remove()"></div>
     <div class="body">
-      <h3>Travel Guide</h3>
-      <p>My map of favourite eats, coffee, shops and things to do in the cities I've explored.</p>
+      <h3>Curated Worldwide</h3>
+      <p>A living guide to the places and experiences I genuinely love, inspired by city guides written by people who care. It grows slowly, and it's for you to use.</p>
       <div class="tags"><span class="tag">Travel</span><span class="tag">Interactive map</span></div>
     </div>
   </a>

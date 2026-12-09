@@ -49,7 +49,7 @@ To provide a clear picture of how our Spotify sentiment analysis and recommendat
 - **Timeframe**: April 2016 - August 2024
 - **Attributes**: Musical history data, including track names, artists, genres, tempo, release date, lyrics, and sentiment scores
 
-## Motivation & Hypothesis: 
+## Motivation & Hypothesis
 Understanding the emotional impact of music is essential in today’s music landscape. This analysis aims to uncover how sentiment influences music preferences and listener engagement, ultimately leading to a more personalized recommendation system.
 
 ## Key Focus Areas
@@ -321,7 +321,7 @@ My first version was a dropdown with a carousel of song cards. It worked, but it
 
 ---
 
-## **Conclusion and Key Takeaways**
+## Conclusion and Key Takeaways
 
 Diving into the world of NLP and recommendation systems through my Spotify data has been an illuminating journey. This project allowed me to grasp NLP fundamentals and experiment with PyTorch and LLM models but also challenged me to create a functional, albeit simple, recommender system for something I'm passionate about.
 
