@@ -125,8 +125,8 @@ main.article { max-width: var(--measure); margin: 0 auto; padding-top: 48px; pad
 
 /* ---------- Home: projects ---------- */
 .section-label {
-  font-family: 'Homemade Apple', cursive; font-size: 20px; line-height: 1.6; letter-spacing: 0; font-weight: 400;
-  color: var(--ink); margin: 52px 0 16px;
+  font-size: 11px; text-transform: uppercase; letter-spacing: .12em; font-weight: 500;
+  color: var(--accent); margin: 56px 0 18px;
 }
 .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
 .project {
