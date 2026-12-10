@@ -48,7 +48,7 @@
 
   grid.addEventListener('click', function (e) {
     var obj = e.target.closest('.obj');
-    if (!obj || obj.tagName === 'A') return;
+    if (!obj || obj.tagName === 'A' || obj.classList.contains('soon')) return;
     if (obj.classList.contains('bag')) { setBag(obj, obj.getAttribute('aria-expanded') !== 'true'); return; }
     openCard(obj);
   });
