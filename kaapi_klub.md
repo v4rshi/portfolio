@@ -10,6 +10,12 @@ title: No Filter Kaapi Klub
 
 <img class="banner" src="images/kaapi/pour_banner.jpg" alt="Illustration of filter kaapi being poured, repeated across a blue background">
 
+<dl class="tldr">
+  <dt>The idea</dt><dd>Filter kaapi deserves the spotlight chai gets, so I started a home café to share it with San Francisco.</dd>
+  <dt>What I did</dt><dd>Built it from 0 to 1 since 2024: the concept and name, a South Indian menu of strong kaapi and snacks, and pop-ups shared through Instagram.</dd>
+  <dt>The result</dt><dd>A loyal SF following, and features in <a href="https://www.foodandwine.com/south-indian-filter-coffee-12022180" target="_blank" rel="noopener">Food &amp; Wine</a> and <a href="https://sf.eater.com/dining-out/209767/filter-coffeekaapi-indian-san-francisco-drinks" target="_blank" rel="noopener">Eater SF</a>.</dd>
+</dl>
+
 <div class="kaapi-intro">
   <p class="machan">machan,<sup>*</sup> what is this</p>
   <h2>No Filter Kaapi Klub?!</h2>
