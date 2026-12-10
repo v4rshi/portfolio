@@ -1,3 +1,7 @@
+---
+title: Soundtrack of My Life
+---
+
 <header class="post-header">
   <p class="kicker">Exploratory data analysis</p>
   <h1>Soundtrack of My Life: Unraveling My Spotify Saga Over The Last 9 Years</h1>

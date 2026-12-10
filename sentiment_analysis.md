@@ -1,3 +1,7 @@
+---
+title: Sentiment Analysis & Mood Ring
+---
+
 <header class="post-header">
   <p class="kicker">NLP · Recommender systems</p>
   <h1>Sentiment Analysis on Spotify Data and Recommendation System</h1>
