@@ -1,225 +1,144 @@
 <header class="post-header">
   <p class="kicker">Exploratory data analysis</p>
   <h1>Soundtrack of My Life: Unraveling My Spotify Saga Over The Last 9 Years</h1>
-  <p class="meta">Varshi Srinivas · 9 min read</p>
+  <p class="meta">Varshi Srinivas · 5 min read</p>
 </header>
 
-#### Click here to see the Jupyter Notebook for [this EDA](https://github.com/v4rshi/portfolio/blob/master/notebooks/seasons_eda.ipynb)!
+<dl class="tldr">
+  <dt>The question</dt><dd>Can eight years of my Spotify playlists show how my moods and life changed?</dd>
+  <dt>What I did</dt><dd>Exported every song I added from April 2016 to August 2024 and analysed artists, genres, seasons, release years and Spotify's "valence" (musical positivity) in Python, plus t-SNE and K-means clustering.</dd>
+  <dt>What I found</dt><dd>My music tracks my life: valence dips and spikes line up with big events, I add the most songs in hard times (2020, 2024), winter is my busiest season, and summer makes me nostalgic.</dd>
+</dl>
 
---- 
-**Project Description**: Using [Exportify](https://exportify.net/), I gathered my Spotify playlist data and wondered: can this reveal my mood and well-being over the years based on when I listened to songs and the sentiment in their names and lyrics?
+<p class="note">Full code: <a href="https://github.com/v4rshi/portfolio/blob/master/notebooks/seasons_eda.ipynb">Jupyter notebook</a>. Data from <a href="https://exportify.net/">Exportify</a>. It shows when I <em>added</em> songs, not how often I played them.</p>
 
-**Data**: The dataset spans April 2016 to August 2024, including artist, track, genre, and an attribute called Valence (high = positive, low = negative). Read more about it [here](https://community.spotify.com/t5/Spotify-for-Developers/Valence-as-a-measure-of-happiness/td-p/4385221). 
-
-**Motivation & Hypothesis**: This period covers a significant part of my life, from college in Indiana to married life in San Francisco, with a pandemic in the middle. My playlists serve as emotional journals, and I want to explore how they reflect my evolving moods and life events.
-
-Key focus areas for this project include: 
-
-1. Track my evolving music taste over time.
-2. Examine playlist patterns by seasons  (Am I as predictable as I think?).
-3. Use LLMs for sentiment analysis of lyrics (and maybe build a recommender system based on that?)
-
-By doing this analysis, I hope to reveal how my music choices reflect my life experiences and emotions. 
-
-<p class="note"><strong>Note:</strong> the data shows song additions, not play frequency. Play data would enable more in-depth analysis of listening patterns.</p>
+## Why this project
+These years cover college in Indiana, a pandemic, and married life in San Francisco. My playlists are basically emotional journals, so I wanted to see what they say about me, and whether I'm as predictable as I think.
 
 ---
 
 ## Findings and Visualizations
 <p class="note">Tip: click any chart to enlarge it.</p>
 
-### 1. Top Artist of All Time: 
+### 1. Top artist of all time
 I was fully expecting my top artist to be Charli XCX but it is actually... Future??? I did not see this in my Future.
 
 <img src="images/spotify_project/top_20_artists.png?raw=true" width="1000" class="zoom" alt="Zoomable Image"/>
 
-To dig into this deeper, I looked into when I added all the songs with Future on them... to find most of it was this year. 
+So when did I add all that Future? Mostly this year.
 
 <img src="images/spotify_project/future_breakdown.png?raw=true" width="1000" class="zoom" alt="Zoomable Image"/>
 
-Bingo! This year, Future took the lead, thanks to his 2024 albums *We Don’t Trust You* and *We Still Don’t Trust You*.
+Bingo: his 2024 albums *We Don’t Trust You* and *We Still Don’t Trust You* did it.
 
-### 2. Seasonal Artists: 
-Spring is ["BRAT Green"](https://www.cnn.com/2024/07/23/style/brat-summer-green-explained/index.html) with Charli XCX; winter features an eclectic mix of Disney, Britney Spears, and BTS. *(P.S. Click "BRAT" if you're unfamiliar with the term.)*
+### 2. Seasonal artists
+Spring is ["BRAT green"](https://www.cnn.com/2024/07/23/style/brat-summer-green-explained/index.html) with Charli XCX; winter is an eclectic mix of Disney, Britney Spears and BTS.
 
 <img src="images/spotify_project/top_10_seasonal.png?raw=true" width="1000" class="zoom" alt="Zoomable Image"/>
 
-### 3. Playlist Curation Frequency by Month/Season
-My curation became erratic post-2022 due to full-time work, with a notable spike in August 2024 during a stressful period.
+### 3. How often I add songs
+My adding became erratic after 2022 once I was working full time, with a spike in August 2024 during a stressful stretch.
 
 <img src="images/spotify_project/monthly_adds_by_season.png?raw=true" width="1000" class="zoom" alt="Zoomable Image"/>
 
-### 4. Songs Added by Season over the years:
-I added the most songs during the pandemic in 2020 and my unemployment in 2024—two challenging times.
+### 4. Songs added by season, over the years
+I added the most songs in 2020 (the pandemic) and 2024 (job hunting): my two hardest years.
 
 <img src="images/spotify_project/monthly_song_adds_by_season_linechart.png?raw=true" width="1000" class="zoom" alt="Zoomable Image"/>
 
-### 5. Song Additions Normalized by Season:
-I normalized the data by dividing the number of songs added each season by the number of days in that season and then by the 9 years in my dataset (almost a third of my life!). Winter sees the most activity, likely due to long college breaks and bad weather. 
+### 5. Songs added per day, by season
+Adjusting for season length, winter is my busiest season, probably thanks to long college breaks and bad weather.
 
 <img src="images/spotify_project/normalized_graph_2.png?raw=true" width="1000" class="zoom" alt="Zoomable Image"/>
 
-### 6. Seasonal Music Traits:
-
-My taste remains consistent year-round, favoring high-energy, danceable songs.
+### 6. Seasonal music traits
+My taste barely changes through the year: high energy and danceable.
 
 <img src="images/spotify_project/other_trait_distribution.png?raw=true" width="1000" class="zoom" alt="Zoomable Image"/>
 
-### 7. Comparing 2019-2020 vs. 2023-2024:
+### 7. Comparing 2019–2020 with 2023–2024
 
-I focused on comparing 2019-2020 and 2023-2024 to see how they differed. My rationale for this comparison is as follows::
-
-- 2020 was the year of the pandemic, and 2019 is a baseline to compare pre and post COVID-19 music preferences
+- **2019 vs 2020:** before and during the pandemic
   <img src="images/spotify_project/attributes19.png?raw=true" width="1000" class="zoom" alt="Zoomable Image"/>
   <img src="images/spotify_project/attributes20.png?raw=true" width="1000" class="zoom" alt="Zoomable Image"/>
   
-- 2023 was the year I got married but 2024 was the year I was stuck without a job in a bad market
+- **2023 vs 2024:** the year I got married, and the year I was job hunting in a tough market
   <img src="images/spotify_project/attributes23.png?raw=true" width="1000" class="zoom" alt="Zoomable Image"/>
   <img src="images/spotify_project/attributes24.png?raw=true" width="1000" class="zoom" alt="Zoomable Image"/>
 
-Despite the pandemic, 2020 featured more upbeat songs (grad school acceptance!), while 2024 showed declines in most traits (except tempo) during my job search.
+Despite the pandemic, 2020 was more upbeat (grad school acceptance!), while 2024 dipped on almost every trait except tempo.
 
 ---
-### 8. Valence Over Time:
-
-Initially, I plotted Valence over time and included a monthly moving average, but the resulting graph was too messy and hard to interpret.
-##### Note, the gap in the graph is around the time I briefly used Apple Music - a time we will not speak of again... hehe. 
+### 8. Valence over time
+My first try, with a monthly moving average, was too messy to read. (The gap is when I briefly used Apple Music. We don't talk about it.)
 <img src="images/spotify_project/valence_messy.png?raw=true" width="1000" class="zoom" alt="Zoomable Image"/>
 
-Instead, I plotted a graph to analyze and visualize the average monthly valence of my Spotify playlist data over time, with annotations for significant life events.
+So I plotted average monthly valence instead, and marked big life events on it:
 <img src="images/spotify_project/valence_life_event.png?raw=true" width="1000" class="zoom" alt="Zoomable Image"/>
-Observations:
-- **Valence Fluctuations**: Sharp changes in Valence often coincide with significant life events.
-- **Drops**: Notable declines occur around events like "Terrible Birthday," "Huge Fight," and "Loved One Died," reflecting negative experiences.
-- **Spikes**: Increases happen around events like "Reconciled with a Friend" and "Got Married," indicating positive emotions.
-- **Trend**: Valence is generally stable but varies with life events.
+- **Drops** line up with a terrible birthday, a huge fight and losing a loved one.
+- **Spikes** line up with reconciling with a friend and getting married.
 
-These patterns suggest my music preferences mirror my emotional state, encouraging deeper exploration through sentiment analysis to understand my emotions over time.
+My music really does mirror my mood, which is what led to the [sentiment analysis project](sentiment_analysis.html).
 
-### 9. Top Genres by Season:
-I was surprised to find 'Modern Rock' appearing in my winter playlists. It seems like an anomaly; it has nearly vanished in later years.
+### 9. Top genres by season
+Surprise: "modern rock" shows up in my winter playlists.
 
 <iframe src="images/spotify_project/top_10_genres_by_season.html" loading="lazy"></iframe>
 
-I was then curious to see which years' wintertime this rock music phase happened in
+Which winters? Mostly early ones:
 
 <iframe src="images/spotify_project/rock_winter.html" loading="lazy"></iframe>
 
-It is pretty apparent that as time passed, this genre no longer appeared in my playlists, appearing as little as 1 time in 2023 (talk about ROCK bottom :P)
-
-I then tried to visualize this differently with a stacked bar chart and over the top 20 genres overall
+By 2023 it appeared just once (talk about rock bottom). Across my top 20 genres:
 
 <img src="images/spotify_project/top_genres_by_season_barplot.png" width="1000" class="zoom" alt="Zoomable Image"/>
 
-This chart displays the popularity of various music genres across seasons:
-- Pop is the most popular, followed by EDM and pop dance, especially in winter.
-- Rap and hip hop are more popular in summer.
-- Genres range from mainstream to niche, with electronic and dance genres leading.
-- All genres, including less popular ones like UK dance and R&B, shift seasonally.
-
-I also did this by top 5 Genres over the years separated by season: 
+Pop leads, then EDM and dance pop (especially in winter), while rap and hip hop peak in summer. My top 5 genres by season, year by year:
 <iframe src="images/spotify_project/top5genre_chart.html" loading="lazy"></iframe>
-Key points:
+Pop and rap are constants; summer 2017 was my most varied; since 2022 my mix has settled down.
 
-- Genres shift widely across seasons and years.
-- Pop and rap consistently appear.
-- Summer 2017 had the most diverse genres.
-- Recent years (2022-2024) show more stable genre distribution, with new genres emerging over time.
-
-### 10. Nostalgia vs. New Music:
-
-A boxplot visually represents data spread and symmetry by dividing it into quartiles, showing the median and potential outliers. For more on interpreting boxplots, see [this guide](https://www.simplypsychology.org/boxplots.html).
+### 10. Nostalgia vs. new music
+How old were songs when I added them? (A [boxplot](https://www.simplypsychology.org/boxplots.html) shows the spread.)
 
 <img src="images/spotify_project/currentn_v_nostalgic_boxplot.png?raw=true" width="1000" class="zoom" alt="Zoomable Image"/>
 
-**Key findings:**
-
-- **Overall:** I mostly listen to songs up to 10 years old, regardless of season.
-- **Summer:** I gravitate toward older tracks, likely due to nostalgia.
-- **Autumn:** I prefer newer, recently added songs.
-- **Winter/Spring:** My choices blend summer's oldies and autumn's new hits.
-- **Occasional Oldies:** I sometimes listen to tracks from 60-70 years ago.
-- **Older Music:** I favor older songs year-round, especially in summer, less so in autumn.
-
-In summary, my music preferences shift with the seasons, with summer evoking nostalgia and autumn sparking interest in new music.
-
-I also looked at yearly trends to see if this nostalgic streak holds up over time:
+Most songs are under 10 years old, but **summer makes me nostalgic** and **autumn is for new releases**, with the occasional 60-year-old classic. Year by year:
 <img src="images/spotify_project/boxplot_years.png?raw=true" width="1000" class="zoom" alt="Zoomable Image"/>
 
-The trend of favoring older music remains consistent, except for Spring 2023 and part of Winter 2024, when I leaned towards newer releases.
+The nostalgic streak holds, except spring 2023 and part of winter 2024.
 
-### 11. Genre [Pareto](https://www.cec.health.nsw.gov.au/CEC-Academy/quality-improvement-tools/pareto-charts#:~:text=The%20Pareto%20Chart%20is%20a,represented%20by%20the%20curved%20line.) Analysis: 
-
-The Pareto principle (80/20 rule) suggests that 80% of effects come from 20% of causes, guiding efforts toward the most impactful areas. In my case, nearly 50% of my music is concentrated in just 30 of 1412 genres, indicating a preference pattern. While the graph below only shows the top 100 genres, masking the full Pareto distribution, this observation hints at potential insights for building a recommendation engine, though I'll explore that later.
+### 11. Genre Pareto analysis
+Nearly half my songs come from just 30 of 1,412 genres: a strong pattern a recommender could use. (Chart shows the top 100.)
 
 <img src="images/spotify_project/pareto_zoom.png?raw=true" width="1000" class="zoom" alt="Zoomable Image"/>
 
-### 12. t-SNE & K-Means Clustering:
-t-SNE simplifies complex data into a 2D map to reveal patterns, while KMeans groups similar items into clusters. In this analysis, t-SNE visualizes the data, and KMeans clusters songs based on audio features. Using the elbow method, I determined four optimal clusters. Click on any of the following links to learn more about these methods: [t-SNE](https://towardsdatascience.com/t-sne-clearly-explained-d84c537f53a), [K-means clustering](https://medium.com/@amit25173/k-means-clustering-for-dummies-a-beginners-guide-399fb8c427fd), [Elbow method](https://www.analyticsvidhya.com/blog/2021/01/in-depth-intuition-of-k-means-clustering-algorithm-in-machine-learning/). Here’s the result: 
+### 12. Clustering songs by sound
+I grouped songs by audio features with [K-means](https://medium.com/@amit25173/k-means-clustering-for-dummies-a-beginners-guide-399fb8c427fd) (four clusters, chosen with the [elbow method](https://www.analyticsvidhya.com/blog/2021/01/in-depth-intuition-of-k-means-clustering-algorithm-in-machine-learning/)) and mapped them in 2D with [t-SNE](https://towardsdatascience.com/t-sne-clearly-explained-d84c537f53a).
 
 <iframe src="images/spotify_project/tsne_clustering.html" loading="lazy"></iframe>
 
-This graph shows a t-SNE (t-Distributed Stochastic Neighbor Embedding) visualization of song clustering based on audio features. Key takeaways are:
+- **Cluster 0:** mid energy, very danceable, lots of talking (rap-leaning)
+- **Cluster 1:** highest energy and positivity: upbeat dance pop, and my most popular songs
+- **Cluster 2:** lowest energy, most acoustic and instrumental
+- **Cluster 3:** high energy, longest and least mainstream tracks
 
-- **Number of Clusters**: The graph and centroid table show 4 clusters (0, 1, 2, 3), represented by different colors.
-  
-- **Cluster Distribution**:
-  - Some overlap between clusters is expected due to genre similarities.
-  - Clear concentrations suggest the algorithm identified meaningful groupings.
+The clusters overlap, as you'd expect when genres blend, and energy is what separates them most.
 
-- **Cluster Characteristics**:
-  - **Cluster 0 (Purple)**: Mid energy, high danceability, high speechiness.
-  - **Cluster 1 (Orange)**: Highest energy and valence, low speechiness—likely upbeat, danceable pop.
-  - **Cluster 2 (Blue)**: Lowest energy, highest acousticness and instrumentalness.
-  - **Cluster 3 (Pink)**: Second-highest energy, longest duration, lowest popularity.
-
-- **Spatial Distribution**: Clusters aren't perfectly separated, showing shared characteristics and variability within genres.
-
-- **Feature Importance**: Energy differentiates clusters, especially high-energy (Cluster 1) vs. low-energy (Cluster 2). Acousticness and instrumentalness influence Cluster 2's separation.
-
-- **Popularity**: Cluster 1 is the most popular, but popularity isn't the main clustering factor.
-
-- **Tempo and Duration**: Variations in tempo and duration across clusters contribute to differentiation, though not visible in the t-SNE plot.
-
-- **Outliers**: Scattered points may represent unique or genre-blending tracks.
-
-In summary, the t-SNE plot effectively visualizes clusters based on audio features, reflecting the complexity of music categorization, with overlap showing shared characteristics across genres.
-
-**I also looked at the seasonal distribution of clusters for a kick**
+And by season:
 
 <iframe src="images/spotify_project/cluster_distribution_by_season.html" loading="lazy"></iframe>
 
-**Key Takeaways**:
+Upbeat dance pop (cluster 1) dominates all year and peaks in winter; the long, less mainstream tracks (cluster 3) are a winter and autumn thing.
 
-- **Seasonal Patterns**:
-  - Cluster 1 (red) dominates year-round.
-  - Cluster 3 (purple) is second, peaking in Winter and Autumn.
-  - Clusters 0 (blue) and 2 (green) remain consistent across seasons.
-
-- **Seasonal Variations**:
-  - Winter has the most tracks overall; Spring has the fewest.
-  - Summer and Autumn have similar track counts, between Winter and Spring.
-
-- **Cluster Trends**:
-  - Cluster 1 peaks in Winter, dips in Spring.
-  - Cluster 3 is strongest in Winter and Autumn, weaker in Spring and Summer.
-  - Clusters 0 and 2 show minor seasonal changes.
-
-This analysis reveals how music preferences shift with the seasons, useful for playlist curation, release timing, and personalized recommendations.
-
-### 13. Track Duration by Season:
-
+### 13. Playlist length by season
 Winter playlists are the looongest, especially in 2020.
 
 <img src="images/spotify_project/total_duration_season.png?raw=true" width="1000" class="zoom" alt="Zoomable Image"/>
 
 <img src="images/spotify_project/duration_over_years.png?raw=true" width="1000" class="zoom" alt="Zoomable Image"/>
 
-### 14. Word Clouds by Season:
-
-To set the stage for the next phase of my project—sentiment analysis of song lyrics using LLMs—I created word clouds for track names by season to identify frequently occurring words.
-
-While Spotify tracks song "Valence," can I gauge overall mood through word clouds of track titles? After all, a picture is worth a thousand words!
+### 14. Song-title word clouds by season
+A first look at the words behind the mood, before analysing full lyrics:
 
 <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px;">
     <img src="images/spotify_project/winter_wordcloud.png?raw=true" width="1000" class="zoom" alt="Zoomable Image"/>
@@ -228,24 +147,11 @@ While Spotify tracks song "Valence," can I gauge overall mood through word cloud
     <img src="images/spotify_project/autumn_wordcloud.png?raw=true" width="1000" class="zoom" alt="Zoomable Image"/>
 </div>
 
-- **Winter**: Dominated by words like “love,” “home,” and “Christmas,” reflecting warmth and introspection.
-- **Spring**: Features “new,” “feel,” and “summer,” suggesting positivity and renewal.
-- **Summer**: Energetic terms like “party,” “girl,” and “life” highlight the carefree, lively spirit of the season.
-- **Fall**: Includes words like “heart,” “back,” and “fall,” capturing themes of romance and reflection.
-
-### Applications of My Analysis:
-This analysis could lead to mood tracking through music, enhance therapy with tailored playlists, and help understand how seasonal music preferences affect mental health.
-
-### Ethical Considerations:
-Privacy and data security are critical, especially when using emotional data. AI's role in therapy must be carefully regulated.
+Winter is "love", "home" and "Christmas"; spring is "new" and "feel"; summer is "party" and "life"; autumn is "heart" and "back".
 
 ---
 
-## C'est Fin! Now for Next Steps
-I’m diving into sentiment analysis on song lyrics using LLMs to uncover emotional patterns in titles and lyrics. Stay tuned!
+## So what?
+Music can be a surprisingly honest mood tracker, which opens doors for mood-aware playlists and wellbeing tools, as long as emotional data is handled with real care for privacy. Next, I analysed the lyrics themselves: see [Sentiment Analysis & Mood Ring](sentiment_analysis.html).
 
----
-
-### Thanks for reading! Feel free to share your thoughts or feedback at v4rshi@v4rshi.anonaddy.me!
-
----
+Thanks for reading! Feedback is always welcome at [v4rshi@v4rshi.anonaddy.me](mailto:v4rshi@v4rshi.anonaddy.me).

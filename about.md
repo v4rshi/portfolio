@@ -43,10 +43,6 @@ title: About me
     <!-- Add a bit more about you here: where you're from, where you live, what you're into right now, a fun fact. -->
   </section>
 
-  <section class="story" id="story-intro">
-    <h3>A little about me</h3>
-    <p>I'm most interested in where data meets food, fashion and all things creative, and I like building things I'd actually use, like <a href="https://v4rshi.github.io/travel_guide/" target="_blank" rel="noopener">Curated Worldwide</a>, my travel guide,. Away from the laptop I'm <a href="https://www.instagram.com/cafemonkii/" target="_blank" rel="noopener">experimenting in the kitchen</a>, and I built <a href="https://www.instagram.com/no.filter.kaapi.klub" target="_blank" rel="noopener">No Filter Kaapi Klub</a>, a community around my love of coffee and my South Indian culture.</p>
-  </section>
 
   <section class="story" id="story-work">
     <h3>What I do</h3>
@@ -54,12 +50,6 @@ title: About me
     <p class="story-links"><a class="btn" href="./#projects">See my projects</a> <a class="btn" href="resume.html">Resume</a> <a class="btn" href="https://github.com/v4rshi" target="_blank" rel="noopener">GitHub ↗</a> <a class="btn" href="https://www.linkedin.com/in/sriniv37/" target="_blank" rel="noopener">LinkedIn ↗</a></p>
   </section>
 
-  <section class="story" id="story-listening">
-    <h3>A playlist about me</h3>
-    <p>Yes, I actually owned this red iPod.</p>
-    <p><em>Coming soon: a Spotify playlist about me.</em></p>
-    <!-- When the playlist is ready, add: <p class="story-links"><a class="btn" href="YOUR SPOTIFY LINK" target="_blank" rel="noopener">Listen on Spotify ↗</a></p> -->
-  </section>
 
   <section class="story" id="story-photos">
     <h3>Photos</h3>
@@ -126,10 +116,6 @@ title: About me
     <p class="story-links"><a class="btn" href="https://www.instagram.com/cafemonkii/" target="_blank" rel="noopener">@cafemonkii ↗</a></p>
   </section>
 
-  <section class="story" id="story-hi">
-    <h3>Say hi</h3>
-    <p>Find me on <a href="https://www.linkedin.com/in/sriniv37/" target="_blank" rel="noopener">LinkedIn</a> or <a href="https://github.com/v4rshi" target="_blank" rel="noopener">GitHub</a>, or <a href="mailto:v4rshi@v4rshi.anonaddy.me">send me an email</a>.</p>
-  </section>
 </section>
 
 <dialog class="story-card" id="storyCard" aria-labelledby="storyCardTitle">

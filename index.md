@@ -26,7 +26,7 @@ layout: default
 
 <div class="projects">
   <a class="project" href="seasons_eda.html">
-    <img src="images/spotify_project/seasons_eda.gif" alt="Soundtrack of Seasons">
+    <video src="images/spotify_project/seasons_eda.mp4" poster="images/spotify_project/seasons_eda_poster.jpg" autoplay muted loop playsinline aria-label="Soundtrack of My Life"></video>
     <div class="body">
       <h3>Soundtrack of My Life</h3>
       <p>Nine years of Spotify playlist data, and what my seasons, genres and valence say about the life events behind them.</p>
@@ -35,7 +35,7 @@ layout: default
   </a>
 
   <a class="project" href="sentiment_analysis.html">
-    <img src="images/spotify_project/sentiment_analysis.gif" alt="Sentiment analysis on Spotify data">
+    <video src="images/spotify_project/sentiment_analysis.mp4" poster="images/spotify_project/sentiment_analysis_poster.jpg" autoplay muted loop playsinline aria-label="Sentiment analysis on Spotify data"></video>
     <div class="body">
       <h3>Sentiment Analysis &amp; Mood Ring</h3>
       <p>LLM sentiment analysis on song lyrics, and a mood-based recommender you can try in the browser.</p>
