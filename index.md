@@ -12,6 +12,8 @@ layout: default
         <g class="d d2" stroke="#7B85C7" stroke-width="3"><path d="M196 52l4-12M206 60l11-6M204 72l12 3"/></g>
         <g class="d d3" stroke="#E2725B" stroke-width="2.6"><path d="M203 216c-5-9-17-4-11 5l11 9 11-9c6-9-6-14-11-5z"/></g>
         <g class="d d4" stroke="#7B85C7" stroke-width="3"><path d="M24 252l-4 12M14 244l-11 6M16 232l-12-3"/></g>
+        <g class="d d6" stroke="#E0A800" stroke-width="2" fill="#FFD84D"><g transform="translate(80 13) scale(1.45) translate(-80 -13)"><path d="M80.0 4.0L82.4 9.8L88.6 10.2L83.8 14.2L85.3 20.3L80.0 17.0L74.7 20.3L76.2 14.2L71.4 10.2L77.6 9.8Z"/></g></g>
+        <g class="d d7" stroke="#7B85C7" stroke-width="1.8" fill="#E4E7F7"><g transform="translate(14 83) scale(1.5) translate(-14 -83)"><path d="M14 80c-6-8-14-6-12 0s8 4 12 0zM14 80c6-8 14-6 12 0s-8 4-12 0zM14 83c-5 2-9 8-5 9s5-3 5-9zM14 83c5 2 9 8 5 9s-5-3-5-9z"/><path d="M14 76v14M14 76l-3-5M14 76l3-5" fill="none"/></g></g>
         <g class="always" stroke="#1E2027" stroke-width="2.2"><path d="M10 30c12 0 22 6 28 16"/><path d="M38 46l-1-10M38 46l-9-4"/></g>
       </svg>
       <span class="doodle-text">click me!</span></a>
