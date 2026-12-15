@@ -1,10 +1,10 @@
 ---
-title: A get to know me playlist
+title: "Varshi's iPod"
 ---
 
 <header class="post-header about-header">
   <p class="kicker"><a href="about.html">← Back to my things</a></p>
-  <h1 class="about-hello">a get to know me playlist</h1>
+  <h1 class="about-hello">varshi's ipod</h1>
   <p class="meta">30 days, 30 questions, 30 songs</p>
 </header>
 
