@@ -4,6 +4,8 @@
 
 I'm a data professional drawn to product, with most of my experience in retail analytics, from asset protection to marketing. I'm most interested in where data meets food, fashion and all things creative. Outside work I experiment in the kitchen and built [No Filter Kaapi Klub](https://www.instagram.com/no.filter.kaapi.klub), a community around my love of coffee and my South Indian culture.
 
+Based in San Francisco. Open to data and product analytics roles in SF, New York, Texas or remote.
+
 
 ## Projects
 
