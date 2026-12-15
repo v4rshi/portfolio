@@ -14,6 +14,8 @@ layout: default
         <g class="d d4" stroke="#7B85C7" stroke-width="3"><path d="M24 252l-4 12M14 244l-11 6M16 232l-12-3"/></g>
         <g class="d d6" stroke="#E0A800" stroke-width="2" fill="#FFD84D"><g transform="translate(80 13) scale(1.45) translate(-80 -13)"><path d="M80.0 4.0L82.4 9.8L88.6 10.2L83.8 14.2L85.3 20.3L80.0 17.0L74.7 20.3L76.2 14.2L71.4 10.2L77.6 9.8Z"/></g></g>
         <g class="d d7" stroke="#7B85C7" stroke-width="1.8" fill="#E4E7F7"><g transform="translate(14 83) scale(1.5) translate(-14 -83)"><path d="M14 80c-6-8-14-6-12 0s8 4 12 0zM14 80c6-8 14-6 12 0s-8 4-12 0zM14 83c-5 2-9 8-5 9s5-3 5-9zM14 83c5 2 9 8 5 9s-5-3-5-9z"/><path d="M14 76v14M14 76l-3-5M14 76l3-5" fill="none"/></g></g>
+        <g class="d d8" stroke="#E0A800" stroke-width="1.6" fill="#FFD84D"><path d="M18.0 111.0L19.8 115.5L24.7 115.8L20.9 119.0L22.1 123.7L18.0 121.1L13.9 123.7L15.1 119.0L11.3 115.8L16.2 115.5Z"/></g>
+        <g class="d d9" stroke="#E0A800" stroke-width="1.6" fill="#FFD84D"><path d="M206.0 182.0L207.6 185.9L211.7 186.1L208.5 188.8L209.5 192.9L206.0 190.6L202.5 192.9L203.5 188.8L200.3 186.1L204.4 185.9Z"/></g>
         <g class="always" stroke="#1E2027" stroke-width="2.2"><path d="M10 30c12 0 22 6 28 16"/><path d="M38 46l-1-10M38 46l-9-4"/></g>
       </svg>
       <span class="doodle-text">click me!</span></a>
