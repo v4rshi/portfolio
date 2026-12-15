@@ -10,7 +10,7 @@ title: About me
 
 <p class="table-hint">Click anything to get to know me.</p>
 
-<!-- MY THINGS. They sit in rows in the order listed here. Things under "Coming soon" are greyed out and don't open yet:
+<!-- MY THINGS. They sit in rows in the order listed here. Things under "Coming soon" are greyed out, hidden behind a "Show more" button, and don't open yet:
      when one is ready, change its <div class="obj soon" aria-disabled="true"> back to <button class="obj"> (and </div> to </button>) and move it above the label.
      --r is the tilt, --ox/--oy nudge it off-centre, --s makes it a bit bigger or smaller.
      (--cx/--cy/--cw are left over from the ring layout and do nothing now.)
@@ -32,6 +32,7 @@ title: About me
   <div class="obj soon" aria-disabled="true" data-story="photos" style="--r:-8deg;--ox:5px;--oy:5px;--s:0.94;--cx:30.3%;--cy:81.0%;--cw:14.3%"><img src="images/about/camera-flat.webp" alt="" width="520" height="283"><span class="tag">photos</span></div>
   <div class="obj soon" aria-disabled="true" data-story="fashion" style="--r:-5deg;--ox:-4px;--oy:6px;--s:1;--cx:43.3%;--cy:86.3%;--cw:8.9%"><img src="images/about/hoodie.webp" alt="" width="665" height="900"><span class="tag">fashion</span></div>
 </div>
+<p class="soon-more"><button class="soon-toggle" type="button" aria-expanded="false">Show more ↓</button></p>
 
 <!-- THE STORIES. Hidden on the page; clicking an object on the table shows its section in a card.
      Edit the words here: replace any "Coming soon" line when you're ready. -->

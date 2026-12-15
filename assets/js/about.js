@@ -92,3 +92,14 @@
     if (e.target === card || e.target.closest('.story-x')) card.close();
   });
 })();
+
+// "Show more" reveals the coming-soon things; click again to hide them.
+(function () {
+  var btn = document.querySelector('.soon-toggle'), tiles = document.querySelector('.tiles');
+  if (!btn || !tiles) return;
+  btn.addEventListener('click', function () {
+    var open = tiles.classList.toggle('show-soon');
+    btn.setAttribute('aria-expanded', open);
+    btn.textContent = open ? 'Show less ↑' : 'Show more ↓';
+  });
+})();
