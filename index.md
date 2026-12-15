@@ -8,18 +8,17 @@ layout: default
   <div class="hero-things" aria-hidden="true">
     <a href="about.html" tabindex="-1" style="--r:-5deg"><img src="images/about/varshi-instax.webp" alt="" width="571" height="900">
       <svg class="doodles" viewBox="0 0 220 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <g class="d d1" stroke="#9ACD32" stroke-width="3"><path d="M22 34v-18M13 25h18M16 18l12 14M28 18l-12 14"/></g>
+        <g class="d d1" stroke="#9ACD32" stroke-width="3"><path d="M204 286v-18M195 277h18M198 270l12 14M210 270l-12 14"/></g>
         <g class="d d2" stroke="#7B85C7" stroke-width="3"><path d="M196 52l4-12M206 60l11-6M204 72l12 3"/></g>
         <g class="d d3" stroke="#E2725B" stroke-width="2.6"><path d="M203 216c-5-9-17-4-11 5l11 9 11-9c6-9-6-14-11-5z"/></g>
         <g class="d d4" stroke="#7B85C7" stroke-width="3"><path d="M24 252l-4 12M14 244l-11 6M16 232l-12-3"/></g>
-        <g class="d d5" stroke="#1E2027" stroke-width="2.4"><path d="M214 292c-2-18-16-30-40-34"/><path d="M174 258l9-7M174 258l8 7"/></g>
+        <g class="always" stroke="#1E2027" stroke-width="2.2"><path d="M10 30c12 0 22 6 28 16"/><path d="M38 46l-1-10M38 46l-9-4"/></g>
       </svg>
       <span class="doodle-text">click me!</span></a>
   </div>
   <div>
     <div class="greet-row">
-      <h1 class="greet type" data-type="hi! i'm varshi :)"><a href="about.html" aria-label="hi! i'm varshi :) About me"><span class="ghost" aria-hidden="true">hi! i'm varshi :)</span><span class="live" aria-hidden="true"><span class="typed">hi! i'm varshi :)</span><span class="caret"></span></span></a></h1>
-      <a class="clickme" href="about.html" tabindex="-1" aria-hidden="true"><svg class="arrow" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M60 10c-14-7-31-4-44 9-3 3-6 7-8 12"/><path d="M5 34l2-13M5 34l12-5"/></svg><img src="images/click_me.png" alt="" width="96" height="92"></a>
+      <h1 class="greet type" data-type="hi! i'm varshi :)" aria-label="hi! i'm varshi :)"><span class="ghost" aria-hidden="true">hi! i'm varshi :)</span><span class="live" aria-hidden="true"><span class="typed">hi! i'm varshi :)</span><span class="caret"></span></span></h1>
     </div>
     <p class="looking"><span>Open to data and product analytics roles</span><span class="sub">Based in SF · open to SF, NYC, Texas or remote</span></p>
     <div class="links">
