@@ -97,7 +97,6 @@ title: About me
   <section class="story" id="story-makeup">
     <h3>In my makeup bag</h3>
     <ul class="bag-items">
-      <li><img src="images/about/concealer.webp" alt="" width="158" height="520" loading="lazy"><span><b>Too Faced Born This Way concealer</b></span></li>
       <li><img src="images/about/lip-oil.webp" alt="" width="189" height="520" loading="lazy"><span><b>e.l.f. lip oil</b></span></li>
     </ul>
   </section>
