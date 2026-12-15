@@ -534,11 +534,11 @@ div.project { position: relative; }
   opacity: 0; transform: rotate(-8deg) translateY(6px); transition: opacity .25s ease .2s, transform .3s ease .2s; pointer-events: none; }
 .hero-things a:hover .doodle-text { opacity: 1; transform: rotate(-8deg); }
 @media (min-width: 961px) {
-  .hero { gap: 64px; padding-right: 40px; }
-  .hero-things a { position: relative; width: 150px; }
-  .hero > div:last-child { text-align: center; }
-  .hero .greet-row { margin: 0 auto 18px; }
-  .hero p.looking { margin-left: auto; margin-right: auto; }
-  .hero .links { justify-content: center; }
+  .hero { gap: 52px; padding-right: 60px; }
+  .hero-things a { position: relative; width: 132px; }
+  .hero > div:last-child { text-align: left; }
+  .hero .greet-row { margin: 0 0 14px; }
+  .hero p.looking { margin-left: 0; }
+  .hero .links { justify-content: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-things .d, .hero-things .doodle-text { transition: none; } }
