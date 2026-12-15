@@ -3,12 +3,9 @@ title: About me
 ---
 
 <header class="post-header about-header">
-  <p class="kicker">About me</p>
-  <h1 class="about-hello"><a href="https://open.spotify.com/track/54NKQs61TmuhHAqnhrHXa7?si=9fcc554ebad14755" target="_blank" rel="noopener" title="Play on Spotify">hi, it's me back again</a></h1>
-  <p class="meta">Data, product, food, fashion and all things creative</p>
+  <h1 class="about-hello"><a href="https://open.spotify.com/track/54NKQs61TmuhHAqnhrHXa7?si=9fcc554ebad14755" target="_blank" rel="noopener" aria-label="hi, it's me back again (play the song on Spotify)">hi, it's me back again<span class="song-hint" aria-hidden="true"><svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M38 6C28 2 14 4 4 16"/><path d="M4 16l2-9M4 16l9-2"/></svg>click to hear a song!</span></a></h1>
+  <p class="kicker">Click anything to get to know me.</p>
 </header>
-
-<p class="table-hint">Click anything to get to know me.</p>
 
 <!-- MY THINGS. They sit in rows in the order listed here. Things under "Coming soon" are greyed out, hidden behind a "Show more" button, and don't open yet:
      when one is ready, change its <div class="obj soon" aria-disabled="true"> back to <button class="obj"> (and </div> to </button>) and move it above the label.
