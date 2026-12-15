@@ -11,7 +11,7 @@ layout: default
         <g class="d d1" stroke="#9ACD32" stroke-width="3"><path d="M22 34v-18M13 25h18M16 18l12 14M28 18l-12 14"/></g>
         <g class="d d2" stroke="#7B85C7" stroke-width="3"><path d="M196 52l4-12M206 60l11-6M204 72l12 3"/></g>
         <g class="d d3" stroke="#E2725B" stroke-width="2.6"><path d="M203 216c-5-9-17-4-11 5l11 9 11-9c6-9-6-14-11-5z"/></g>
-        <g class="d d4" stroke="#7B85C7" stroke-width="3"><path d="M12 236l-8 4M16 250h-10M14 264l-8-3"/></g>
+        <g class="d d4" stroke="#7B85C7" stroke-width="3"><path d="M24 252l-4 12M14 244l-11 6M16 232l-12-3"/></g>
         <g class="d d5" stroke="#1E2027" stroke-width="2.4"><path d="M214 292c-2-18-16-30-40-34"/><path d="M174 258l9-7M174 258l8 7"/></g>
       </svg>
       <span class="doodle-text">click me!</span></a>
