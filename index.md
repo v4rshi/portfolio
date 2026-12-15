@@ -22,6 +22,19 @@ layout: default
   </div>
 </section>
 
+<p class="section-label" id="work">Client work</p>
+
+<div class="projects">
+  <a class="project wide" href="warehouse_simulation.html">
+    <img src="images/warehouse/thumb.webp" alt="Two toy warehouses: one with busy products scattered, one with them stored near the doors" width="851" height="315">
+    <div class="body">
+      <h3>Fewer Miles, Same Warehouse</h3>
+      <p>How I helped a Fortune 500 manufacturer find a $2.2M a year inefficiency by simulating how materials move through its warehouse. Includes a toy simulation you can play with.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Simulation</span><span class="tag">Stakeholder management</span></div>
+    </div>
+  </a>
+</div>
+
 <p class="section-label" id="projects">Data analytics projects</p>
 
 <div class="projects">
