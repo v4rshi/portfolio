@@ -522,3 +522,23 @@ div.project { position: relative; }
 .hero p.looking span { display: block; }
 .hero p.looking .sub { font-size: 12px; color: var(--ink-soft); }
 @media (max-width: 560px) { .hero p.looking .sub { font-size: 11.5px; white-space: nowrap; } }
+
+/* Home polaroid: smaller, with doodles that pop in on hover (computers) */
+.hero-things a { position: relative; }
+.hero-things .doodles { position: absolute; inset: -14% -22% -12% -22%; width: 144%; height: 126%; pointer-events: none; overflow: visible; }
+.hero-things .d { opacity: 0; transform: scale(.4); transform-box: fill-box; transform-origin: center; transition: opacity .2s ease, transform .35s cubic-bezier(.2,.9,.3,1.4); }
+.hero-things a:hover .d { opacity: 1; transform: scale(1); }
+.hero-things a:hover .d2 { transition-delay: .05s; } .hero-things a:hover .d3 { transition-delay: .1s; }
+.hero-things a:hover .d4 { transition-delay: .15s; } .hero-things a:hover .d5 { transition-delay: .2s; }
+.hero-things .doodle-text { position: absolute; right: -58px; bottom: -40px; font-family: 'Homemade Apple', cursive; font-size: 15px; color: var(--ink); white-space: nowrap;
+  opacity: 0; transform: rotate(-8deg) translateY(6px); transition: opacity .25s ease .2s, transform .3s ease .2s; pointer-events: none; }
+.hero-things a:hover .doodle-text { opacity: 1; transform: rotate(-8deg); }
+@media (min-width: 961px) {
+  .hero { gap: 64px; padding-right: 40px; }
+  .hero-things a { position: relative; width: 150px; }
+  .hero > div:last-child { text-align: center; }
+  .hero .greet-row { margin: 0 auto 18px; }
+  .hero p.looking { margin-left: auto; margin-right: auto; }
+  .hero .links { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-things .d, .hero-things .doodle-text { transition: none; } }
