@@ -37,24 +37,28 @@
   </footer>
 
   <script>
-    // Type "hi, I'm", pause, then type the name, with one cursor moving between them.
+    // Type the greeting, hold it with a blinking cursor, erase it, and type it again, on a loop.
     (function () {
-      var lines = Array.prototype.slice.call(document.querySelectorAll('.hero .type'));
-      if (!lines.length) return;
-      var last = lines[lines.length - 1];
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { last.classList.add('done'); return; }
-      lines.forEach(function (el) { el.querySelector('.typed').textContent = ''; });
-      function typeLine(n) {
-        var el = lines[n], text = el.getAttribute('data-type'), out = el.querySelector('.typed'), i = 0;
-        el.classList.add('typing');
-        (function tick() {
-          out.textContent = text.slice(0, ++i);
-          if (i < text.length) return setTimeout(tick, text[i - 1] === ' ' ? 200 : 85 + Math.random() * 70);
-          if (n + 1 < lines.length) setTimeout(function () { el.classList.remove('typing'); typeLine(n + 1); }, 450);
-          else el.classList.add('done');
-        })();
+      var el = document.querySelector('.hero .type');
+      if (!el) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var text = el.getAttribute('data-type'), out = el.querySelector('.typed'), i = 0;
+      out.textContent = '';
+      function type() {
+        el.classList.add('busy');
+        out.textContent = text.slice(0, ++i);
+        if (i < text.length) return setTimeout(type, text[i - 1] === ' ' ? 200 : 85 + Math.random() * 70);
+        el.classList.remove('busy');
+        setTimeout(erase, 4000);
       }
-      setTimeout(function () { typeLine(0); }, 300);
+      function erase() {
+        el.classList.add('busy');
+        out.textContent = text.slice(0, --i);
+        if (i > 0) return setTimeout(erase, 40);
+        el.classList.remove('busy');
+        setTimeout(type, 900);
+      }
+      setTimeout(type, 300);
     })();
   </script>
   <script>

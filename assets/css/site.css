@@ -98,8 +98,8 @@ main.article { max-width: var(--measure); margin: 0 auto; padding-top: 48px; pad
   display: inline-block; width: .07em; height: .85em; margin-left: .06em; vertical-align: -.05em;
   background: var(--pink); opacity: 0;
 }
-.hero .type.typing .caret { opacity: 1; animation: blink 1s steps(1) infinite; }
-.hero .type.done .caret { opacity: 1; animation: blink 1s steps(1) 3, fade .4s 3s forwards; }
+.hero .type .caret { opacity: 1; animation: blink 1s steps(1) infinite; }
+.hero .type.busy .caret { animation: none; }
 .hero .hello .caret { width: .1em; }
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes fade { to { opacity: 0; } }
