@@ -606,3 +606,11 @@ div.project { position: relative; }
 .sched .wsim-key .k.off { background: #7B85C7 repeating-linear-gradient(135deg, rgba(255,255,255,.4) 0 3px, transparent 3px 6px); }
 @media (max-width: 560px) { .sg-bar { font-size: 0; } .sg-label { flex-basis: 40px; } .sg-days { margin-left: 48px; } }
 .wsim-buttons { flex-wrap: wrap; } .wsim-buttons button { white-space: nowrap; }
+
+/* Resume password lock */
+.lock-form { max-width: 440px; margin: 18px auto 0; text-align: center; }
+.lock-form p { font-size: 14px; color: var(--ink-soft); }
+.lock-row { display: flex; gap: 8px; justify-content: center; }
+.lock-row input { flex: 1; min-width: 0; font: inherit; font-size: 14px; padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; outline: none; }
+.lock-row input:focus { border-color: var(--accent); }
+.lock-error { color: #C2452D !important; margin-top: 8px; }

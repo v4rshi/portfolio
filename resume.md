@@ -5,79 +5,43 @@ title: Resume
 <header class="post-header about-header">
   <p class="kicker"><a href="about.html">← Back to my things</a></p>
   <h1>Varshini Srinivas</h1>
-  <p class="meta">San Francisco, CA · U.S. Permanent Resident</p>
-  <!-- The PDF lives on Google Drive. To swap in a new version, replace the file ID (1L0lXP4CzsaWg8WXSFv3UTY4DLOyUq3vn) in the link below. -->
-  <p class="story-links resume-actions">
-    <a class="btn primary" href="https://drive.google.com/uc?export=download&amp;id=1L0lXP4CzsaWg8WXSFv3UTY4DLOyUq3vn">Download PDF ↓</a>
-  </p>
+<div id="resume-locked" data-salt="hnXu48CWi6DBcAtl1nfORg==" data-iv="Ak7VZ/3jUq6XoYCw" data-iter="310000" data-ct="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">
+  <form class="lock-form" autocomplete="off">
+    <p>My resume is password protected. If you'd like a copy, <a href="mailto:v4rshi@v4rshi.anonaddy.me">email me</a> and I'll send you the password.</p>
+    <div class="lock-row">
+      <input type="password" name="pw" placeholder="Password" aria-label="Password" required>
+      <button class="btn primary" type="submit">Unlock</button>
+    </div>
+    <p class="lock-error" role="alert" hidden>That's not it. Try again?</p>
+  </form>
+</div>
 </header>
 
-<!-- THE RESUME. Edit the text below when your resume changes. -->
-<article class="resume-body">
-
-<p class="resume-summary">Strategy and operations analyst with 3+ years across consulting and in-house roles, building ML models and executive reporting on Salesforce, BigQuery, Snowflake and Databricks data for Finance, Customer Success and leadership. Analyses have influenced $100k+ in ARR and renewal conversations, saved ~$1M, and surfaced a $2.2M operational inefficiency.</p>
-
-<h2>Work experience</h2>
-
-<div class="job">
-  <div class="job-head"><h3>Gap Inc. <span>· Senior Analyst, Asset Protection</span></h3><p class="when">May 2026 – Present · San Francisco, CA</p></div>
-  <ul>
-    <li>Built shrink prediction models that identify the drivers of loss by store, giving store and Finance leaders a data-driven basis for where to act, helping drive a 1.2% reduction in total retail loss in Q3</li>
-    <li>Own shrink and total retail loss analytics and reporting across Gap Inc.'s 4 brands, advising Asset Protection and Finance leaders on where to focus resources</li>
-    <li>Replaced manual Excel pulls for the Extended Producer Responsibility dataset with a SQL pipeline in Databricks, saving ~$1M</li>
-    <li>Built trusted finance views to move reporting off Oracle Essbase, powering Databricks Genie agents that let stakeholders query data in plain English</li>
-    <li>Own setup of the team's GCP projects for Gap's cloud migration, translating Databricks data products to match GCP schemas</li>
-  </ul>
-</div>
-
-<div class="job">
-  <div class="job-head"><h3>Windfall Data Inc. <span>· Senior Product Operations Analyst</span></h3><p class="when">Dec 2025 – Apr 2026 · San Francisco, CA</p></div>
-  <ul>
-    <li>Drove account-level analyses that influenced $100k+ in ARR across key accounts, shaping renewal conversations and product positioning</li>
-    <li>Owned product and data strategy for 1,500+ customers across 4 verticals, partnering with Customer Success, Product and Engineering to identify gaps</li>
-    <li>Analyzed Salesforce (SFDC) and product data by connecting Google Sheets to BigQuery, turning it into executive-ready narratives and roadmap inputs for leadership</li>
-    <li>Scoped and shipped automation improvements with Engineering, connecting customer feedback to product execution</li>
-  </ul>
-</div>
-
-<div class="job">
-  <div class="job-head"><h3>Williams-Sonoma Inc. <span>· Marketing Business Intelligence Analyst</span></h3><p class="when">Oct 2024 – Dec 2025 · San Francisco, CA</p></div>
-  <ul>
-    <li>Defined KPIs for 8 retail brands across 4 digital channels, aligning 40+ stakeholders and the C-suite on how performance is measured</li>
-    <li>Owned cross-channel attribution modeling, comparing results across methods to recommend where to shift campaign spend</li>
-    <li>Automated Affiliate &amp; Influencer reporting workflows, cutting weekly reporting time by 35% and annual downtime by 7%</li>
-    <li>Partnered with Engineering to scope and deliver marketing automation, managing requirements and backlog</li>
-  </ul>
-</div>
-
-<div class="job">
-  <div class="job-head"><h3><a href="kaapi_klub.html">No Filter Kaapi Klub</a> <span>· Founder</span></h3><p class="when">Jan 2024 – Present · San Francisco, CA</p></div>
-  <ul>
-    <li>Built a South Indian filter coffee experience from 0 to 1 with a loyal SF following, featured in <a href="https://sf.eater.com/dining-out/209767/filter-coffeekaapi-indian-san-francisco-drinks" target="_blank" rel="noopener">Eater SF</a> and <a href="https://www.foodandwine.com/south-indian-filter-coffee-12022180" target="_blank" rel="noopener">Food &amp; Wine</a></li>
-  </ul>
-</div>
-
-<div class="job">
-  <div class="job-head"><h3>Kalypso <span>(a Rockwell Automation company) · Data Scientist Consultant</span></h3><p class="when">Jan 2022 – Aug 2023 · San Francisco, CA</p></div>
-  <ul>
-    <li>Identified a $2.2M annual operational inefficiency, defined requirements and led cross-functional delivery of a resource optimization model, presenting the ROI case to senior leadership</li>
-    <li>Built machine learning and operational models used for quarterly planning, driving a 20% gain in scheduling efficiency and 6% higher warehouse throughput</li>
-    <li>Accelerated a CPG client's project completion by 15% through prioritized operational recommendations</li>
-  </ul>
-</div>
-
-<h2>Education</h2>
-<div class="job">
-  <div class="job-head"><h3>Purdue University <span>· M.S. Industrial Engineering, Operations Research</span></h3></div>
-  <div class="job-head"><h3>Purdue University <span>· B.S. Industrial Engineering</span></h3></div>
-</div>
-
-<h2>Skills</h2>
-<dl class="skills">
-  <dt>Analytics &amp; data</dt><dd>SQL, BigQuery, Snowflake, Databricks (incl. Genie), GCP, Python (incl. ML packages), Salesforce (SFDC) data, Google Sheets, Excel, machine learning, predictive modeling, statistical analysis, attribution modeling, ETL pipelines</dd>
-  <dt>AI-native workflows</dt><dd>Claude Code, Databricks Genie agents, AI-assisted analysis and reporting automation</dd>
-  <dt>Executive communication</dt><dd>Tableau, Looker, executive dashboards, data storytelling, strategy decks, C-suite presentations, stakeholder management</dd>
-  <dt>Delivery</dt><dd>Requirements definition, backlog management, agile delivery, Jira, Confluence</dd>
-</dl>
-
-</article>
+<script>
+(function () {
+  var box = document.getElementById('resume-locked'), form = box.querySelector('form'), err = box.querySelector('.lock-error');
+  var d = function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); };
+  function unlock(pw, remember) {
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey'])
+      .then(function (base) {
+        return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: d(box.dataset.salt), iterations: +box.dataset.iter, hash: 'SHA-256' },
+          base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      })
+      .then(function (key) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: d(box.dataset.iv) }, key, d(box.dataset.ct)); })
+      .then(function (buf) {
+        var html = new TextDecoder().decode(buf), header = box.closest('header');
+        var cut = html.indexOf('</header>');
+        box.outerHTML = html.slice(0, cut);
+        header.insertAdjacentHTML('afterend', html.slice(cut + 9));
+        if (remember) try { sessionStorage.setItem('resume-pw', pw); } catch (e) {}
+        return true;
+      });
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); err.hidden = true;
+    unlock(form.pw.value, true).catch(function () { err.hidden = false; form.pw.select(); });
+  });
+  try { var saved = sessionStorage.getItem('resume-pw'); if (saved) unlock(saved, false).catch(function () {}); } catch (e) {}
+})();
+</script>
