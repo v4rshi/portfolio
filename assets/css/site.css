@@ -573,3 +573,36 @@ div.project { position: relative; }
 .tiles { margin-top: 18px; }
 .tiles .obj.file .tag { text-transform: none; letter-spacing: 0; color: var(--ink); top: 75%; }
 @media (max-width: 560px) { .tiles .tag { font-size: 9.5px; letter-spacing: .08em; white-space: normal; line-height: 1.3; } }
+
+/* ---------- Production scheduler case study ---------- */
+.formula { margin: 18px 0; padding: 16px 20px; border-radius: 14px; background: #f5f6fc; border: 1px solid #e3e6f5; }
+.formula p { margin: 0; font-size: 16px; line-height: 1.6; }
+.formula .formula-note { margin-top: 8px; font-size: 13px; color: var(--ink-soft); }
+.sched { margin: 20px 0 8px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.sched h4 { margin: 16px 0 6px; font-size: 14px; font-weight: 700; }
+.sched .wsim-buttons button { background: #fff; color: var(--ink); border-color: var(--line); }
+.sched .wsim-buttons button:hover { background: #f5f6fc; }
+.sg { font-size: 11px; }
+.sg-days { display: grid; grid-template-columns: repeat(3, 1fr); margin-left: 58px; color: var(--ink-soft); font-size: 11px; }
+.sg-days span { padding-left: 4px; border-left: 1px dashed #d6d8e2; }
+.sg-row, .sg-left { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.sg-label { flex: 0 0 50px; font-size: 11px; font-weight: 600; color: var(--ink-soft); }
+.sg-track { position: relative; flex: 1; height: 24px; border-radius: 6px;
+  background: repeating-linear-gradient(90deg, #f3f3f6 0 calc(33.333% - 1px), #d6d8e2 calc(33.333% - 1px) 33.333%); }
+.sg-bar { position: absolute; top: 2px; bottom: 2px; border-radius: 4px; color: #fff; font-weight: 700; font-size: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255,255,255,.6); }
+.sg-bar.p1, .sg-chip.p1, .k.p1 { background: #E2725B; }
+.sg-bar.p2, .sg-chip.p2, .k.p2 { background: #7B85C7; }
+.sg-bar.p3, .sg-chip.p3, .k.p3 { background: #B5B8C9; }
+.sg-bar.late { box-shadow: inset 0 0 0 2px #1E2027; }
+.sg-bar.off { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.28) 0 4px, transparent 4px 8px); }
+.sg-left > div { display: flex; flex-wrap: wrap; gap: 4px; }
+.sg-left em { color: var(--ink-soft); font-size: 11px; }
+.sg-chip { color: #fff; font-weight: 700; font-size: 10px; padding: 3px 7px; border-radius: 4px; }
+.sched .wsim-stats { margin-top: 8px; }
+.wsim-stats b.good { color: #4E8A1E; }
+.sched .wsim-key .k { display: inline-block; width: 14px; height: 10px; border-radius: 3px; border: 0; vertical-align: -1px; margin: 0 3px 0 10px; }
+.sched .wsim-key .k:first-child { margin-left: 0; }
+.sched .wsim-key .k.late { background: #fff; box-shadow: inset 0 0 0 2px #1E2027; }
+.sched .wsim-key .k.off { background: #7B85C7 repeating-linear-gradient(135deg, rgba(255,255,255,.4) 0 3px, transparent 3px 6px); }
+@media (max-width: 560px) { .sg-bar { font-size: 0; } .sg-label { flex-basis: 40px; } .sg-days { margin-left: 48px; } }
+.wsim-buttons { flex-wrap: wrap; } .wsim-buttons button { white-space: nowrap; }

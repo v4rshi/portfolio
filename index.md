@@ -66,6 +66,14 @@ layout: default
       <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Simulation</span><span class="tag">Stakeholder management</span></div>
     </div>
   </a>
+  <a class="project" href="production_scheduler.html">
+    <img src="images/scheduler_thumb.webp" alt="A schedule of orders across three production lines over three days" width="851" height="315">
+    <div class="body">
+      <h3>Who Goes First?</h3>
+      <p>An optimization model that schedules a circuit-board factory, plus a toy scheduler you can play with.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Pyomo</span><span class="tag">Optimization</span><span class="tag">Data pipelines</span></div>
+    </div>
+  </a>
 </div>
 
 <p class="section-label">Other things I'm up to</p>
