@@ -14,7 +14,7 @@ title: Soundtrack of My Life
   <dt>What I found</dt><dd>My music tracks my life: valence dips and spikes line up with big events, I add the most songs in hard times (2020, 2024), winter is my busiest season, and summer makes me nostalgic.</dd>
 </dl>
 
-<p class="note">Full code: <a href="https://github.com/v4rshi/portfolio/blob/master/notebooks/seasons_eda.ipynb">Jupyter notebook</a>. Data from <a href="https://exportify.net/">Exportify</a>. It shows when I <em>added</em> songs, not how often I played them.</p>
+<p class="note">Full code: <a href="https://github.com/v4rshi/varshisrinivas/blob/master/notebooks/seasons_eda.ipynb">Jupyter notebook</a>. Data from <a href="https://exportify.net/">Exportify</a>. It shows when I <em>added</em> songs, not how often I played them.</p>
 
 ## Why this project
 These years cover college in Indiana, a pandemic, and married life in San Francisco. My playlists are basically emotional journals, so I wanted to see what they say about me, and whether I'm as predictable as I think.

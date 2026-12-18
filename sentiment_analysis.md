@@ -27,7 +27,7 @@ title: Sentiment Analysis & Mood Ring
 </div>
 
 
-<p class="note">Code: <a href="https://github.com/v4rshi/portfolio/blob/master/notebooks/lyrics_extraction.ipynb">lyrics extraction &amp; cleaning</a> · <a href="https://github.com/v4rshi/portfolio/blob/master/notebooks/sentiment_analysis.ipynb">sentiment analysis</a> · <a href="https://github.com/v4rshi/portfolio/blob/master/notebooks/recommender.ipynb">recommender</a>. Data: my Spotify history, April 2016 to August 2024.</p>
+<p class="note">Code: <a href="https://github.com/v4rshi/varshisrinivas/blob/master/notebooks/lyrics_extraction.ipynb">lyrics extraction &amp; cleaning</a> · <a href="https://github.com/v4rshi/varshisrinivas/blob/master/notebooks/sentiment_analysis.ipynb">sentiment analysis</a> · <a href="https://github.com/v4rshi/varshisrinivas/blob/master/notebooks/recommender.ipynb">recommender</a>. Data: my Spotify history, April 2016 to August 2024.</p>
 
 ## How it works
 

@@ -1,6 +1,6 @@
 # Varshi Srinivas · Portfolio
 
-**Live site:** https://v4rshi.github.io/portfolio/
+**Live site:** https://v4rshi.github.io/varshisrinivas/
 
 I'm a data professional drawn to product, with most of my experience in retail analytics, from asset protection to marketing. I'm most interested in where data meets food, fashion and all things creative. Outside work I experiment in the kitchen and built [No Filter Kaapi Klub](https://www.instagram.com/no.filter.kaapi.klub), a community around my love of coffee and my South Indian culture.
 
@@ -11,8 +11,8 @@ Open to data and product analytics roles. Based in SF; open to SF, NYC, Texas or
 
 | Project | What it is | Tools |
 |---|---|---|
-| [Soundtrack of My Life](https://v4rshi.github.io/portfolio/seasons_eda.html) | Exploratory analysis of 9 years of my Spotify playlists: seasonal listening patterns, valence over time, genre Pareto, t-SNE + K-Means clustering. | Python, pandas, Plotly, scikit-learn |
-| [Sentiment Analysis & Recommender](https://v4rshi.github.io/portfolio/sentiment_analysis.html) | Lyrics pipeline with transformer-based emotion classification (sliding window over long lyrics), plus a mood-based recommender and a small web front end, [V's Musical Mood Ring](https://v4rshi.github.io/portfolio/mood_ring.html). | Python, PyTorch, Hugging Face, HTML/CSS/JS |
+| [Soundtrack of My Life](https://v4rshi.github.io/varshisrinivas/seasons_eda.html) | Exploratory analysis of 9 years of my Spotify playlists: seasonal listening patterns, valence over time, genre Pareto, t-SNE + K-Means clustering. | Python, pandas, Plotly, scikit-learn |
+| [Sentiment Analysis & Recommender](https://v4rshi.github.io/varshisrinivas/sentiment_analysis.html) | Lyrics pipeline with transformer-based emotion classification (sliding window over long lyrics), plus a mood-based recommender and a small web front end, [V's Musical Mood Ring](https://v4rshi.github.io/varshisrinivas/mood_ring.html). | Python, PyTorch, Hugging Face, HTML/CSS/JS |
 | [Travel Guide](https://v4rshi.github.io/travel_guide/) | Interactive map of my favourite eats, coffee, shops and things to do by city. ([repo](https://github.com/v4rshi/travel_guide)) | HTML, CSS, JavaScript, Leaflet |
 
 ## Notebooks
