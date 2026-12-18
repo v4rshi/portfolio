@@ -15,6 +15,7 @@ title: About me
 <div class="tiles" id="tabletop">
   <button class="obj" data-story="who" style="--r:-6deg;--ox:2px;--oy:3px;--s:1;--cx:56.7%;--cy:13.7%;--cw:7.6%"><img src="images/about/varshi-instax.webp" alt="Varshi in front of the Conservatory of Flowers in Golden Gate Park" width="571" height="900"><span class="tag">who is varshi</span></button>
   <button class="obj" data-story="work" style="--r:4deg;--ox:6px;--oy:-4px;--s:0.96;--cx:69.7%;--cy:19.0%;--cw:12.5%"><img src="images/about/macbook-upright.webp" alt="" width="900" height="641"><span class="tag">what I do</span></button>
+  <a class="obj file" href="resume.html" style="--r:-3deg;--ox:0px;--oy:0px;--s:1;--cx:30.4%;--cy:19.0%;--cw:11.5%"><img src="images/about/resume-folder.webp" alt="" width="600" height="507"><span class="tag">v_srini_resume</span></a>
   <button class="obj" data-story="kaapi" style="--r:8deg;--ox:3px;--oy:-6px;--s:0.86;--cx:43.3%;--cy:13.6%;--cw:10.8%"><img src="images/about/davara.webp" alt="" width="520" height="496"><span class="tag">kaapi klub</span></button>
   <button class="obj" data-story="travel" style="--r:6deg;--ox:-4px;--oy:-3px;--s:1;--cx:80.8%;--cy:30.8%;--cw:15.6%"><img src="images/about/boarding-pass-flat.webp" alt="" width="520" height="211"><span class="tag">travel</span></button>
   <a class="obj" href="playlist.html" style="--r:9deg;--ox:-3px;--oy:-2px;--s:0.9;--cx:80.8%;--cy:69.2%;--cw:5.1%"><img src="images/about/ipod.webp" alt="" width="220" height="520"><span class="tag">varshi's ipod</span></a>
@@ -44,7 +45,7 @@ title: About me
   <section class="story" id="story-work">
     <h3>What I do</h3>
     <p>I'm a data professional drawn to product. I started in data science consulting with manufacturing teams, and most of my experience since has been in retail analytics, from asset protection to marketing. I like turning messy data into decisions people actually use.</p>
-    <p class="story-links"><a class="btn" href="./#projects">See my projects</a> <a class="btn" href="https://github.com/v4rshi" target="_blank" rel="noopener">GitHub ↗</a> <a class="btn" href="https://www.linkedin.com/in/sriniv37/" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+    <p class="story-links"><a class="btn" href="./#projects">See my projects</a> <a class="btn" href="resume.html">Resume</a> <a class="btn" href="https://github.com/v4rshi" target="_blank" rel="noopener">GitHub ↗</a> <a class="btn" href="https://www.linkedin.com/in/sriniv37/" target="_blank" rel="noopener">LinkedIn ↗</a></p>
   </section>
 
 

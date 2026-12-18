@@ -26,6 +26,7 @@ layout: default
     </div>
     <p class="looking"><span>Open to data and product analytics roles</span><span class="sub">Based in SF · open to SF, NYC, Texas or remote</span></p>
     <div class="links">
+      <a class="btn primary" href="resume.html">Resume</a>
       <a class="btn" href="https://www.linkedin.com/in/sriniv37/" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="btn" href="mailto:v4rshi@v4rshi.anonaddy.me">Email</a>
     </div>
