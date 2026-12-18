@@ -67,7 +67,7 @@ layout: default
     </div>
   </a>
   <a class="project" href="production_scheduler.html">
-    <img src="images/scheduler_thumb.webp" alt="A schedule of orders across three production lines over three days" width="851" height="315">
+    <video src="images/scheduler_thumb.mp4" poster="images/scheduler_thumb_poster.jpg" autoplay muted loop playsinline aria-label="Who Goes First?"></video>
     <div class="body">
       <h3>Who Goes First?</h3>
       <p>An optimization model that schedules a circuit-board factory, plus a toy scheduler you can play with.</p>
