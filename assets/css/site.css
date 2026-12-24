@@ -624,3 +624,4 @@ div.project { position: relative; }
 .shop-bag a { color: var(--ink); text-decoration: none; border-bottom: 1px solid #d9dcf0; }
 .shop-bag a:hover { color: var(--accent); border-color: var(--accent); }
 @media (max-width: 560px) { .shop-bag ul { columns: 1; } .shop-bag { padding: 18px; } }
+.shop-bag li span { color: var(--ink-soft); font-size: 12px; margin-left: 4px; }

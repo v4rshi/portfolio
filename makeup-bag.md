@@ -29,21 +29,21 @@ title: Makeup bag
 
 <section class="shop-bag">
   <h2>Shop my makeup bag</h2>
-  <p>Want my makeup bag? Here is everything in it. These are plain links, not affiliate links.</p>
+  <p>Want my makeup bag? Here is everything in it, from face to lips. These are plain links, not affiliate links.</p>
   <ul>
-    <li><a href="https://www.ulta.com/p/madagascar-centella-hyalu-cica-water-fit-sun-serum-uv-spf50-pimprod2055614" target="_blank" rel="noopener">SKIN1004 Madagascar Centella Hyalu-Cica Water-Fit Sun Serum SPF 50 ↗</a></li>
-    <li><a href="https://www.sephora.com/product/dayscreen-lightweight-tinted-spf-30-mineral-sunscreen-with-ceramides-P525094" target="_blank" rel="noopener">Beauty of Joseon Tinted Mineral Dayscreen SPF 30 ↗</a></li>
-    <li><a href="https://www.sephora.com/product/one-size-by-patrick-starrr-mini-ultimate-blurring-setting-powder-P466143" target="_blank" rel="noopener">ONE/SIZE Mini Ultimate Blurring Setting Powder ↗</a></li>
-    <li><a href="https://www.sephora.com/product/the-sun-show-glowy-warmth-talc-free-baked-bronzer-P457455?skuId=2674166" target="_blank" rel="noopener">Kosas The Sun Show Glowy Warmth Talc-Free Baked Bronzer ↗</a></li>
-    <li><a href="https://www.elfcosmetics.com/halo-glow-blush-beauty-wand/84700.html" target="_blank" rel="noopener">e.l.f. Halo Glow Blush Beauty Wand ↗</a></li>
-    <li><a href="https://www.maybelline.com/eye-makeup/mascara/lash-sensational-sky-high-washable-mascara-makeup" target="_blank" rel="noopener">Maybelline Lash Sensational Sky High Mascara ↗</a></li>
-    <li><a href="https://www.sephora.com/product/12h-colorful-waterproof-retractable-eyeliner-P520015" target="_blank" rel="noopener">Sephora Collection 12HR Colorful Waterproof Retractable Eyeliner ↗</a></li>
-    <li><a href="https://www.benefitcosmetics.com/en-us/product/precisely-my-brow-wax" target="_blank" rel="noopener">Benefit Precisely, My Brow Wax ↗</a></li>
-    <li><a href="https://www.maybelline.com/lip-makeup/lipstick/super-stay-vinyl-ink-longwear-liquid-lipstick" target="_blank" rel="noopener">Maybelline Super Stay Vinyl Ink Liquid Lipcolor ↗</a></li>
-    <li><a href="https://www.ulta.com/p/outlast-lipstain-pimprod2042923" target="_blank" rel="noopener">CoverGirl Outlast Lipstain ↗</a></li>
-    <li><a href="https://mytopicals.com/products/slick-salve-lip-balm" target="_blank" rel="noopener">Topicals Slick Salve Lip Balm ↗</a></li>
-    <li><a href="https://www.elfcosmetics.com/glow-reviver-lip-oil/300229.html" target="_blank" rel="noopener">e.l.f. Glow Reviver Lip Oil ↗</a></li>
-    <li><a href="https://www.elfcosmetics.com/products/sheer-for-it-blush-tint?Color=Left+on+Red+-+sheer+red" target="_blank" rel="noopener">e.l.f. Sheer For It Blush &amp; Lip Tint (Left on Red) ↗</a></li>
+    <li><a href="https://www.ulta.com/p/madagascar-centella-hyalu-cica-water-fit-sun-serum-uv-spf50-pimprod2055614" target="_blank" rel="noopener">SPF ↗</a> <span>SKIN1004</span></li>
+    <li><a href="https://www.sephora.com/product/dayscreen-lightweight-tinted-spf-30-mineral-sunscreen-with-ceramides-P525094" target="_blank" rel="noopener">Tinted SPF ↗</a> <span>Beauty of Joseon</span></li>
+    <li><a href="https://www.sephora.com/product/one-size-by-patrick-starrr-mini-ultimate-blurring-setting-powder-P466143" target="_blank" rel="noopener">Setting powder ↗</a> <span>ONE/SIZE</span></li>
+    <li><a href="https://www.sephora.com/product/the-sun-show-glowy-warmth-talc-free-baked-bronzer-P457455?skuId=2674166" target="_blank" rel="noopener">Bronzer ↗</a> <span>Kosas</span></li>
+    <li><a href="https://www.elfcosmetics.com/halo-glow-blush-beauty-wand/84700.html" target="_blank" rel="noopener">Blush ↗</a> <span>e.l.f.</span></li>
+    <li><a href="https://www.elfcosmetics.com/products/sheer-for-it-blush-tint?Color=Left+on+Red+-+sheer+red" target="_blank" rel="noopener">Cheek stain ↗</a> <span>e.l.f.</span></li>
+    <li><a href="https://www.benefitcosmetics.com/en-us/product/precisely-my-brow-wax" target="_blank" rel="noopener">Eyebrow wax ↗</a> <span>Benefit</span></li>
+    <li><a href="https://www.sephora.com/product/12h-colorful-waterproof-retractable-eyeliner-P520015" target="_blank" rel="noopener">Eyeliner ↗</a> <span>Sephora Collection</span></li>
+    <li><a href="https://www.maybelline.com/eye-makeup/mascara/lash-sensational-sky-high-washable-mascara-makeup" target="_blank" rel="noopener">Mascara ↗</a> <span>Maybelline</span></li>
+    <li><a href="https://www.ulta.com/p/outlast-lipstain-pimprod2042923" target="_blank" rel="noopener">Lip liner ↗</a> <span>CoverGirl</span></li>
+    <li><a href="https://www.maybelline.com/lip-makeup/lipstick/super-stay-vinyl-ink-longwear-liquid-lipstick" target="_blank" rel="noopener">Lipstick ↗</a> <span>Maybelline</span></li>
+    <li><a href="https://mytopicals.com/products/slick-salve-lip-balm" target="_blank" rel="noopener">Lip balm ↗</a> <span>Topicals</span></li>
+    <li><a href="https://www.elfcosmetics.com/glow-reviver-lip-oil/300229.html" target="_blank" rel="noopener">Lip oil ↗</a> <span>e.l.f.</span></li>
   </ul>
 </section>
 
