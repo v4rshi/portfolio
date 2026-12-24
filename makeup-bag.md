@@ -23,8 +23,8 @@ title: Makeup bag
   <button class="obj" data-title="Benefit Precisely, My Brow Wax" data-note="In my makeup bag." data-href="https://www.benefitcosmetics.com/en-us/product/precisely-my-brow-wax" data-label="Shop it ↗" style="--x:78.4%;--y:40.3%;--w:2.9%;--r:-18deg;--mx:45.9%;--my:58.6%;--mw:4.7%"><img src="images/about/mk-brow-wax.webp" alt="" width="79" height="520"><span class="tag">Benefit brow wax</span></button>
   <button class="obj" data-title="Maybelline Super Stay Vinyl Ink Liquid Lipcolor" data-note="In my makeup bag." data-href="https://www.maybelline.com/lip-makeup/lipstick/super-stay-vinyl-ink-longwear-liquid-lipstick" data-label="Shop it ↗" style="--x:82.9%;--y:9.6%;--w:4.5%;--r:12deg;--mx:84.0%;--my:59.7%;--mw:7.4%"><img src="images/about/mk-vinyl-ink.webp" alt="" width="124" height="520"><span class="tag">Maybelline Vinyl Ink</span></button>
   <button class="obj" data-title="Topicals Slick Salve Lip Balm" data-note="In my makeup bag." data-href="https://mytopicals.com/products/slick-salve-lip-balm" data-label="Shop it ↗" style="--x:70.4%;--y:60.8%;--w:4.5%;--r:-48deg;--mx:68.0%;--my:79.8%;--mw:7.3%"><img src="images/about/mk-topicals-slick-salve.webp" alt="" width="142" height="520"><span class="tag">Topicals Slick Salve</span></button>
-  <button class="obj" data-title="e.l.f. Glow Reviver Lip Oil" data-note="In my makeup bag." data-href="https://www.elfcosmetics.com/glow-reviver-lip-oil/300229.html" data-label="Shop it ↗" style="--x:13.6%;--y:70.2%;--w:4.5%;--r:18deg;--mx:8.0%;--my:39.6%;--mw:7.3%"><img src="images/about/lip-oil.webp" alt="" width="189" height="520"><span class="tag">e.l.f. lip oil</span></button>
-  <button class="obj" data-title="e.l.f. Sheer For It Blush &amp; Lip Tint in Left on Red" data-note="In my makeup bag." data-href="https://www.elfcosmetics.com/products/sheer-for-it-blush-tint?Color=Left+on+Red+-+sheer+red" data-label="Shop it ↗" style="--x:89.6%;--y:62.5%;--w:4.5%;--r:-24deg;--mx:23.2%;--my:58.2%;--mw:7.3%"><img src="images/about/mk-lip-oil-red.webp" alt="" width="189" height="520"><span class="tag">e.l.f. blush &amp; lip tint</span></button>
+  <button class="obj" data-title="e.l.f. Sheer For It Blush &amp; Lip Tint in Maple Latte" data-note="In my makeup bag." data-href="https://www.elfcosmetics.com/products/sheer-for-it-blush-tint?Color=Maple+Latte+-+brown" data-label="Shop it ↗" style="--x:13.6%;--y:70.2%;--w:4.5%;--r:18deg;--mx:8.0%;--my:39.6%;--mw:7.3%"><img src="images/about/lip-oil.webp" alt="" width="189" height="520"><span class="tag">e.l.f. tint · maple latte</span></button>
+  <button class="obj" data-title="e.l.f. Sheer For It Blush &amp; Lip Tint in Pink Positive" data-note="In my makeup bag." data-href="https://www.elfcosmetics.com/products/sheer-for-it-blush-tint?Color=Pink+Positive+-+sheer+pink" data-label="Shop it ↗" style="--x:89.6%;--y:62.5%;--w:4.5%;--r:-24deg;--mx:23.2%;--my:58.2%;--mw:7.3%"><img src="images/about/mk-lip-oil-red.webp" alt="" width="189" height="520"><span class="tag">e.l.f. tint · pink positive</span></button>
 </div>
 
 <section class="shop-bag">
@@ -36,14 +36,14 @@ title: Makeup bag
     <li><a href="https://www.sephora.com/product/one-size-by-patrick-starrr-mini-ultimate-blurring-setting-powder-P466143" target="_blank" rel="noopener">Setting powder ↗</a> <span>ONE/SIZE</span></li>
     <li><a href="https://www.sephora.com/product/the-sun-show-glowy-warmth-talc-free-baked-bronzer-P457455?skuId=2674166" target="_blank" rel="noopener">Bronzer ↗</a> <span>Kosas</span></li>
     <li><a href="https://www.elfcosmetics.com/halo-glow-blush-beauty-wand/84700.html" target="_blank" rel="noopener">Blush ↗</a> <span>e.l.f.</span></li>
-    <li><a href="https://www.elfcosmetics.com/products/sheer-for-it-blush-tint?Color=Left+on+Red+-+sheer+red" target="_blank" rel="noopener">Cheek stain ↗</a> <span>e.l.f.</span></li>
+    <li><a href="https://www.elfcosmetics.com/products/sheer-for-it-blush-tint?Color=Maple+Latte+-+brown" target="_blank" rel="noopener">Cheek stain ↗</a> <span>e.l.f., Maple Latte</span></li>
+    <li><a href="https://www.elfcosmetics.com/products/sheer-for-it-blush-tint?Color=Pink+Positive+-+sheer+pink" target="_blank" rel="noopener">Cheek stain ↗</a> <span>e.l.f., Pink Positive</span></li>
     <li><a href="https://www.benefitcosmetics.com/en-us/product/precisely-my-brow-wax" target="_blank" rel="noopener">Eyebrow wax ↗</a> <span>Benefit</span></li>
     <li><a href="https://www.sephora.com/product/12h-colorful-waterproof-retractable-eyeliner-P520015" target="_blank" rel="noopener">Eyeliner ↗</a> <span>Sephora Collection</span></li>
     <li><a href="https://www.maybelline.com/eye-makeup/mascara/lash-sensational-sky-high-washable-mascara-makeup" target="_blank" rel="noopener">Mascara ↗</a> <span>Maybelline</span></li>
     <li><a href="https://www.ulta.com/p/outlast-lipstain-pimprod2042923" target="_blank" rel="noopener">Lip liner ↗</a> <span>CoverGirl</span></li>
     <li><a href="https://www.maybelline.com/lip-makeup/lipstick/super-stay-vinyl-ink-longwear-liquid-lipstick" target="_blank" rel="noopener">Lipstick ↗</a> <span>Maybelline</span></li>
     <li><a href="https://mytopicals.com/products/slick-salve-lip-balm" target="_blank" rel="noopener">Lip balm ↗</a> <span>Topicals</span></li>
-    <li><a href="https://www.elfcosmetics.com/glow-reviver-lip-oil/300229.html" target="_blank" rel="noopener">Lip oil ↗</a> <span>e.l.f.</span></li>
   </ul>
 </section>
 
