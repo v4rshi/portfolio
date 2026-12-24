@@ -24,7 +24,7 @@ title: Makeup bag
   <button class="obj" data-title="Maybelline Super Stay Vinyl Ink Liquid Lipcolor" data-note="In my makeup bag." data-href="https://www.maybelline.com/lip-makeup/lipstick/super-stay-vinyl-ink-longwear-liquid-lipstick" data-label="Shop it ↗" style="--x:82.9%;--y:9.6%;--w:4.5%;--r:12deg;--mx:84.0%;--my:59.7%;--mw:7.4%"><img src="images/about/mk-vinyl-ink.webp" alt="" width="124" height="520"><span class="tag">Maybelline Vinyl Ink</span></button>
   <button class="obj" data-title="Topicals Slick Salve Lip Balm" data-note="In my makeup bag." data-href="https://mytopicals.com/products/slick-salve-lip-balm" data-label="Shop it ↗" style="--x:70.4%;--y:60.8%;--w:4.5%;--r:-48deg;--mx:68.0%;--my:79.8%;--mw:7.3%"><img src="images/about/mk-topicals-slick-salve.webp" alt="" width="142" height="520"><span class="tag">Topicals Slick Salve</span></button>
   <button class="obj" data-title="e.l.f. Glow Reviver Lip Oil" data-note="In my makeup bag." data-href="https://www.elfcosmetics.com/glow-reviver-lip-oil/300229.html" data-label="Shop it ↗" style="--x:13.6%;--y:70.2%;--w:4.5%;--r:18deg;--mx:8.0%;--my:39.6%;--mw:7.3%"><img src="images/about/lip-oil.webp" alt="" width="189" height="520"><span class="tag">e.l.f. lip oil</span></button>
-  <button class="obj" data-title="e.l.f. Glow Reviver Lip Oil (a second shade)" data-note="In my makeup bag." data-href="https://www.elfcosmetics.com/glow-reviver-lip-oil/300229.html" data-label="Shop it ↗" style="--x:89.6%;--y:62.5%;--w:4.5%;--r:-24deg;--mx:23.2%;--my:58.2%;--mw:7.3%"><img src="images/about/mk-lip-oil-red.webp" alt="" width="189" height="520"><span class="tag">e.l.f. lip oil</span></button>
+  <button class="obj" data-title="e.l.f. Sheer For It Blush &amp; Lip Tint in Left on Red" data-note="In my makeup bag." data-href="https://www.elfcosmetics.com/products/sheer-for-it-blush-tint?Color=Left+on+Red+-+sheer+red" data-label="Shop it ↗" style="--x:89.6%;--y:62.5%;--w:4.5%;--r:-24deg;--mx:23.2%;--my:58.2%;--mw:7.3%"><img src="images/about/mk-lip-oil-red.webp" alt="" width="189" height="520"><span class="tag">e.l.f. blush &amp; lip tint</span></button>
 </div>
 
 <section class="shop-bag">
@@ -43,6 +43,7 @@ title: Makeup bag
     <li><a href="https://www.ulta.com/p/outlast-lipstain-pimprod2042923" target="_blank" rel="noopener">CoverGirl Outlast Lipstain ↗</a></li>
     <li><a href="https://mytopicals.com/products/slick-salve-lip-balm" target="_blank" rel="noopener">Topicals Slick Salve Lip Balm ↗</a></li>
     <li><a href="https://www.elfcosmetics.com/glow-reviver-lip-oil/300229.html" target="_blank" rel="noopener">e.l.f. Glow Reviver Lip Oil ↗</a></li>
+    <li><a href="https://www.elfcosmetics.com/products/sheer-for-it-blush-tint?Color=Left+on+Red+-+sheer+red" target="_blank" rel="noopener">e.l.f. Sheer For It Blush &amp; Lip Tint (Left on Red) ↗</a></li>
   </ul>
 </section>
 
