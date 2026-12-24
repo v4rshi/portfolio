@@ -614,3 +614,13 @@ div.project { position: relative; }
 .lock-row input { flex: 1; min-width: 0; font: inherit; font-size: 14px; padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; outline: none; }
 .lock-row input:focus { border-color: var(--accent); }
 .lock-error { color: #C2452D !important; margin-top: 8px; }
+
+/* Makeup bag: shopping list */
+.shop-bag { max-width: 640px; margin: 36px auto 10px; padding: 22px 26px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.shop-bag h2 { margin: 0 0 6px; }
+.shop-bag p { margin: 0 0 12px; font-size: 14px; color: var(--ink-soft); }
+.shop-bag ul { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 28px; }
+.shop-bag li { break-inside: avoid; margin: 0 0 8px; font-size: 14px; line-height: 1.4; }
+.shop-bag a { color: var(--ink); text-decoration: none; border-bottom: 1px solid #d9dcf0; }
+.shop-bag a:hover { color: var(--accent); border-color: var(--accent); }
+@media (max-width: 560px) { .shop-bag ul { columns: 1; } .shop-bag { padding: 18px; } }
