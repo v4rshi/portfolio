@@ -630,5 +630,12 @@ div.project { position: relative; }
 @media (max-width: 960px) {
   .hero-things { display: block; text-align: center; margin: 0 auto 14px; }
   .hero-things a { position: relative; left: auto; right: auto; top: auto; width: 86px; margin: 0 auto; }
-  .hero-things .doodles, .hero-things .doodle-text { display: none; }
+  .hero-things .doodle-text { font-size: 10px; left: -66px; top: -8px; }
 }
+/* Tapping the polaroid on a phone pops the doodles in, then opens the About page */
+.hero-things a.pop .d { opacity: 1; transform: scale(1); }
+.hero-things a.pop .d2 { transition-delay: .05s; } .hero-things a.pop .d3 { transition-delay: .1s; } .hero-things a.pop .d4 { transition-delay: .15s; }
+.hero-things a.pop .d6 { transition-delay: .2s; } .hero-things a.pop .d7 { transition-delay: .25s; } .hero-things a.pop .d8 { transition-delay: .3s; } .hero-things a.pop .d9 { transition-delay: .12s; }
+.hero-things a.pop img { transform: translateY(-5px) rotate(var(--r)) scale(1.05); }
+.hero-things a.pop .doodle-text { transform: translateY(-5px) rotate(-12deg); }
+.hero-things a.pop .always { transform: translateY(-6px); }

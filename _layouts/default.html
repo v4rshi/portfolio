@@ -60,6 +60,17 @@
       }
       setTimeout(type, 300);
     })();
+    // On touch screens, the first tap on the home polaroid shows the doodles, then opens the page.
+    (function () {
+      var a = document.querySelector('.hero-things a');
+      if (!a || !window.matchMedia('(hover: none)').matches) return;
+      a.addEventListener('click', function (e) {
+        if (a.classList.contains('pop')) return;
+        e.preventDefault(); a.classList.add('pop');
+        setTimeout(function () { location.href = a.href; }, 900);
+      });
+      window.addEventListener('pageshow', function () { a.classList.remove('pop'); });
+    })();
   </script>
   <script>
     // Home page only: keep the top bar out of the way until you scroll past the hero buttons.
