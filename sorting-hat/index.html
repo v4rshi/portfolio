@@ -80,11 +80,9 @@
   <section id="setup" class="hidden">
     <div class="card">
       <h2>Host setup</h2>
-      <p class="muted">Type everyone's name, one per line. Kids go in their own box so they get spread across the houses too. The hat keeps every house within one person of the others.</p>
-      <label for="kids">Kids</label>
-      <textarea id="kids" placeholder="One name per line"></textarea>
-      <label for="adults">Adults</label>
-      <textarea id="adults" placeholder="One name per line"></textarea>
+      <p class="muted">Type everyone's name, one per line. The hat keeps every house within one person of the others.</p>
+      <label for="guests">Guest list</label>
+      <textarea id="guests" placeholder="One name per line" style="min-height:200px"></textarea>
       <p class="muted" id="sizes"></p>
       <div class="row">
         <button class="primary" id="make">Create party link</button>
@@ -193,8 +191,8 @@
   function linkFor(p) { return location.origin + location.pathname + '#p=' + encode(p); }
 
   // ---- balanced sorting ----
-  // People are taken in order (kids first, then adults). Every block of 4 gets the 4 houses
-  // in a seeded random order, so no house is ever more than 1 ahead, kids are spread out,
+  // People are taken in list order. Every block of 4 gets the 4 houses
+  // in a seeded random order, so no house is ever more than 1 ahead,
   // and adding names to the end never changes anyone already sorted.
   function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   function blockOrder(seed, block) {
@@ -213,18 +211,17 @@
 
   // ---- host setup ----
   function updateSizes() {
-    var n = cleanList($('kids').value).length + cleanList($('adults').value).length;
+    var n = cleanList($('guests').value).length;
     if (!n) { $('sizes').textContent = ''; return; }
     var base = Math.floor(n / 4), extra = n % 4, sizes = [];
     for (var i = 0; i < 4; i++) sizes.push(base + (i < extra ? 1 : 0));
     $('sizes').textContent = n + ' people, so houses of ' + sizes.join(', ') + '.';
   }
-  $('kids').addEventListener('input', updateSizes);
-  $('adults').addEventListener('input', updateSizes);
+  $('guests').addEventListener('input', updateSizes);
 
   $('make').addEventListener('click', function () {
-    var k = cleanList($('kids').value), a = cleanList($('adults').value);
-    if (k.length + a.length < 2) { $('sizes').textContent = 'Add at least two names first.'; return; }
+    var k = [], a = cleanList($('guests').value);
+    if (a.length < 2) { $('sizes').textContent = 'Add at least two names first.'; return; }
     var old = party();
     var p = { k: k, a: a, s: (old && old.s) || Math.floor(Math.random() * 1e9) };
     store.set('host-party', encode(p));
@@ -262,7 +259,7 @@
   });
   $('clearDevice').addEventListener('click', function () { clearSorted(); store.del('host-party'); this.textContent = 'Cleared'; });
   function confirmSafe(msg) { try { return window.confirm(msg); } catch (e) { return true; } }
-  function fillSetup(p) { if (!p) return; $('kids').value = p.k.join('\n'); $('adults').value = p.a.join('\n'); updateSizes(); }
+  function fillSetup(p) { if (!p) return; $('guests').value = p.k.concat(p.a).join('\n'); updateSizes(); }
 
   // ---- guest flow ----
   var current = null, answers = 0;
