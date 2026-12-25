@@ -625,3 +625,10 @@ div.project { position: relative; }
 .shop-bag a:hover { color: var(--accent); border-color: var(--accent); }
 @media (max-width: 560px) { .shop-bag ul { columns: 1; } .shop-bag { padding: 18px; } }
 .shop-bag li span { color: var(--ink-soft); font-size: 12px; margin-left: 4px; }
+
+/* Phones: small polaroid at the top of the home page */
+@media (max-width: 960px) {
+  .hero-things { display: block; text-align: center; margin: 0 auto 14px; }
+  .hero-things a { position: relative; left: auto; right: auto; top: auto; width: 86px; margin: 0 auto; }
+  .hero-things .doodles, .hero-things .doodle-text { display: none; }
+}
