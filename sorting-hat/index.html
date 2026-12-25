@@ -63,6 +63,10 @@
   .center { text-align: center; }
   a { color: var(--gold); }
   .hidden { display: none !important; }
+  #qrBox { position: fixed; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(10,8,16,.96); }
+  #qrBox.hidden { display: none !important; }
+  .qr-inner { text-align: center; }
+  #qrCanvas { width: min(82vw, 420px); height: auto; background: #fff; border-radius: 18px; padding: 0; margin-top: 10px; box-shadow: 0 0 0 6px var(--gold), 0 20px 60px rgba(0,0,0,.5); }
   #hall { position: fixed; inset: 0; z-index: 0; pointer-events: none;
     background: url(great-hall.jpg) center 40% / cover no-repeat; filter: saturate(.8) brightness(.8); }
   #hall::after { content: ""; position: absolute; inset: 0;
@@ -103,10 +107,11 @@
       <p class="muted">Send this to everyone. They open it, tap their name, answer three questions and get sorted. Everyone's phone works out the same houses, so the split is always even.</p>
       <div class="link" id="partyLink"></div>
       <div class="row">
-        <button class="primary" id="copy">Copy link</button>
+        <button class="primary" id="showQr">Show QR code</button>
+        <button id="copy">Copy link</button>
         <button id="openGuest">Open as a guest</button>
       </div>
-      <p class="muted">Passing one phone around instead? Tap "Open as a guest" and use "Next person" after each reveal.</p>
+      <p class="muted">Each phone sorts one person and then remembers them. Testing on your own phone? Tap "Clear this device" below afterwards to sort again.</p>
     </div>
     <div class="card">
       <div class="row" style="margin-top:0;justify-content:space-between">
@@ -156,14 +161,23 @@
   <!-- GUEST: RESULT -->
   <section id="result" class="hidden">
     <div class="reveal" id="reveal"></div>
-    <div class="row" style="justify-content:center">
-      <button class="primary" id="next">Next person</button>
-    </div>
+    <p class="center muted" style="margin-top:16px">The hat has spoken. Your house is saved on this phone.</p>
   </section>
 
   <p class="center muted" style="margin-top:28px"><a href="#" id="hostLink">Host setup</a></p>
 </div>
+<div id="qrBox" class="hidden" role="dialog" aria-label="QR code">
+  <div class="qr-inner">
+    <h1 style="margin:0 0 4px">Scan to be sorted</h1>
+    <canvas id="qrCanvas" width="600" height="600"></canvas>
+    <div class="row" style="justify-content:center">
+      <button class="primary" id="qrDownload">Save image</button>
+      <button id="qrClose">Close</button>
+    </div>
+  </div>
+</div>
 
+<script src="qrcode.js"></script>
 <script>
 (function () {
   var HOUSES = [
@@ -193,8 +207,16 @@
   // ---- party data lives in the link, so every phone agrees ----
   function encode(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function decode(s) { try { s = s.replace(/-/g, '+').replace(/_/g, '/'); return JSON.parse(decodeURIComponent(escape(atob(s)))); } catch (e) { return null; } }
-  function party() { var m = location.hash.match(/p=([^&]+)/); return m ? decode(m[1]) : null; }
-  function linkFor(p) { return location.origin + location.pathname + '#p=' + encode(p); }
+  // Short party links: #g=SEED~Name|Name|Name (old #p= links still work)
+  function partyHash(p) {
+    return 'g=' + p.s + '~' + p.k.concat(p.a).map(function (n) { return encodeURIComponent(n).replace(/%20/g, '+'); }).join('|');
+  }
+  function party() {
+    var g = location.hash.match(/g=(\d+)~([^&]*)/);
+    if (g) return { s: +g[1], k: [], a: g[2].split('|').filter(Boolean).map(function (n) { try { return decodeURIComponent(n.replace(/\+/g, ' ')); } catch (e) { return n; } }) };
+    var m = location.hash.match(/p=([^&]+)/); return m ? decode(m[1]) : null;
+  }
+  function linkFor(p) { return location.origin + location.pathname + '#' + partyHash(p); }
 
   // ---- balanced sorting ----
   // People are taken in list order. Every block of 4 gets the 4 houses
@@ -231,7 +253,7 @@
     var old = party();
     var p = { k: k, a: a, s: (old && old.s) || Math.floor(Math.random() * 1e9) };
     store.set('host-party', encode(p));
-    location.hash = 'host&p=' + encode(p);
+    location.hash = 'host&' + partyHash(p);
     route();
   });
 
@@ -251,7 +273,21 @@
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt('Copy this link:', url); });
     else prompt('Copy this link:', url);
   });
-  $('openGuest').addEventListener('click', function () { location.hash = 'p=' + location.hash.split('p=')[1]; route(); });
+  function drawQr(url) {
+    var L = window.QRCodeLib, q = new L.QRCode(-1, L.ECL.M); q.addData(url); q.make();
+    var n = q.getModuleCount(), quiet = 4, cv = $('qrCanvas'), cell = Math.floor(600 / (n + quiet * 2)), size = cell * (n + quiet * 2);
+    cv.width = cv.height = size;
+    var g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, size, size); g.fillStyle = '#14121c';
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) g.fillRect((c + quiet) * cell, (r + quiet) * cell, cell, cell);
+  }
+  $('showQr').addEventListener('click', function () {
+    try { drawQr(linkFor(party())); $('qrBox').classList.remove('hidden'); } catch (e) { alert('Sorry, the QR code could not be drawn. Use Copy link instead.'); }
+  });
+  $('qrClose').addEventListener('click', function () { $('qrBox').classList.add('hidden'); });
+  $('qrDownload').addEventListener('click', function () {
+    var a = document.createElement('a'); a.download = 'sorting-hat-qr.png'; a.href = $('qrCanvas').toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove();
+  });
+  $('openGuest').addEventListener('click', function () { location.hash = partyHash(party()); route(); });
   $('toggleAll').addEventListener('click', function () {
     var hidden = $('allHouses').classList.toggle('hidden');
     this.textContent = hidden ? 'Show (spoilers!)' : 'Hide';
@@ -261,7 +297,7 @@
     if (!confirmSafe('Reshuffle everyone into new houses? The old link will stop matching.')) return;
     var p = party(); p.s = Math.floor(Math.random() * 1e9);
     store.set('host-party', encode(p)); clearSorted();
-    location.hash = 'host&p=' + encode(p); route();
+    location.hash = 'host&' + partyHash(p); route();
   });
   $('clearDevice').addEventListener('click', function () { clearSorted(); store.del('host-party'); this.textContent = 'Cleared'; });
   function confirmSafe(msg) { try { return window.confirm(msg); } catch (e) { return true; } }
@@ -272,7 +308,7 @@
   function sortedKey(p) { return 'sorted-' + p.s; }
   function sortedList(p) { try { return JSON.parse(store.get(sortedKey(p)) || '[]'); } catch (e) { return []; } }
   function markSorted(p, name) { var l = sortedList(p); if (l.indexOf(name) < 0) l.push(name); store.set(sortedKey(p), JSON.stringify(l)); }
-  function clearSorted() { try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('sorted-') === 0) store.del(k); }); } catch (e) {} }
+  function clearSorted() { try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('sorted-') === 0 || k.indexOf('me-') === 0) store.del(k); }); } catch (e) {} }
 
   function renderPick(p) {
     var q = $('search').value.trim().toLowerCase(), done = sortedList(p);
@@ -314,12 +350,16 @@
   function reveal() {
     var p = party(), person = people(p)[current], h = houseOf(p, current);
     markSorted(p, person.name);
+    store.set('me-' + p.s, String(current));
+    showResult(p, current);
+  }
+  function showResult(p, index) {
+    var person = people(p)[index], h = houseOf(p, index);
     var el = $('reveal');
     el.className = 'reveal h-' + h;
     el.innerHTML = '<div class="who">' + esc(person.name) + ', you belong in...</div><div class="house">' + HOUSES[h].name.toUpperCase() + '!</div><div class="traits">' + HOUSES[h].traits + '</div>';
     show('result');
   }
-  $('next').addEventListener('click', function () { $('search').value = ''; renderPick(party()); show('pick'); });
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
@@ -327,7 +367,7 @@
   $('hostLink').addEventListener('click', function (e) {
     e.preventDefault();
     var p = party() || decode(store.get('host-party') || '');
-    location.hash = p ? 'host&p=' + encode(p) : 'host';
+    location.hash = p ? 'host&' + partyHash(p) : 'host';
     route();
   });
   function route() {
@@ -335,6 +375,8 @@
     $('hostLink').parentNode.classList.toggle('hidden', host);
     if (host && p) { renderHost(p); show('hostView'); return; }
     if (host || !p) { fillSetup(decode(store.get('host-party') || '')); show('setup'); return; }
+    var me = store.get('me-' + p.s);
+    if (me !== null && people(p)[+me]) { showResult(p, +me); return; }
     renderPick(p); show('pick');
   }
   window.addEventListener('hashchange', route);
