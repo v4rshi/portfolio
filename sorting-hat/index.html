@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sorting Hat · Christmas Party</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --ink:#f6efe0; --soft:#cbbfa6; --bg:#14121c; --card:#1f1b2b; --line:#3a3350; --gold:#e8c26a; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body { background: radial-gradient(1200px 600px at 50% -10%, #2c2440 0%, var(--bg) 60%) fixed; color: var(--ink);
+    font: 16px/1.5 Georgia, "Times New Roman", serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 28px 18px 60px; }
+  h1 { font-size: 30px; line-height: 1.15; margin: 8px 0 6px; text-align: center; letter-spacing: .01em; }
+  h2 { font-size: 20px; margin: 0 0 10px; }
+  .sub { text-align: center; color: var(--soft); margin: 0 0 22px; font-style: italic; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; margin: 14px 0; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  label { display: block; font-size: 14px; color: var(--soft); margin: 10px 0 6px; }
+  textarea, input[type=text] { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: #15121e; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; outline: none; }
+  textarea { min-height: 110px; resize: vertical; }
+  textarea:focus, input:focus { border-color: var(--gold); }
+  button { font: inherit; font-size: 16px; cursor: pointer; border-radius: 999px; padding: 11px 20px; border: 1px solid var(--line); background: transparent; color: var(--ink); }
+  button.primary { background: var(--gold); color: #1a1420; border-color: var(--gold); font-weight: bold; }
+  button.small { font-size: 13px; padding: 6px 12px; }
+  button:disabled { opacity: .45; cursor: default; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+  .muted { color: var(--soft); font-size: 14px; }
+  .names { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .names button { padding: 8px 14px; font-size: 15px; }
+  .names button.done { opacity: .5; }
+  .link { word-break: break-all; font-size: 12px; color: var(--soft); background: #15121e; border-radius: 10px; padding: 8px 10px; margin-top: 10px; }
+  .q { font-size: 19px; margin: 0 0 14px; }
+  .opts { display: grid; gap: 10px; }
+  .opts button { text-align: left; border-radius: 14px; padding: 12px 16px; }
+  .opts button:hover { border-color: var(--gold); }
+  .progress { text-align: center; color: var(--soft); font-size: 13px; margin-bottom: 8px; }
+  .hat { font-size: 64px; text-align: center; line-height: 1; margin: 6px 0; }
+  .thinking p { text-align: center; font-style: italic; color: var(--soft); min-height: 1.5em; }
+  .wobble { animation: wobble .6s ease-in-out infinite alternate; display: inline-block; }
+  @keyframes wobble { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+  .reveal { text-align: center; border-radius: 20px; padding: 26px 18px; color: #fff; animation: pop .6s cubic-bezier(.2,.9,.3,1.3); }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .reveal .who { font-size: 15px; opacity: .85; }
+  .reveal .house { font-size: 40px; font-weight: bold; margin: 6px 0; letter-spacing: .02em; }
+  .reveal .traits { font-style: italic; opacity: .9; }
+  .h-0 { background: linear-gradient(135deg, #7f0909, #b5341c); box-shadow: inset 0 0 0 3px #d3a625; }
+  .h-1 { background: linear-gradient(135deg, #d8a300, #ecb939); color: #221a00 !important; box-shadow: inset 0 0 0 3px #372e29; }
+  .h-2 { background: linear-gradient(135deg, #0e1a40, #222f5b); box-shadow: inset 0 0 0 3px #946b2d; }
+  .h-3 { background: linear-gradient(135deg, #1a472a, #2a623d); box-shadow: inset 0 0 0 3px #aaaaaa; }
+  .table { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .table > div { border-radius: 14px; padding: 12px; color: #fff; }
+  .table h3 { margin: 0 0 6px; font-size: 17px; }
+  .table ul { margin: 0; padding-left: 18px; font-size: 14px; }
+  .table .count { float: right; font-size: 13px; opacity: .85; }
+  .tag { font-size: 11px; opacity: .8; }
+  .center { text-align: center; }
+  a { color: var(--gold); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hat">🎩</div>
+  <h1>The Sorting Hat</h1>
+  <p class="sub">Christmas house party edition</p>
+
+  <!-- HOST SETUP -->
+  <section id="setup" class="hidden">
+    <div class="card">
+      <h2>Host setup</h2>
+      <p class="muted">Type everyone's name, one per line. Kids go in their own box so they get spread across the houses too. The hat keeps every house within one person of the others.</p>
+      <label for="kids">Kids</label>
+      <textarea id="kids" placeholder="One name per line"></textarea>
+      <label for="adults">Adults</label>
+      <textarea id="adults" placeholder="One name per line"></textarea>
+      <p class="muted" id="sizes"></p>
+      <div class="row">
+        <button class="primary" id="make">Create party link</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOST: LINK + FULL LIST -->
+  <section id="hostView" class="hidden">
+    <div class="card">
+      <h2>Your party link</h2>
+      <p class="muted">Send this to everyone. They open it, tap their name, answer three questions and get sorted. Everyone's phone works out the same houses, so the split is always even.</p>
+      <div class="link" id="partyLink"></div>
+      <div class="row">
+        <button class="primary" id="copy">Copy link</button>
+        <button id="openGuest">Open as a guest</button>
+      </div>
+      <p class="muted">Passing one phone around instead? Tap "Open as a guest" and use "Next person" after each reveal.</p>
+    </div>
+    <div class="card">
+      <div class="row" style="margin-top:0;justify-content:space-between">
+        <h2 style="margin:0">All houses</h2>
+        <button class="small" id="toggleAll">Show (spoilers!)</button>
+      </div>
+      <div id="allHouses" class="table hidden"></div>
+    </div>
+    <div class="card">
+      <h2>Testing and resets</h2>
+      <p class="muted">"Reshuffle" makes a brand-new link with new houses, so the old link stops matching. Only reshuffle before you send it. Late arrivals: add their names at the end of the list and send the new link. Everyone already sorted keeps their house.</p>
+      <div class="row">
+        <button id="editList">Edit guest list</button>
+        <button id="reshuffle">Reshuffle</button>
+        <button id="clearDevice">Clear this device</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUEST: PICK NAME -->
+  <section id="pick" class="hidden">
+    <div class="card">
+      <h2>Who's being sorted?</h2>
+      <input type="text" id="search" placeholder="Start typing your name" autocomplete="off">
+      <div class="names" id="nameList"></div>
+      <p class="muted" style="margin-top:14px">Not on the list? Ask the host to add you.</p>
+    </div>
+  </section>
+
+  <!-- GUEST: QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="card">
+      <div class="progress" id="qProgress"></div>
+      <p class="q" id="qText"></p>
+      <div class="opts" id="qOpts"></div>
+    </div>
+  </section>
+
+  <!-- GUEST: THINKING -->
+  <section id="thinking" class="hidden">
+    <div class="card thinking">
+      <div class="hat"><span class="wobble">🎩</span></div>
+      <p id="thinkText"></p>
+    </div>
+  </section>
+
+  <!-- GUEST: RESULT -->
+  <section id="result" class="hidden">
+    <div class="reveal" id="reveal"></div>
+    <div class="row" style="justify-content:center">
+      <button class="primary" id="next">Next person</button>
+    </div>
+  </section>
+
+  <p class="center muted" style="margin-top:28px"><a href="#" id="hostLink">Host setup</a></p>
+</div>
+
+<script>
+(function () {
+  var HOUSES = [
+    { name: 'Gryffindor', traits: 'Brave, bold, first on the dance floor.' },
+    { name: 'Hufflepuff', traits: 'Loyal, warm, in charge of snacks.' },
+    { name: 'Ravenclaw', traits: 'Clever, curious, wins every quiz.' },
+    { name: 'Slytherin', traits: 'Ambitious, cunning, already planning to win.' }
+  ];
+  var QUESTIONS = [
+    { q: 'Pick a party job.', a: ['Starting the games', 'Making sure everyone has a drink', 'Running the music', 'Hiding the best snacks for later'] },
+    { q: 'Your ideal holiday treat?', a: ['Something flaming and dramatic', 'Warm cookies straight from the oven', 'A fancy chocolate you have to explain', 'Whatever everyone else wants'] },
+    { q: 'In a snowball fight you are...', a: ['Charging in, no plan', 'Building a fort for the team', 'Calculating the perfect angle', 'Making secret alliances'] }
+  ];
+  var THINKING = ['Hmm... difficult. Very difficult.', 'Plenty of courage, I see...', 'Not a bad mind, either...', 'Ah, I know just where to put you...'];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var screens = ['setup', 'hostView', 'pick', 'quiz', 'thinking', 'result'];
+  function show(id) { screens.forEach(function (s) { $(s).classList.toggle('hidden', s !== id); }); window.scrollTo(0, 0); }
+
+  // ---- storage that never breaks the page ----
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+
+  // ---- party data lives in the link, so every phone agrees ----
+  function encode(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function decode(s) { try { s = s.replace(/-/g, '+').replace(/_/g, '/'); return JSON.parse(decodeURIComponent(escape(atob(s)))); } catch (e) { return null; } }
+  function party() { var m = location.hash.match(/p=([^&]+)/); return m ? decode(m[1]) : null; }
+  function linkFor(p) { return location.origin + location.pathname + '#p=' + encode(p); }
+
+  // ---- balanced sorting ----
+  // People are taken in order (kids first, then adults). Every block of 4 gets the 4 houses
+  // in a seeded random order, so no house is ever more than 1 ahead, kids are spread out,
+  // and adding names to the end never changes anyone already sorted.
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function blockOrder(seed, block) {
+    var r = rng(seed * 31 + block * 7919 + 1), a = [0, 1, 2, 3];
+    for (var i = 3; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function people(p) { return p.k.map(function (n) { return { name: n, kid: true }; }).concat(p.a.map(function (n) { return { name: n, kid: false }; })); }
+  function houseOf(p, index) { return blockOrder(p.s, Math.floor(index / 4))[index % 4]; }
+
+  function cleanList(text) {
+    var seen = {}, out = [];
+    text.split('\n').forEach(function (l) { var n = l.trim().replace(/\s+/g, ' '); if (n && !seen[n.toLowerCase()]) { seen[n.toLowerCase()] = 1; out.push(n); } });
+    return out;
+  }
+
+  // ---- host setup ----
+  function updateSizes() {
+    var n = cleanList($('kids').value).length + cleanList($('adults').value).length;
+    if (!n) { $('sizes').textContent = ''; return; }
+    var base = Math.floor(n / 4), extra = n % 4, sizes = [];
+    for (var i = 0; i < 4; i++) sizes.push(base + (i < extra ? 1 : 0));
+    $('sizes').textContent = n + ' people, so houses of ' + sizes.join(', ') + '.';
+  }
+  $('kids').addEventListener('input', updateSizes);
+  $('adults').addEventListener('input', updateSizes);
+
+  $('make').addEventListener('click', function () {
+    var k = cleanList($('kids').value), a = cleanList($('adults').value);
+    if (k.length + a.length < 2) { $('sizes').textContent = 'Add at least two names first.'; return; }
+    var old = party();
+    var p = { k: k, a: a, s: (old && old.s) || Math.floor(Math.random() * 1e9) };
+    store.set('host-party', encode(p));
+    location.hash = 'host&p=' + encode(p);
+    route();
+  });
+
+  function renderHost(p) {
+    var url = linkFor(p);
+    $('partyLink').textContent = url;
+    var groups = [[], [], [], []];
+    people(p).forEach(function (person, i) { groups[houseOf(p, i)].push(person); });
+    $('allHouses').innerHTML = groups.map(function (g, h) {
+      return '<div class="h-' + h + '"><h3>' + HOUSES[h].name + ' <span class="count">' + g.length + '</span></h3><ul>' +
+        g.map(function (x) { return '<li>' + esc(x.name) + (x.kid ? ' <span class="tag">(kid)</span>' : '') + '</li>'; }).join('') + '</ul></div>';
+    }).join('');
+  }
+  $('copy').addEventListener('click', function () {
+    var url = $('partyLink').textContent, btn = this;
+    var done = function () { btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = 'Copy link'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt('Copy this link:', url); });
+    else prompt('Copy this link:', url);
+  });
+  $('openGuest').addEventListener('click', function () { location.hash = 'p=' + location.hash.split('p=')[1]; route(); });
+  $('toggleAll').addEventListener('click', function () {
+    var hidden = $('allHouses').classList.toggle('hidden');
+    this.textContent = hidden ? 'Show (spoilers!)' : 'Hide';
+  });
+  $('editList').addEventListener('click', function () { fillSetup(party()); show('setup'); });
+  $('reshuffle').addEventListener('click', function () {
+    if (!confirmSafe('Reshuffle everyone into new houses? The old link will stop matching.')) return;
+    var p = party(); p.s = Math.floor(Math.random() * 1e9);
+    store.set('host-party', encode(p)); clearSorted();
+    location.hash = 'host&p=' + encode(p); route();
+  });
+  $('clearDevice').addEventListener('click', function () { clearSorted(); store.del('host-party'); this.textContent = 'Cleared'; });
+  function confirmSafe(msg) { try { return window.confirm(msg); } catch (e) { return true; } }
+  function fillSetup(p) { if (!p) return; $('kids').value = p.k.join('\n'); $('adults').value = p.a.join('\n'); updateSizes(); }
+
+  // ---- guest flow ----
+  var current = null, answers = 0;
+  function sortedKey(p) { return 'sorted-' + p.s; }
+  function sortedList(p) { try { return JSON.parse(store.get(sortedKey(p)) || '[]'); } catch (e) { return []; } }
+  function markSorted(p, name) { var l = sortedList(p); if (l.indexOf(name) < 0) l.push(name); store.set(sortedKey(p), JSON.stringify(l)); }
+  function clearSorted() { try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('sorted-') === 0) store.del(k); }); } catch (e) {} }
+
+  function renderPick(p) {
+    var q = $('search').value.trim().toLowerCase(), done = sortedList(p);
+    var list = people(p).map(function (x, i) { return { name: x.name, i: i }; })
+      .filter(function (x) { return !q || x.name.toLowerCase().indexOf(q) >= 0; })
+      .sort(function (a, b) { return a.name.localeCompare(b.name); });
+    $('nameList').innerHTML = list.map(function (x) {
+      return '<button data-i="' + x.i + '" class="' + (done.indexOf(x.name) >= 0 ? 'done' : '') + '">' + esc(x.name) + '</button>';
+    }).join('') || '<p class="muted">No match. Check the spelling, or ask the host.</p>';
+  }
+  $('search').addEventListener('input', function () { renderPick(party()); });
+  $('nameList').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    current = +b.dataset.i; answers = 0; askQuestion();
+  });
+
+  function askQuestion() {
+    var q = QUESTIONS[answers];
+    $('qProgress').textContent = 'Question ' + (answers + 1) + ' of ' + QUESTIONS.length;
+    $('qText').textContent = q.q;
+    $('qOpts').innerHTML = q.a.map(function (t) { return '<button>' + esc(t) + '</button>'; }).join('');
+    show('quiz');
+  }
+  $('qOpts').addEventListener('click', function (e) {
+    if (!e.target.closest('button')) return;
+    answers++;
+    if (answers < QUESTIONS.length) askQuestion(); else think();
+  });
+
+  function think() {
+    show('thinking');
+    var i = 0; $('thinkText').textContent = THINKING[0];
+    var t = setInterval(function () {
+      i++;
+      if (i < THINKING.length) { $('thinkText').textContent = THINKING[i]; return; }
+      clearInterval(t); reveal();
+    }, 900);
+  }
+  function reveal() {
+    var p = party(), person = people(p)[current], h = houseOf(p, current);
+    markSorted(p, person.name);
+    var el = $('reveal');
+    el.className = 'reveal h-' + h;
+    el.innerHTML = '<div class="who">' + esc(person.name) + ', you belong in...</div><div class="house">' + HOUSES[h].name.toUpperCase() + '!</div><div class="traits">' + HOUSES[h].traits + '</div>';
+    show('result');
+  }
+  $('next').addEventListener('click', function () { $('search').value = ''; renderPick(party()); show('pick'); });
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  // ---- routing ----
+  $('hostLink').addEventListener('click', function (e) {
+    e.preventDefault();
+    var p = party() || decode(store.get('host-party') || '');
+    location.hash = p ? 'host&p=' + encode(p) : 'host';
+    route();
+  });
+  function route() {
+    var p = party(), host = /(^#|&)host/.test(location.hash) || location.hash === '#host';
+    $('hostLink').parentNode.classList.toggle('hidden', host);
+    if (host && p) { renderHost(p); show('hostView'); return; }
+    if (host || !p) { fillSetup(decode(store.get('host-party') || '')); show('setup'); return; }
+    renderPick(p); show('pick');
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
