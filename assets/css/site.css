@@ -639,3 +639,4 @@ div.project { position: relative; }
 .hero-things a.pop img { transform: translateY(-5px) rotate(var(--r)) scale(1.05); }
 .hero-things a.pop .doodle-text { transform: translateY(-5px) rotate(-12deg); }
 .hero-things a.pop .always { transform: translateY(-6px); }
+@media (max-width: 700px) { .song-hint { display: none !important; } }
